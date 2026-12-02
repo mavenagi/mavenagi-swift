@@ -8,11 +8,14 @@ extension Requests {
         public let environment: AgentEnvironment?
         /// The agent's default timezone. This is used when a timezone is not set on a conversation.
         public let defaultTimezone: String?
-        /// The PII categories that are enabled for the agent.
+        /// The PII categories that are enabled for the agent. The set replaces the agent's
+        /// current categories: to add one, read the agent and send its current set plus the new one.
         public let enabledPiiCategories: JSONValue?
+        /// Changes to where the agent stands in Maven's platform migrations. See `Agent.migrations`.
+        public let migrations: AgentMigrationsPatch?
         /// The system fallback message.
         /// 
-        /// Rejected with reason `VARIANT_REQUIRED` while `SYSTEM_FALLBACK_MESSAGE` is in `getVersionedEntityTypes`; set it through `patchVersionedSettings`.
+        /// Rejected with reason `VARIANT_REQUIRED` while `SYSTEM_FALLBACK_MESSAGE` is in the agent's `migrations.versionedEntityTypes`; set it in an agent variant through `patchVersionedSettings`.
         public let systemFallbackMessage: Nullable<String>?
         /// Deprecated. Superseded by charters, which determine agent behavior per round. Has no effect for agents using charters.
         public let persona: LlmPersona?
@@ -32,7 +35,7 @@ extension Requests {
         /// 
         /// A message flagged as a prompt attack always gets the default reply, even when it was also flagged for harmful content. So does every blocked message while this is not set.
         /// 
-        /// Rejected with reason `VARIANT_REQUIRED` while `CONTENT_SAFETY_VIOLATION_RESPONSE_PROMPT_TEXT` is in `getVersionedEntityTypes`; set it through `patchVersionedSettings`.
+        /// Rejected with reason `VARIANT_REQUIRED` while `CONTENT_SAFETY_VIOLATION_RESPONSE_PROMPT_TEXT` is in the agent's `migrations.versionedEntityTypes`; set it in an agent variant through `patchVersionedSettings`.
         public let contentSafetyViolationResponsePromptText: Nullable<String>?
         /// Deprecated. Superseded by charters, which determine agent behavior per round. Has no effect for agents using charters.
         /// 
@@ -46,6 +49,7 @@ extension Requests {
             environment: AgentEnvironment? = nil,
             defaultTimezone: String? = nil,
             enabledPiiCategories: JSONValue? = nil,
+            migrations: AgentMigrationsPatch? = nil,
             systemFallbackMessage: Nullable<String>? = nil,
             persona: LlmPersona? = nil,
             additionalPromptText: Nullable<String>? = nil,
@@ -59,6 +63,7 @@ extension Requests {
             self.environment = environment
             self.defaultTimezone = defaultTimezone
             self.enabledPiiCategories = enabledPiiCategories
+            self.migrations = migrations
             self.systemFallbackMessage = systemFallbackMessage
             self.persona = persona
             self.additionalPromptText = additionalPromptText
@@ -75,6 +80,7 @@ extension Requests {
             self.environment = try container.decodeIfPresent(AgentEnvironment.self, forKey: .environment)
             self.defaultTimezone = try container.decodeIfPresent(String.self, forKey: .defaultTimezone)
             self.enabledPiiCategories = try container.decodeIfPresent(JSONValue.self, forKey: .enabledPiiCategories)
+            self.migrations = try container.decodeIfPresent(AgentMigrationsPatch.self, forKey: .migrations)
             self.systemFallbackMessage = try container.decodeNullableIfPresent(String.self, forKey: .systemFallbackMessage)
             self.persona = try container.decodeIfPresent(LlmPersona.self, forKey: .persona)
             self.additionalPromptText = try container.decodeNullableIfPresent(String.self, forKey: .additionalPromptText)
@@ -92,6 +98,7 @@ extension Requests {
             try container.encodeIfPresent(self.environment, forKey: .environment)
             try container.encodeIfPresent(self.defaultTimezone, forKey: .defaultTimezone)
             try container.encodeIfPresent(self.enabledPiiCategories, forKey: .enabledPiiCategories)
+            try container.encodeIfPresent(self.migrations, forKey: .migrations)
             try container.encodeNullableIfPresent(self.systemFallbackMessage, forKey: .systemFallbackMessage)
             try container.encodeIfPresent(self.persona, forKey: .persona)
             try container.encodeNullableIfPresent(self.additionalPromptText, forKey: .additionalPromptText)
@@ -107,6 +114,7 @@ extension Requests {
             case environment
             case defaultTimezone
             case enabledPiiCategories
+            case migrations
             case systemFallbackMessage
             case persona
             case additionalPromptText

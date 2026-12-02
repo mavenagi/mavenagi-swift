@@ -1,7 +1,9 @@
 import Foundation
 
 public struct BotLogicKnowledgeItem: Codable, Hashable, Sendable {
+    /// The knowledge documents the agent retrieved and reviewed for this response.
     public let knowledgeReviewed: [BotLogicKnowledgeDetail]
+    /// The knowledge documents the response text cites, whether or not they have a URL.
     public let knowledgeUtilized: [BotLogicKnowledgeDetail]
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

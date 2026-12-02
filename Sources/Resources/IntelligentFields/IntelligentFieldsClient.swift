@@ -11,16 +11,21 @@ public final class IntelligentFieldsClient: Sendable {
     /// `fieldId.referenceId`. Intelligent fields hold LLM-generated values computed for
     /// entities such as conversations.
     /// 
+    /// To list an agent's fields, or read one, use the capabilities `searchCapabilities` and
+    /// `getCapability` endpoints with capability type `INTELLIGENT_FIELD`.
+    /// 
     /// New fields are created with `status: INACTIVE` and are not evaluated until activated
     /// with the patch endpoint. A new field created in a `variantId` starts `ACTIVE` instead,
     /// since it is evaluated only once that variant is published and given traffic; it starts
     /// `INACTIVE` while the agent is at its limit of active fields. `definition` is limited
     /// to 5,000 characters.
     /// 
-    /// A replace that names a `variantId` must keep the field's `validationType` as that
-    /// variant has it, or it is rejected with reason `INTELLIGENT_FIELD_TYPE_CHANGED`. To use
-    /// a different type, create a new field. A field deleted in the variant may be recreated
-    /// with any type.
+    /// A replace must keep the field's `validationType`, or it is rejected with reason
+    /// `INTELLIGENT_FIELD_TYPE_CHANGED`; one that names a `variantId` keeps the type as that
+    /// variant has it. To use a different type, create a new field. A deleted field may be
+    /// recreated with any type (for a variant write, one deleted in that variant), but the
+    /// values it computed before the delete keep their old type and drop out of analytics for
+    /// the new one. A replace may change the field's `name`.
     /// 
     /// <Note>**Required permission:** `edit:agents`</Note>
     ///
@@ -128,6 +133,10 @@ public final class IntelligentFieldsClient: Sendable {
     /// 
     /// Values only exist for fields that were ACTIVE when the entity was evaluated, so a
     /// newly activated field returns nothing until evaluation has run.
+    /// 
+    /// A field can be evaluated again as a conversation goes on, and every successful evaluation is
+    /// returned here, not only the latest. A conversation's `analysis.intelligentFieldValues` shows only the latest
+    /// value for each field; use `createdAfter` and `createdBefore` to see how it changed.
     /// 
     /// <Note>**Required permission:** `read:agents`</Note>
     ///

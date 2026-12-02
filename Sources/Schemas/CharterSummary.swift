@@ -19,10 +19,21 @@ public struct CharterSummary: Codable, Hashable, Sendable {
     public let type: CharterType?
     /// Whether this charter's children mutually exclude each other. Defaults to DEFAULT.
     public let childrenExclusionPolicy: CharterChildrenExclusionPolicy?
-    /// The date and time this charter was created.
+    /// The date and time this version of the charter was created.
     public let createdAt: Date
-    /// The date and time this charter was last updated.
+    /// The date and time this version of the charter was last updated.
     public let updatedAt: Date
+    /// Who created this version of the charter, as `createdAt` dates it. For the published
+    /// charter, that is who first created it. For a version staged in an agent variant, it is
+    /// who made the edit that staged it, including a re-stage caused by an edit to its parent
+    /// or a sibling's rank. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed this version of the charter, as `updatedAt` dates it. Each change made
+    /// outside an agent variant updates the published charter in place, except that neither
+    /// `updatedAt` nor this moves for a deletion or for a rank shift caused by a sibling's move.
+    /// A version staged in a variant keeps the author it was staged with, so this is the same
+    /// as `createdBy`. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -36,6 +47,8 @@ public struct CharterSummary: Codable, Hashable, Sendable {
         childrenExclusionPolicy: CharterChildrenExclusionPolicy? = nil,
         createdAt: Date,
         updatedAt: Date,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.charterId = charterId
@@ -47,6 +60,8 @@ public struct CharterSummary: Codable, Hashable, Sendable {
         self.childrenExclusionPolicy = childrenExclusionPolicy
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.additionalProperties = additionalProperties
     }
 
@@ -61,6 +76,8 @@ public struct CharterSummary: Codable, Hashable, Sendable {
         self.childrenExclusionPolicy = try container.decodeIfPresent(CharterChildrenExclusionPolicy.self, forKey: .childrenExclusionPolicy)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -76,6 +93,8 @@ public struct CharterSummary: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.childrenExclusionPolicy, forKey: .childrenExclusionPolicy)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -89,5 +108,7 @@ public struct CharterSummary: Codable, Hashable, Sendable {
         case childrenExclusionPolicy
         case createdAt
         case updatedAt
+        case createdBy
+        case updatedBy
     }
 }

@@ -1,8 +1,9 @@
 import Foundation
 
 /// A detailed app definition used when rendering an app detail page within the app directory.
-/// The installationInstructions and links have their placeholders filled in for the agent, and, once the
-/// app is installed, so do the instructions and previewUrl. See [Placeholders](https://developers.mavenagi.com/docs/documentation/configuration-and-integration/placeholders).
+/// The installationInstructions, instructions and links have their placeholders filled in for the agent,
+/// and, once the app is installed, so does the previewUrl. Before the app is installed, settings
+/// placeholders in the instructions are left as written, such as `${settings.region}`. See [Placeholders](https://developers.mavenagi.com/docs/documentation/configuration-and-integration/placeholders).
 public struct MarketplaceAppDetail: Codable, Hashable, Sendable {
     /// Guidance shown while installing the app, for example how to obtain the credentials it asks for.
     /// May use [placeholders](https://developers.mavenagi.com/docs/documentation/configuration-and-integration/placeholders) such as `${agentId}`.

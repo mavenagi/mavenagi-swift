@@ -21,6 +21,31 @@ public final class AppDirectoryClient: Sendable {
     }
 
     /// Gets an app and its installation status for the agent.
+    /// 
+    /// Before installing, read `installationInstructions` for what to gather and set up first, and
+    /// `settingsSchema` for the settings `install` takes.
+    /// 
+    /// Installing is often not the last step. Once the app is installed:
+    /// 
+    /// 1. Follow `instructions`, the app's post-install steps, filled in for this agent. They can
+    ///    name changes to make in the other system, such as a webhook to add.
+    /// 2. Each `settingsSchema` entry of type `oauth`, including one nested in a `section`, needs a
+    ///    person to sign in to the other system, which the API cannot do. Ask someone with access to
+    ///    it to open the agent in Agent Designer, go to **Apps**, open this app and click
+    ///    **Connect**. Its value sits at the same path in `settings` as the entry in the schema:
+    ///    `settings.<key>`, or `settings.<section key>.<key>` inside a section. It is connected once
+    ///    that value has an `accessToken` (returned redacted). `status.ok: false` means the
+    ///    connection failed and needs **Reconnect**; a missing value means it was never connected.
+    ///    Connecting re-runs the app's postInstall hook.
+    /// 3. An app that imports knowledge creates knowledge bases under its own `appId`, often only
+    ///    once its connection works. Find them with `knowledge.searchKnowledgeBases`, request body
+    ///    `{"filter": {"appIds": [appId]}}`. Check each import with
+    ///    `knowledge.listKnowledgeBaseVersions`: pass the returned `knowledgeBaseId.referenceId` as
+    ///    `knowledgeBaseReferenceId` and the same `appId`. `IN_PROGRESS` is still running,
+    ///    `SUCCEEDED` is done, `FAILED` needs a look, and `CANCELED` was stopped by a cancel request.
+    ///    Both calls need `read:agents`, which a caller holding only app permissions lacks.
+    /// 
+    /// <Note>**Required permission:** `read:apps`</Note>
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func get(appId: String, requestOptions: RequestOptions? = nil) async throws -> MarketplaceAppDetail {
@@ -32,15 +57,24 @@ public final class AppDirectoryClient: Sendable {
         )
     }
 
-    /// Installs the app on the agent, or updates settings for an existing installation. Re-runs the postInstall lifecycle hook on each call.
+    /// Installs the app on the agent, or updates settings for an existing installation. Re-runs the
+    /// postInstall lifecycle hook on each call. Returns the app as `get` does once the install is
+    /// done, with its settings and post-install `instructions` filled in for the agent.
+    /// 
+    /// The app may not work yet. Finish its setup as `get` describes: follow `instructions`, hand
+    /// each `oauth` setting to a person to connect in Agent Designer, and check any knowledge
+    /// import.
+    /// 
+    /// <Note>**Required permission:** `install:apps`</Note>
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func install(appId: String, request: InstallDirectoryAppRequest, requestOptions: RequestOptions? = nil) async throws -> Void {
+    public func install(appId: String, request: InstallDirectoryAppRequest, requestOptions: RequestOptions? = nil) async throws -> MarketplaceAppDetail {
         return try await httpClient.performRequest(
             method: .post,
             path: "/v1/directory/\(appId)/install",
             body: request,
-            requestOptions: requestOptions
+            requestOptions: requestOptions,
+            responseType: MarketplaceAppDetail.self
         )
     }
 
@@ -70,6 +104,12 @@ public final class AppDirectoryClient: Sendable {
     }
 
     /// Gets a presigned url for uploading a file app setting before installation.
+    /// Upload the file by sending its bytes in an HTTP PUT to the returned url.
+    /// The file must be a PNG, JPEG or web font of at most 2 MB. Once uploaded, it is read back
+    /// as the key's value, including for a key that was cleared.
+    /// 
+    /// `settingsKey` is the setting's full path in the app's settings schema. For an image inside a
+    /// `section`, join the section's key and the image's key with a dot, such as `branding.logo`.
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func getSettingUploadUrl(appId: String, settingsKey: String, request: Requests.GetAppSettingUploadUrlRequest, requestOptions: RequestOptions? = nil) async throws -> GetDirectoryAppSettingUploadUrlResponse {

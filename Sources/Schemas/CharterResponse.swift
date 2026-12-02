@@ -1,7 +1,7 @@
 import Foundation
 
 public struct CharterResponse: Codable, Hashable, Sendable {
-    /// Display name for this charter or group.
+    /// Display name for this charter or group. At most 64 characters; a longer name is rejected with a 400.
     public let name: String
     /// On a write request, the agent variant to stage the write in. On a response, it is set
     /// only on each side of a working-set diff, naming the variant that side comes from; every
@@ -12,11 +12,13 @@ public struct CharterResponse: Codable, Hashable, Sendable {
     /// names no variant is rejected with `VARIANT_REQUIRED`. While they aren't, a write that
     /// names a variant is rejected. An unknown variant is a 404.
     public let variantId: EntityIdWithoutAgent?
-    /// A plain text description of this charter. If not set, existing description is preserved if present.
+    /// A plain text description of this charter, at most 1,024 characters. If not set, existing description is preserved if present.
     public let description: String?
     /// Optional additional natural language instruction text when this
     /// charter matches. Manuals concatenate with ancestor charter manuals
-    /// before delivery.
+    /// before delivery. Its length is limited, and a longer manual is
+    /// rejected with a 400 whose message gives the limit; split longer
+    /// instructions across charters.
     /// 
     /// If not set, existing manual is preserved if present.
     /// 
@@ -48,10 +50,21 @@ public struct CharterResponse: Codable, Hashable, Sendable {
     public let userRank: Int
     /// Context items (knowledge bases and actions) this charter makes available.
     public let references: CharterReferences
-    /// The date and time this charter was created.
+    /// The date and time this version of the charter was created.
     public let createdAt: Date
-    /// The date and time this charter was last updated.
+    /// The date and time this version of the charter was last updated.
     public let updatedAt: Date
+    /// Who created this version of the charter, as `createdAt` dates it. For the published
+    /// charter, that is who first created it. For a version staged in an agent variant, it is
+    /// who made the edit that staged it, including a re-stage caused by an edit to its parent
+    /// or a sibling's rank. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed this version of the charter, as `updatedAt` dates it. Each change made
+    /// outside an agent variant updates the published charter in place, except that neither
+    /// `updatedAt` nor this moves for a deletion or for a rank shift caused by a sibling's move.
+    /// A version staged in a variant keeps the author it was staged with, so this is the same
+    /// as `createdBy`. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -71,6 +84,8 @@ public struct CharterResponse: Codable, Hashable, Sendable {
         references: CharterReferences,
         createdAt: Date,
         updatedAt: Date,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.name = name
@@ -88,6 +103,8 @@ public struct CharterResponse: Codable, Hashable, Sendable {
         self.references = references
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.additionalProperties = additionalProperties
     }
 
@@ -108,6 +125,8 @@ public struct CharterResponse: Codable, Hashable, Sendable {
         self.references = try container.decode(CharterReferences.self, forKey: .references)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -129,6 +148,8 @@ public struct CharterResponse: Codable, Hashable, Sendable {
         try container.encode(self.references, forKey: .references)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -148,5 +169,7 @@ public struct CharterResponse: Codable, Hashable, Sendable {
         case references
         case createdAt
         case updatedAt
+        case createdBy
+        case updatedBy
     }
 }

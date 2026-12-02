@@ -13,6 +13,30 @@ import Api
                     {
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "knowledgeBaseId": {
                         "organizationId": "organizationId",
                         "agentId": "agentId",
@@ -133,6 +157,30 @@ import Api
                     {
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "knowledgeBaseId": {
                         "organizationId": "organizationId",
                         "agentId": "agentId",
@@ -269,6 +317,32 @@ import Api
                 KnowledgeBaseResponse(
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     knowledgeBaseId: EntityId(
                         organizationId: "organizationId",
                         agentId: "agentId",
@@ -340,6 +414,32 @@ import Api
                 KnowledgeBaseResponse(
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     knowledgeBaseId: EntityId(
                         organizationId: "organizationId",
                         agentId: "agentId",
@@ -910,6 +1010,30 @@ import Api
                       "errorMessage": "errorMessage",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "indexingState": {
                         "versionId": {
                           "organizationId": "organizationId",
@@ -985,6 +1109,30 @@ import Api
                       "errorMessage": "errorMessage",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "indexingState": {
                         "versionId": {
                           "organizationId": "organizationId",
@@ -1072,6 +1220,32 @@ import Api
                     errorMessage: Optional("errorMessage"),
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     indexingState: Optional(KnowledgeBaseIndexingProgressState(
                         versionId: EntityId(
                             organizationId: "organizationId",
@@ -1147,6 +1321,32 @@ import Api
                     errorMessage: Optional("errorMessage"),
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     indexingState: Optional(KnowledgeBaseIndexingProgressState(
                         versionId: EntityId(
                             organizationId: "organizationId",
@@ -1253,6 +1453,30 @@ import Api
                       "knowledgeBaseLlmInclusionStatus": "ALWAYS",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "relevantEntities": [
                         {
                           "entityId": {
@@ -1302,6 +1526,30 @@ import Api
                       "knowledgeBaseLlmInclusionStatus": "ALWAYS",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "relevantEntities": [
                         {
                           "entityId": {
@@ -1367,6 +1615,32 @@ import Api
                     knowledgeBaseLlmInclusionStatus: .always,
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     relevantEntities: [],
                     url: Optional("url"),
                     language: Optional("language"),
@@ -1399,6 +1673,32 @@ import Api
                     knowledgeBaseLlmInclusionStatus: .always,
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     relevantEntities: [],
                     url: Optional("url"),
                     language: Optional("language"),
@@ -1569,6 +1869,30 @@ import Api
                   "knowledgeBaseLlmInclusionStatus": "ALWAYS",
                   "createdAt": "2024-01-15T09:30:00Z",
                   "updatedAt": "2024-01-15T09:30:00Z",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
                   "relevantEntities": [
                     {
                       "entityId": {
@@ -1640,6 +1964,32 @@ import Api
             knowledgeBaseLlmInclusionStatus: .always,
             createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            createdBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            )),
+            updatedBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            )),
             relevantEntities: [],
             url: Optional("url"),
             language: Optional("language"),

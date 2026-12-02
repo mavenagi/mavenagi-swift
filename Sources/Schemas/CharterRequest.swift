@@ -46,7 +46,7 @@ public struct CharterRequest: Codable, Hashable, Sendable {
     /// Context items (knowledge bases and actions) this charter makes available.
     /// Maximum 50 knowledge bases and 50 actions per charter.
     public let references: CharterReferences
-    /// Display name for this charter or group.
+    /// Display name for this charter or group. At most 64 characters; a longer name is rejected with a 400.
     public let name: String
     /// On a write request, the agent variant to stage the write in. On a response, it is set
     /// only on each side of a working-set diff, naming the variant that side comes from; every
@@ -57,11 +57,13 @@ public struct CharterRequest: Codable, Hashable, Sendable {
     /// names no variant is rejected with `VARIANT_REQUIRED`. While they aren't, a write that
     /// names a variant is rejected. An unknown variant is a 404.
     public let variantId: EntityIdWithoutAgent?
-    /// A plain text description of this charter. If not set, existing description is preserved if present.
+    /// A plain text description of this charter, at most 1,024 characters. If not set, existing description is preserved if present.
     public let description: String?
     /// Optional additional natural language instruction text when this
     /// charter matches. Manuals concatenate with ancestor charter manuals
-    /// before delivery.
+    /// before delivery. Its length is limited, and a longer manual is
+    /// rejected with a 400 whose message gives the limit; split longer
+    /// instructions across charters.
     /// 
     /// If not set, existing manual is preserved if present.
     /// 

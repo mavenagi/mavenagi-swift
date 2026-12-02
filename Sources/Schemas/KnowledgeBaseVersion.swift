@@ -16,6 +16,10 @@ public struct KnowledgeBaseVersion: Codable, Hashable, Sendable {
     public let createdAt: Date
     /// The date and time the knowledge base version was last updated.
     public let updatedAt: Date
+    /// Who started the knowledge base version. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the knowledge base version, as `updatedAt` dates it, including Maven's own changes such as marking it superseded by a newer version. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// The indexing status of the knowledge base version.
     public let indexingState: KnowledgeBaseIndexingProgressState?
     /// Refresh progress most recently reported by the app that owns this knowledge base.
@@ -35,6 +39,8 @@ public struct KnowledgeBaseVersion: Codable, Hashable, Sendable {
         errorMessage: String? = nil,
         createdAt: Date,
         updatedAt: Date,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         indexingState: KnowledgeBaseIndexingProgressState? = nil,
         progress: KnowledgeBaseVersionProgress? = nil,
         documentDeltas: KnowledgeBaseDocumentDeltas? = nil,
@@ -47,6 +53,8 @@ public struct KnowledgeBaseVersion: Codable, Hashable, Sendable {
         self.errorMessage = errorMessage
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.indexingState = indexingState
         self.progress = progress
         self.documentDeltas = documentDeltas
@@ -62,6 +70,8 @@ public struct KnowledgeBaseVersion: Codable, Hashable, Sendable {
         self.errorMessage = try container.decodeIfPresent(String.self, forKey: .errorMessage)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.indexingState = try container.decodeIfPresent(KnowledgeBaseIndexingProgressState.self, forKey: .indexingState)
         self.progress = try container.decodeIfPresent(KnowledgeBaseVersionProgress.self, forKey: .progress)
         self.documentDeltas = try container.decodeIfPresent(KnowledgeBaseDocumentDeltas.self, forKey: .documentDeltas)
@@ -78,6 +88,8 @@ public struct KnowledgeBaseVersion: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.errorMessage, forKey: .errorMessage)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encodeIfPresent(self.indexingState, forKey: .indexingState)
         try container.encodeIfPresent(self.progress, forKey: .progress)
         try container.encodeIfPresent(self.documentDeltas, forKey: .documentDeltas)
@@ -92,6 +104,8 @@ public struct KnowledgeBaseVersion: Codable, Hashable, Sendable {
         case errorMessage
         case createdAt
         case updatedAt
+        case createdBy
+        case updatedBy
         case indexingState
         case progress
         case documentDeltas

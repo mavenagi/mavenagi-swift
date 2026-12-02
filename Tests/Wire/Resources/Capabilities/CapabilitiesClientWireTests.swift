@@ -146,7 +146,31 @@ import Api
                   "description": "description",
                   "createdAt": "2024-01-15T09:30:00Z",
                   "updatedAt": "2024-01-15T09:30:00Z",
-                  "status": "ACTIVE"
+                  "status": "ACTIVE",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  }
                 }
                 """.utf8
             )
@@ -289,7 +313,33 @@ import Api
                 description: Optional("description"),
                 createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                 updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                status: .active
+                status: .active,
+                createdBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
+                updatedBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                ))
             )
         )
         let response = try await client.capabilities.getCapability(
@@ -443,7 +493,31 @@ import Api
                   "description": "description",
                   "createdAt": "2024-01-15T09:30:00Z",
                   "updatedAt": "2024-01-15T09:30:00Z",
-                  "status": "ACTIVE"
+                  "status": "ACTIVE",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  }
                 }
                 """.utf8
             )
@@ -586,7 +660,33 @@ import Api
                 description: Optional("description"),
                 createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                 updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                status: .active
+                status: .active,
+                createdBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
+                updatedBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                ))
             )
         )
         let response = try await client.capabilities.patchCapability(
@@ -669,7 +769,31 @@ import Api
                       "description": "description",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
-                      "status": "ACTIVE"
+                      "status": "ACTIVE",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      }
                     },
                     {
                       "capabilityId": {
@@ -684,7 +808,31 @@ import Api
                       "description": "description",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
-                      "status": "ACTIVE"
+                      "status": "ACTIVE",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      }
                     }
                   ],
                   "number": 1,
@@ -715,7 +863,33 @@ import Api
                     description: Optional("description"),
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    status: .active
+                    status: .active,
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    ))
                 ),
                 CapabilitySummary(
                     capabilityId: EntityId(
@@ -730,7 +904,33 @@ import Api
                     description: Optional("description"),
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    status: .active
+                    status: .active,
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    ))
                 )
             ],
             number: 1,

@@ -39,6 +39,10 @@ public enum ConversationChartRequest: Codable, Hashable, Sendable {
     public struct PieChart: Codable, Hashable, Sendable {
         public let type: String = "pieChart"
         /// Optional filter applied to refine the conversation data before processing.
+        /// 
+        /// The filter's defaults apply even when it is omitted: simulations and conversations that
+        /// aren't eligible for billing are left out. To count every conversation, set
+        /// `simulationFilter` to `ALL` and list every billing status in `billable`.
         public let conversationFilter: ConversationFilter?
         /// IANA timezone identifier (e.g., "America/Los_Angeles").
         /// When provided, time-based groupings (e.g., DAY) and date filters are evaluated in this timezone;
@@ -110,6 +114,10 @@ public enum ConversationChartRequest: Codable, Hashable, Sendable {
     public struct DateHistogram: Codable, Hashable, Sendable {
         public let type: String = "dateHistogram"
         /// Optional filter applied to refine the conversation data before processing.
+        /// 
+        /// The filter's defaults apply even when it is omitted: simulations and conversations that
+        /// aren't eligible for billing are left out. To count every conversation, set
+        /// `simulationFilter` to `ALL` and list every billing status in `billable`.
         public let conversationFilter: ConversationFilter?
         /// IANA timezone identifier (e.g., "America/Los_Angeles").
         /// When provided, time-based groupings (e.g., DAY) and date filters are evaluated in this timezone;
@@ -188,6 +196,10 @@ public enum ConversationChartRequest: Codable, Hashable, Sendable {
     public struct BarChart: Codable, Hashable, Sendable {
         public let type: String = "barChart"
         /// Optional filter applied to refine the conversation data before processing.
+        /// 
+        /// The filter's defaults apply even when it is omitted: simulations and conversations that
+        /// aren't eligible for billing are left out. To count every conversation, set
+        /// `simulationFilter` to `ALL` and list every billing status in `billable`.
         public let conversationFilter: ConversationFilter?
         /// IANA timezone identifier (e.g., "America/Los_Angeles").
         /// When provided, time-based groupings (e.g., DAY) and date filters are evaluated in this timezone;

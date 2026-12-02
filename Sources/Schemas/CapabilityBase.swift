@@ -15,6 +15,10 @@ public struct CapabilityBase: Codable, Hashable, Sendable {
     public let updatedAt: Date
     /// Whether the agent uses this capability, and whether it still exists.
     public let status: CapabilityStatus
+    /// Who created the capability. For an intelligent field, who wrote the version this response reads. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the capability, as `updatedAt` dates it. For an intelligent field, who last changed this version. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -24,6 +28,8 @@ public struct CapabilityBase: Codable, Hashable, Sendable {
         createdAt: Date,
         updatedAt: Date,
         status: CapabilityStatus,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.name = name
@@ -31,6 +37,8 @@ public struct CapabilityBase: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.status = status
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.additionalProperties = additionalProperties
     }
 
@@ -41,6 +49,8 @@ public struct CapabilityBase: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
         self.status = try container.decode(CapabilityStatus.self, forKey: .status)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -52,6 +62,8 @@ public struct CapabilityBase: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.status, forKey: .status)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -61,5 +73,7 @@ public struct CapabilityBase: Codable, Hashable, Sendable {
         case createdAt
         case updatedAt
         case status
+        case createdBy
+        case updatedBy
     }
 }

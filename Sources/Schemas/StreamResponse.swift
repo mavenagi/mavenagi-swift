@@ -287,6 +287,9 @@ public enum StreamResponse: Codable, Hashable, Sendable {
     public struct Metadata: Codable, Hashable, Sendable {
         public let eventType: String = "metadata"
         public let followupQuestions: [String]
+        /// The knowledge documents the answer's text cites, one per URL. A document without a URL is
+        /// left out, so this is often empty. For every document the agent reviewed and used, read the
+        /// `knowledge` item in the message's `logic`, which conversation `get` returns by default.
         public let sources: [Source]
         /// The language of the message in ISO 639-1 code format
         public let language: String?

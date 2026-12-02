@@ -18,6 +18,10 @@ public struct KnowledgeDocumentResponse: Codable, Hashable, Sendable {
     public let createdAt: Date
     /// The time at which this document was last modified.
     public let updatedAt: Date
+    /// Who wrote this version of the document to Maven. Absent when no one was recorded. This is Maven's own record, not the source's `author`, so a document an app syncs on its own names the app.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed this version of the document in Maven, including Maven's own processing of it, such as indexing it for search. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// The entities this document is narrowed to. Empty for a document that is part of the
     /// agent's general knowledge.
     public let relevantEntities: JSONValue
@@ -47,6 +51,8 @@ public struct KnowledgeDocumentResponse: Codable, Hashable, Sendable {
         knowledgeBaseLlmInclusionStatus: LlmInclusionStatus,
         createdAt: Date,
         updatedAt: Date,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         relevantEntities: JSONValue,
         url: String? = nil,
         language: String? = nil,
@@ -65,6 +71,8 @@ public struct KnowledgeDocumentResponse: Codable, Hashable, Sendable {
         self.knowledgeBaseLlmInclusionStatus = knowledgeBaseLlmInclusionStatus
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.relevantEntities = relevantEntities
         self.url = url
         self.language = language
@@ -86,6 +94,8 @@ public struct KnowledgeDocumentResponse: Codable, Hashable, Sendable {
         self.knowledgeBaseLlmInclusionStatus = try container.decode(LlmInclusionStatus.self, forKey: .knowledgeBaseLlmInclusionStatus)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.relevantEntities = try container.decode(JSONValue.self, forKey: .relevantEntities)
         self.url = try container.decodeIfPresent(String.self, forKey: .url)
         self.language = try container.decodeIfPresent(String.self, forKey: .language)
@@ -108,6 +118,8 @@ public struct KnowledgeDocumentResponse: Codable, Hashable, Sendable {
         try container.encode(self.knowledgeBaseLlmInclusionStatus, forKey: .knowledgeBaseLlmInclusionStatus)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.relevantEntities, forKey: .relevantEntities)
         try container.encodeIfPresent(self.url, forKey: .url)
         try container.encodeIfPresent(self.language, forKey: .language)
@@ -128,6 +140,8 @@ public struct KnowledgeDocumentResponse: Codable, Hashable, Sendable {
         case knowledgeBaseLlmInclusionStatus
         case createdAt
         case updatedAt
+        case createdBy
+        case updatedBy
         case relevantEntities
         case url
         case language

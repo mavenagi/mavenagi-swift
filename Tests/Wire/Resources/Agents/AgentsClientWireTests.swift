@@ -20,11 +20,42 @@ import Api
                       },
                       "name": "name",
                       "createdAt": "2024-01-15T09:30:00Z",
+                      "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "environment": "DEMO",
                       "defaultTimezone": "defaultTimezone",
                       "enabledPiiCategories": [
                         "Name"
                       ],
+                      "migrations": {
+                        "charterMode": true,
+                        "versionedEntityTypes": [
+                          "AGENT"
+                        ]
+                      },
                       "systemFallbackMessage": "systemFallbackMessage",
                       "prompting": {
                         "persona": "CASUAL_BUDDY",
@@ -49,11 +80,42 @@ import Api
                       },
                       "name": "name",
                       "createdAt": "2024-01-15T09:30:00Z",
+                      "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "environment": "DEMO",
                       "defaultTimezone": "defaultTimezone",
                       "enabledPiiCategories": [
                         "Name"
                       ],
+                      "migrations": {
+                        "charterMode": true,
+                        "versionedEntityTypes": [
+                          "AGENT"
+                        ]
+                      },
                       "systemFallbackMessage": "systemFallbackMessage",
                       "prompting": {
                         "persona": "CASUAL_BUDDY",
@@ -94,9 +156,40 @@ import Api
                     ),
                     name: "name",
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     environment: .demo,
                     defaultTimezone: "defaultTimezone",
                     enabledPiiCategories: [],
+                    migrations: AgentMigrations(
+                        charterMode: true,
+                        versionedEntityTypes: []
+                    ),
                     systemFallbackMessage: Optional("systemFallbackMessage"),
                     prompting: AgentPrompting(
                         persona: .casualBuddy,
@@ -121,9 +214,40 @@ import Api
                     ),
                     name: "name",
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     environment: .demo,
                     defaultTimezone: "defaultTimezone",
                     enabledPiiCategories: [],
+                    migrations: AgentMigrations(
+                        charterMode: true,
+                        versionedEntityTypes: []
+                    ),
                     systemFallbackMessage: Optional("systemFallbackMessage"),
                     prompting: AgentPrompting(
                         persona: .casualBuddy,
@@ -169,11 +293,42 @@ import Api
                     },
                     "name": "name",
                     "createdAt": "2024-01-15T09:30:00Z",
+                    "updatedAt": "2024-01-15T09:30:00Z",
+                    "createdBy": {
+                      "mavenUserId": {
+                        "level": "AGENT",
+                        "organizationId": "organizationId",
+                        "agentId": "agentId",
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      },
+                      "name": "name",
+                      "actingAppId": "actingAppId"
+                    },
+                    "updatedBy": {
+                      "mavenUserId": {
+                        "level": "AGENT",
+                        "organizationId": "organizationId",
+                        "agentId": "agentId",
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      },
+                      "name": "name",
+                      "actingAppId": "actingAppId"
+                    },
                     "environment": "DEMO",
                     "defaultTimezone": "defaultTimezone",
                     "enabledPiiCategories": [
                       "Name"
                     ],
+                    "migrations": {
+                      "charterMode": true,
+                      "versionedEntityTypes": [
+                        "AGENT"
+                      ]
+                    },
                     "systemFallbackMessage": "systemFallbackMessage",
                     "prompting": {
                       "persona": "CASUAL_BUDDY",
@@ -198,11 +353,42 @@ import Api
                     },
                     "name": "name",
                     "createdAt": "2024-01-15T09:30:00Z",
+                    "updatedAt": "2024-01-15T09:30:00Z",
+                    "createdBy": {
+                      "mavenUserId": {
+                        "level": "AGENT",
+                        "organizationId": "organizationId",
+                        "agentId": "agentId",
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      },
+                      "name": "name",
+                      "actingAppId": "actingAppId"
+                    },
+                    "updatedBy": {
+                      "mavenUserId": {
+                        "level": "AGENT",
+                        "organizationId": "organizationId",
+                        "agentId": "agentId",
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      },
+                      "name": "name",
+                      "actingAppId": "actingAppId"
+                    },
                     "environment": "DEMO",
                     "defaultTimezone": "defaultTimezone",
                     "enabledPiiCategories": [
                       "Name"
                     ],
+                    "migrations": {
+                      "charterMode": true,
+                      "versionedEntityTypes": [
+                        "AGENT"
+                      ]
+                    },
                     "systemFallbackMessage": "systemFallbackMessage",
                     "prompting": {
                       "persona": "CASUAL_BUDDY",
@@ -237,9 +423,40 @@ import Api
                 ),
                 name: "name",
                 createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                createdBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
+                updatedBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
                 environment: .demo,
                 defaultTimezone: "defaultTimezone",
                 enabledPiiCategories: [],
+                migrations: AgentMigrations(
+                    charterMode: true,
+                    versionedEntityTypes: []
+                ),
                 systemFallbackMessage: Optional("systemFallbackMessage"),
                 prompting: AgentPrompting(
                     persona: .casualBuddy,
@@ -264,9 +481,40 @@ import Api
                 ),
                 name: "name",
                 createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                createdBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
+                updatedBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
                 environment: .demo,
                 defaultTimezone: "defaultTimezone",
                 enabledPiiCategories: [],
+                migrations: AgentMigrations(
+                    charterMode: true,
+                    versionedEntityTypes: []
+                ),
                 systemFallbackMessage: Optional("systemFallbackMessage"),
                 prompting: AgentPrompting(
                     persona: .casualBuddy,
@@ -304,11 +552,42 @@ import Api
                   },
                   "name": "name",
                   "createdAt": "2024-01-15T09:30:00Z",
+                  "updatedAt": "2024-01-15T09:30:00Z",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
                   "environment": "DEMO",
                   "defaultTimezone": "defaultTimezone",
                   "enabledPiiCategories": [
                     "Name"
                   ],
+                  "migrations": {
+                    "charterMode": true,
+                    "versionedEntityTypes": [
+                      "AGENT"
+                    ]
+                  },
                   "systemFallbackMessage": "systemFallbackMessage",
                   "prompting": {
                     "persona": "CASUAL_BUDDY",
@@ -341,9 +620,40 @@ import Api
             ),
             name: "name",
             createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            createdBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            )),
+            updatedBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            )),
             environment: .demo,
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: [],
+            migrations: AgentMigrations(
+                charterMode: true,
+                versionedEntityTypes: []
+            ),
             systemFallbackMessage: Optional("systemFallbackMessage"),
             prompting: AgentPrompting(
                 persona: .casualBuddy,
@@ -385,11 +695,42 @@ import Api
                   },
                   "name": "name",
                   "createdAt": "2024-01-15T09:30:00Z",
+                  "updatedAt": "2024-01-15T09:30:00Z",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
                   "environment": "DEMO",
                   "defaultTimezone": "defaultTimezone",
                   "enabledPiiCategories": [
                     "Name"
                   ],
+                  "migrations": {
+                    "charterMode": true,
+                    "versionedEntityTypes": [
+                      "AGENT"
+                    ]
+                  },
                   "systemFallbackMessage": "systemFallbackMessage",
                   "prompting": {
                     "persona": "CASUAL_BUDDY",
@@ -422,9 +763,40 @@ import Api
             ),
             name: "name",
             createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            createdBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            )),
+            updatedBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            )),
             environment: .demo,
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: [],
+            migrations: AgentMigrations(
+                charterMode: true,
+                versionedEntityTypes: []
+            ),
             systemFallbackMessage: Optional("systemFallbackMessage"),
             prompting: AgentPrompting(
                 persona: .casualBuddy,
@@ -462,11 +834,42 @@ import Api
                   },
                   "name": "name",
                   "createdAt": "2024-01-15T09:30:00Z",
+                  "updatedAt": "2024-01-15T09:30:00Z",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
                   "environment": "DEMO",
                   "defaultTimezone": "defaultTimezone",
                   "enabledPiiCategories": [
                     "Name"
                   ],
+                  "migrations": {
+                    "charterMode": true,
+                    "versionedEntityTypes": [
+                      "AGENT"
+                    ]
+                  },
                   "systemFallbackMessage": "systemFallbackMessage",
                   "prompting": {
                     "persona": "CASUAL_BUDDY",
@@ -499,9 +902,40 @@ import Api
             ),
             name: "name",
             createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            createdBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            )),
+            updatedBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            )),
             environment: .demo,
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: [],
+            migrations: AgentMigrations(
+                charterMode: true,
+                versionedEntityTypes: []
+            ),
             systemFallbackMessage: Optional("systemFallbackMessage"),
             prompting: AgentPrompting(
                 persona: .casualBuddy,
@@ -517,6 +951,65 @@ import Api
             ))
         )
         let response = try await client.agents.patch(
+            organizationReferenceId: "organizationReferenceId",
+            agentReferenceId: "agentReferenceId",
+            request: .init(),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getVersionedSettings1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "systemFallbackMessage": "systemFallbackMessage",
+                  "contentSafetyViolationResponsePromptText": "contentSafetyViolationResponsePromptText"
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = VersionedAgentSettings(
+            systemFallbackMessage: Optional("systemFallbackMessage"),
+            contentSafetyViolationResponsePromptText: Optional("contentSafetyViolationResponsePromptText")
+        )
+        let response = try await client.agents.getVersionedSettings(
+            organizationReferenceId: "organizationReferenceId",
+            agentReferenceId: "agentReferenceId",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func patchVersionedSettings1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "systemFallbackMessage": "systemFallbackMessage",
+                  "contentSafetyViolationResponsePromptText": "contentSafetyViolationResponsePromptText"
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = VersionedAgentSettings(
+            systemFallbackMessage: Optional("systemFallbackMessage"),
+            contentSafetyViolationResponsePromptText: Optional("contentSafetyViolationResponsePromptText")
+        )
+        let response = try await client.agents.patchVersionedSettings(
             organizationReferenceId: "organizationReferenceId",
             agentReferenceId: "agentReferenceId",
             request: .init(),

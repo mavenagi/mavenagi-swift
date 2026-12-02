@@ -11,6 +11,10 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
     public let createdAt: Date
     /// The date and time when the knowledge base was last updated.
     public let updatedAt: Date
+    /// Who created the knowledge base. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the knowledge base, as `updatedAt` dates it, including Maven's own changes such as publishing a new version. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// ID that uniquely identifies this knowledge base
     public let knowledgeBaseId: EntityId
     /// ID of the knowledge base version that is currently active. Documents can be fetched using this version ID.
@@ -54,6 +58,8 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         precondition: Precondition? = nil,
         createdAt: Date,
         updatedAt: Date,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         knowledgeBaseId: EntityId,
         activeVersionId: EntityId? = nil,
         mostRecentVersionStatus: KnowledgeBaseVersionStatus,
@@ -73,6 +79,8 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         self.precondition = precondition
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.knowledgeBaseId = knowledgeBaseId
         self.activeVersionId = activeVersionId
         self.mostRecentVersionStatus = mostRecentVersionStatus
@@ -95,6 +103,8 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         self.precondition = try container.decodeIfPresent(Precondition.self, forKey: .precondition)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.knowledgeBaseId = try container.decode(EntityId.self, forKey: .knowledgeBaseId)
         self.activeVersionId = try container.decodeIfPresent(EntityId.self, forKey: .activeVersionId)
         self.mostRecentVersionStatus = try container.decode(KnowledgeBaseVersionStatus.self, forKey: .mostRecentVersionStatus)
@@ -118,6 +128,8 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.precondition, forKey: .precondition)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.knowledgeBaseId, forKey: .knowledgeBaseId)
         try container.encodeIfPresent(self.activeVersionId, forKey: .activeVersionId)
         try container.encode(self.mostRecentVersionStatus, forKey: .mostRecentVersionStatus)
@@ -139,6 +151,8 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         case precondition
         case createdAt
         case updatedAt
+        case createdBy
+        case updatedBy
         case knowledgeBaseId
         case activeVersionId
         case mostRecentVersionStatus

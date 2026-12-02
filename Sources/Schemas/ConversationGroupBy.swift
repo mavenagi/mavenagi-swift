@@ -1,7 +1,7 @@
 import Foundation
 
 public struct ConversationGroupBy: Codable, Hashable, Sendable {
-    /// Limits the number of groups returned (defaults to 100 if omitted).
+    /// Limits the number of groups returned. Must be between 1 and 10,000; defaults to 100 if omitted.
     public let limit: Int?
     /// Field used for data grouping.
     public let field: ConversationField

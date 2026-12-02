@@ -3,6 +3,7 @@ import Foundation
 /// Use this class to access the different functions within the SDK. You can instantiate any number of clients with different configuration that will propagate to these functions.
 public final class MavenAGI: Sendable {
     public let actions: ActionsClient
+    public let agentVariants: AgentVariantsClient
     public let agents: AgentsClient
     public let analytics: AnalyticsClient
     public let appDirectory: AppDirectoryClient
@@ -118,6 +119,7 @@ public final class MavenAGI: Sendable {
             urlSession: urlSession
         )
         self.actions = ActionsClient(config: config)
+        self.agentVariants = AgentVariantsClient(config: config)
         self.agents = AgentsClient(config: config)
         self.analytics = AnalyticsClient(config: config)
         self.appDirectory = AppDirectoryClient(config: config)

@@ -10,7 +10,8 @@ public struct EventTableRequest: Codable, Hashable, Sendable {
     /// Defines the time interval for grouping data. If specified, data is grouped accordingly based on the time they were created.
     ///  Example: If set to "DAY," data will be aggregated by day.
     public let timeGrouping: TimeInterval?
-    /// Specifies the fields by which data should be grouped. Each unique combination forms a row. 
+    /// Specifies the fields by which data should be grouped. Each unique combination forms a row.
+    /// At most 3 fields.
     /// If multiple fields are provided, the result is grouped by their unique value combinations. 
     /// If empty, all data is aggregated into a single row. 
     /// Note: The field CreatedAt should not be used here, all the time-based grouping should be done using the timeGrouping field.

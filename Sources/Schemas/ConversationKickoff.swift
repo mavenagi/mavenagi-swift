@@ -17,6 +17,10 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
     public let updatedAt: Date
     /// Whether the agent uses this capability, and whether it still exists.
     public let status: CapabilityStatus
+    /// Who created the capability. For an intelligent field, who wrote the version this response reads. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the capability, as `updatedAt` dates it. For an intelligent field, who last changed this version. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// ID that uniquely identifies this Conversation Kickoff.
     public let kickoffId: EntityId
     /// Additional properties that are not explicitly defined in the schema
@@ -28,6 +32,8 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         createdAt: Date,
         updatedAt: Date,
         status: CapabilityStatus,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         kickoffId: EntityId,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -36,6 +42,8 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.status = status
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.kickoffId = kickoffId
         self.additionalProperties = additionalProperties
     }
@@ -47,6 +55,8 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
         self.status = try container.decode(CapabilityStatus.self, forKey: .status)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.kickoffId = try container.decode(EntityId.self, forKey: .kickoffId)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -59,6 +69,8 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.status, forKey: .status)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.kickoffId, forKey: .kickoffId)
     }
 
@@ -69,6 +81,8 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         case createdAt
         case updatedAt
         case status
+        case createdBy
+        case updatedBy
         case kickoffId
     }
 }

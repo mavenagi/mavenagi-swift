@@ -18,16 +18,37 @@ public struct EventTriggerBase: Codable, Hashable, Sendable {
     /// 
     /// Shown in Agent Designer as "When".
     public let condition: EventCondition?
+    /// Fires the trigger on a timer instead of on events. A scheduled trigger rejects
+    /// `condition` and `wait`, since the schedule decides when it fires. Each fire saves a
+    /// `TRIGGER_SCHEDULE_FIRED` system event referencing this trigger, and the trigger receives
+    /// that event.
+    /// 
+    /// Only allowed on `EVENT_CREATED`.
+    public let schedule: TriggerSchedule?
+    /// Fires the trigger some time after a matching event instead of immediately. Only allowed
+    /// on `EVENT_CREATED`, and a scheduled trigger rejects it.
+    public let wait: TriggerWait?
+    /// Caps how often the trigger is delivered. Deliveries over the limit are dropped, not
+    /// queued or delayed, and each one is recorded as a `SUPPRESSED` trigger execution.
+    /// 
+    /// Only allowed on `EVENT_CREATED`.
+    public let rateLimit: TriggerRateLimit?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
         type: EventTriggerType,
         condition: EventCondition? = nil,
+        schedule: TriggerSchedule? = nil,
+        wait: TriggerWait? = nil,
+        rateLimit: TriggerRateLimit? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.type = type
         self.condition = condition
+        self.schedule = schedule
+        self.wait = wait
+        self.rateLimit = rateLimit
         self.additionalProperties = additionalProperties
     }
 
@@ -35,6 +56,9 @@ public struct EventTriggerBase: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.type = try container.decode(EventTriggerType.self, forKey: .type)
         self.condition = try container.decodeIfPresent(EventCondition.self, forKey: .condition)
+        self.schedule = try container.decodeIfPresent(TriggerSchedule.self, forKey: .schedule)
+        self.wait = try container.decodeIfPresent(TriggerWait.self, forKey: .wait)
+        self.rateLimit = try container.decodeIfPresent(TriggerRateLimit.self, forKey: .rateLimit)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -43,11 +67,17 @@ public struct EventTriggerBase: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.type, forKey: .type)
         try container.encodeIfPresent(self.condition, forKey: .condition)
+        try container.encodeIfPresent(self.schedule, forKey: .schedule)
+        try container.encodeIfPresent(self.wait, forKey: .wait)
+        try container.encodeIfPresent(self.rateLimit, forKey: .rateLimit)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case type
         case condition
+        case schedule
+        case wait
+        case rateLimit
     }
 }

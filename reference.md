@@ -437,6 +437,1412 @@ try await main()
 </dl>
 </details>
 
+## AgentVariants
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">createOrUpdate</a>(request: AgentVariantRequest, requestOptions: RequestOptions?) -> AgentVariantResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a new agent variant, optionally based on an existing variant, or updates it if it already exists.
+
+If a baseVariantId is provided, the new variant is forked from the specified base variant: it shares the base's configuration and starts with an empty working set. A variant's base is fixed when it is created: an update must pass the same baseVariantId (or omit it, if the variant has no base), and is otherwise rejected.
+
+Updating an existing agent variant sets its title and description, clearing the description if the request omits it, and leaves its status unchanged. Updating a deleted one resurrects it in place as an ACTIVE variant, keeping its original ID, creation metadata, and configuration. Creating or resurrecting a variant needs an ACTIVE base (reason `VARIANT_NOT_ACTIVE` otherwise), so resurrect a deleted base variant before its children. Updating an existing variant doesn't, so a retried create still succeeds after its base is archived.
+
+Creating or resurrecting a variant is rejected with reason `VARIANT_LIMIT_REACHED` while the agent is at its limit of ACTIVE variants (25 by default; the error message gives the agent's limit). Archived and deleted variants don't count, so archive one to make room. Updating an existing ACTIVE variant isn't limited.
+
+The response includes the details of the created or updated agent variant.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.createOrUpdate(request: AgentVariantRequest(
+        baseVariantId: EntityIdWithoutAgent(
+            type: .agentVariant,
+            appId: "zendesk",
+            referenceId: "variant_456"
+        ),
+        variantId: EntityIdBase(
+            referenceId: "variant_789"
+        ),
+        title: "Support agent Working 2",
+        description: ""
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentVariantRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">list</a>(request: AgentVariantListRequest, requestOptions: RequestOptions?) -> ListAgentVariantsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List all agent variants for an agent
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.list(request: AgentVariantListRequest(
+        page: 0,
+        size: 20,
+        sortDesc: true
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentVariantListRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">search</a>(request: AgentVariantsSearchRequest, requestOptions: RequestOptions?) -> AgentVariantsSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search an agent's variants, most recently updated first by default. A variant must match every filter given; omitting `filter` returns every ACTIVE variant.
+
+Each result carries the variant's traffic in the agent's latest traffic configuration revision and the number of edits staged in its working set.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.search(request: AgentVariantsSearchRequest(
+        filter: AgentVariantFilter(
+            live: true
+        )
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentVariantsSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">get</a>(variantReferenceId: String, appId: String?, requestOptions: RequestOptions?) -> AgentVariantResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the details of a specific agent variant by its ID
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.get(variantReferenceId: "variantReferenceId_123")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `String` — The referenceId of the agent variant to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**appId:** `String?` — The App ID of the agent variant to get. If not provided the ID of the calling app will be used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">patch</a>(variantReferenceId: String, request: Requests.PatchAgentVariantRequest, requestOptions: RequestOptions?) -> AgentVariantResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a specific agent variant's metadata, such as description or status. The request body can include any of the updatable fields.
+
+A deleted variant can't be patched (reason `VARIANT_NOT_ACTIVE`). Bring it back with createOrUpdate instead, which resurrects it (its base, if it has one, must be ACTIVE).
+
+Setting an archived variant's status back to ACTIVE is rejected with reason `VARIANT_LIMIT_REACHED` while the agent is at its limit of ACTIVE variants.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.patch(
+        variantReferenceId: "variantReferenceId",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `String` — The referenceId of the agent variant to patch.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.PatchAgentVariantRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">updateTrafficConfig</a>(request: UpdateTrafficConfigRequest, requestOptions: RequestOptions?) -> TrafficConfigResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a new traffic configuration revision for the agent in the request context. Traffic
+configuration is agent-wide: each rule names the variant it routes to, and the rules
+together define how the agent's live traffic is split across its variants.
+
+Revisions are never overwritten in place: each call inserts a new revision as the successor to the agent's current one. `expectedRevisionSequence` is required once a revision already exists and acts as a compare-and-swap guard -- it must match the agent's current revision sequence or the call is rejected, ensuring only one caller's update is accepted as the successor to the revision it actually observed.
+
+Every rule's variant must be ACTIVE and have no staged edits in its working set (`VARIANT_HAS_STAGED_EDITS`), even at 0%. The rules must route all of the agent's traffic: their percentages sum to 100, so an empty list is rejected. A revision holds only the split; there is no production or default variant, and a read or write that names no variant is rejected while its entity type is versioned (`VARIANT_REQUIRED`).
+
+Traffic can be changed only while at least one entity type is versioned for the agent (see the agent's `migrations.versionedEntityTypes`). Otherwise the call is rejected with 501.
+
+Shown in Agent Designer as "Traffic Control".
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.updateTrafficConfig(request: UpdateTrafficConfigRequest(
+        rules: [
+            TrafficRule(
+                variantId: EntityId(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x",
+                    organizationId: "organizationId",
+                    agentId: "agentId"
+                ),
+                percentage: 1.1,
+                condition: "condition"
+            ),
+            TrafficRule(
+                variantId: EntityId(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x",
+                    organizationId: "organizationId",
+                    agentId: "agentId"
+                ),
+                percentage: 1.1,
+                condition: "condition"
+            )
+        ]
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `UpdateTrafficConfigRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">getTrafficConfig</a>(trafficConfigReferenceId: String, trafficConfigAppId: String?, requestOptions: RequestOptions?) -> TrafficConfigResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a specific traffic configuration revision of the agent in the request context.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.getTrafficConfig(trafficConfigReferenceId: "trafficConfigReferenceId")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**trafficConfigReferenceId:** `String` — The unique identifier of the traffic configuration to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trafficConfigAppId:** `String?` — The App ID of the traffic configuration to retrieve. If not provided, the ID of the calling app will be used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">getActiveTrafficConfig</a>(requestOptions: RequestOptions?) -> TrafficConfigResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the traffic configuration currently routing live traffic for the agent in the request context.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.getActiveTrafficConfig()
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">listTrafficConfigs</a>(page: Int?, size: Int?, sortDesc: Bool?, requestOptions: RequestOptions?) -> ListTrafficConfigsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the traffic configuration revisions of the agent in the request context, newest first by default.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.listTrafficConfigs()
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**page:** `Int?` — Page number to return, defaults to 0
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**size:** `Int?` — The size of the page to return, defaults to 20. Max 1000.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortDesc:** `Bool?` — Whether to sort descending (newest revision first), defaults to true
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">getEntityEdit</a>(variantReferenceId: String, request: Requests.GetEntityEditByIdRequest, requestOptions: RequestOptions?) -> EntityEditResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the edit staged for one entity in an agent variant's working set. A 404 means nothing is staged for it. `entityId.type` must be `INTELLIGENT_FIELD` or `CHARTER`; any other type is rejected with a 400. A versioned agent setting's staged edit is read with `getSettingEdit`.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.getEntityEdit(
+        variantReferenceId: "variantReferenceId",
+        request: .init(entityId: EntityIdWithoutAgent(
+            type: .agent,
+            appId: "appId",
+            referenceId: "x"
+        ))
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `String` — The referenceId of the agent variant.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.GetEntityEditByIdRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">getSettingEdit</a>(variantReferenceId: String, request: Requests.GetSettingEditRequest, requestOptions: RequestOptions?) -> AgentSettingEdits</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the edit staged for one versioned agent setting in an agent variant's working set, the `getEntityEdit` counterpart for settings. A 404 means nothing is staged for it.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.getSettingEdit(
+        variantReferenceId: "variantReferenceId",
+        request: .init(setting: .systemFallbackMessage)
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `String` — The referenceId of the agent variant.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.GetSettingEditRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">diffWorkingSet</a>(variantReferenceId: String, request: Requests.WorkingSetDiffRequest, requestOptions: RequestOptions?) -> WorkingSetDiffResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Shows what committing an agent variant's working set would change. For each intelligent field that would change, returns one `IntelligentFieldDiff`, and for each charter one `CharterDiff`: `before` is it as the variant's snapshot has it, and `after` is it once the staged edits are applied. Each list is ordered as `compare` orders it. `agentSettings` holds the versioned agent settings the same way, and is absent when the working set changes none.
+
+A field or charter the working set deletes is `deleted`. One created and deleted within the same working set doesn't appear.
+
+To read one entity's staged edit, use `getEntityEdit`, or `getSettingEdit` for a versioned agent setting.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.diffWorkingSet(
+        variantReferenceId: "variantReferenceId",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `String` — The referenceId of the agent variant whose working set to diff.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.WorkingSetDiffRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">discardEdits</a>(variantReferenceId: String, appId: String?, expectedWorkingSetRevision: Int64?, requestOptions: RequestOptions?) -> AgentVariantResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Discards every edit staged in an agent variant's working set, returning the variant to its
+committed configuration. Unrecoverable: the discarded edits are gone.
+
+Succeeds with the variant unchanged when the working set is already empty. Published
+versions of the affected entities are untouched -- only the staged edits are removed.
+
+Pass `expectedWorkingSetRevision` to discard only what you last read: if an edit was staged
+since, the request fails with reason `STALE_WORKING_SET` and nothing is discarded. An
+empty working set succeeds whatever revision is passed, so resending a discard is safe.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.discardEdits(variantReferenceId: "variantReferenceId_123")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `String` — The referenceId of the agent variant whose working set should be discarded.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**appId:** `String?` — The App ID of the agent variant to discard edits for. If not provided, the ID of the calling app will be used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expectedWorkingSetRevision:** `Int64?` — The variant's `workingSetRevision` as last read. If given and the working set has changed since, the request is rejected with reason `STALE_WORKING_SET`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">delete</a>(variantReferenceId: String, appId: String?, requestOptions: RequestOptions?) -> AgentVariantResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an agent variant, and every variant forked from it. A deleted variant is marked DELETED, not erased: `createOrUpdate` with the same ID resurrects it with its configuration. Rejected while the variant has live traffic (reason `CANNOT_ARCHIVE_LIVE_VARIANT`) or while any variant forked from it is ACTIVE.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.delete(variantReferenceId: "variantReferenceId_123")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `String` — The referenceId of the agent variant to delete.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**appId:** `String?` — The App ID of the agent variant field to delete. If not provided, the ID of the calling app will be used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">commit</a>(variantReferenceId: String, appId: String?, request: Requests.AgentVariantCommitRequest, requestOptions: RequestOptions?) -> AgentVariantResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Commits the source variant's staged edits: creates a new agent variant, named by `newVariantId`, whose configuration is the source's plus the edits staged in its working set. The source keeps its own configuration. The response describes the new variant.
+
+The new variant's base is the source's base, even if that base has since been archived, so it takes the source's place next to the same variants. Its `committedFromVariantId` names the source. It's created in the calling app. By default the source's working set is cleared; pass `clearWorkingSet: false` to keep it.
+
+Pass `archiveSource: true` to replace the source: the source is archived in the same transaction that creates the new variant, so either both happen or neither does. The source then no longer counts toward the agent's limit of ACTIVE variants, so a replace succeeds at the limit.
+
+Mint a new `newVariantId` for each commit. A request naming a variant that already exists, deleted ones included, is rejected, so a resend after a lost response fails with `VARIANT_ALREADY_EXISTS`: read the variant by `newVariantId` to see what the first attempt committed.
+
+Rejections:
+- `VARIANT_NOT_ACTIVE`: the source is archived or deleted.
+- `STALE_WORKING_SET`: `expectedWorkingSetRevision` isn't the source's current `workingSetRevision`. Re-read the working set and retry.
+- `WORKING_SET_HAS_UNVERSIONED_EDITS`: the working set holds edits of an entity type or agent setting that isn't versioned for the agent now. This can only happen after Maven turns versioning off for the agent; contact Maven support.
+- `NOTHING_TO_COMMIT`: the staged edits don't change the source's configuration.
+- `VARIANT_ALREADY_EXISTS`: a variant named `newVariantId` already exists.
+- `CANNOT_ARCHIVE_LIVE_VARIANT`: `archiveSource` is true and the source has live traffic, so it can't be archived. Move its traffic elsewhere, or commit without `archiveSource`.
+- `VARIANT_LIMIT_REACHED`: the agent is at its limit of ACTIVE variants (25 by default; the error message gives the agent's limit), and the new variant would exceed it. A commit with `archiveSource: true` doesn't add one, so it isn't refused at the limit. Otherwise, archive or delete a variant, then retry.
+
+`archiveSource: true` can't be combined with `clearWorkingSet: false` (a 400 with no reason), since the kept edits would be left on an archived variant.
+
+Shown in Agent Designer as "Publish".
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.commit(
+        variantReferenceId: "variantReferenceId",
+        request: .init(
+            newVariantId: EntityIdBase(
+                referenceId: "x"
+            ),
+            expectedWorkingSetRevision: 1000000,
+            title: "title"
+        )
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `String` — The referenceId of the agent variant whose staged edits to commit.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**appId:** `String?` — The App ID of the agent variant to commit. If not provided, the ID of the calling app will be used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.AgentVariantCommitRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agentVariants.<a href="/Sources/Resources/AgentVariants/AgentVariantsClient.swift">compare</a>(request: AgentVariantCompareRequest, requestOptions: RequestOptions?) -> AgentVariantCompareResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Compares the intelligent fields, charters and versioned agent settings in two variants' snapshots: what changed going from `fromVariantId`, the baseline, to `toVariantId`, as `git diff <from> <to>` reads. So comparing from a variant's `baseVariantId` to the variant shows what the variant changed. Staged edits aren't included; diff those with `diffWorkingSet`.
+
+Each field that differs is one `IntelligentFieldDiff`, and each charter one `CharterDiff`, oldest change first: `before` is it as `fromVariantId` has it and `after` as `toVariantId` has it. `agentSettings` holds every versioned agent setting on each side when any differs, and is absent when none does. A field or charter at a DELETED version counts as absent, so one deleted in `toVariantId` is `deleted`.
+
+`entityId` narrows the differences to one intelligent field or charter, and `setting` to one versioned agent setting; naming both is rejected with a 400.
+
+Either variant can be archived or deleted. Comparing a variant with itself returns no differences.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agentVariants.compare(request: AgentVariantCompareRequest(
+        fromVariantId: EntityIdWithoutAgent(
+            type: .agentVariant,
+            appId: "zendesk",
+            referenceId: "variant_123"
+        ),
+        toVariantId: EntityIdWithoutAgent(
+            type: .agentVariant,
+            appId: "zendesk",
+            referenceId: "variant_456"
+        )
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentVariantCompareRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Agents
 <details><summary><code>client.agents.<a href="/Sources/Resources/Agents/AgentsClient.swift">search</a>(request: AgentsSearchRequest, requestOptions: RequestOptions?) -> AgentsSearchResponse</code></summary>
 <dl>
@@ -946,6 +2352,211 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.agents.<a href="/Sources/Resources/Agents/AgentsClient.swift">getVersionedSettings</a>(organizationReferenceId: String, agentReferenceId: String, variantReferenceId: String?, variantAppId: String?, requestOptions: RequestOptions?) -> VersionedAgentSettings</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the agent's settings that can be versioned per agent variant (see `AgentSettingName`).
+
+Name a variant exactly when a setting is versioned on the agent (listed in its
+`migrations.versionedEntityTypes`); otherwise it is a 400, with reason `VARIANT_REQUIRED` when no
+variant is named. Each versioned setting is returned as the variant sees it, its staged
+edit over its published snapshot; the rest as the agent holds them.
+
+<Note>**Required permission:** `read:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agents.getVersionedSettings(
+        organizationReferenceId: "organizationReferenceId",
+        agentReferenceId: "agentReferenceId"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationReferenceId:** `String` — The ID of the organization.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**agentReferenceId:** `String` — The ID of the agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variantReferenceId:** `String?` — The agent variant to read the settings through, by reference ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variantAppId:** `String?` — The App ID of the agent variant reference. If not provided, the ID of the calling app will be used.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.<a href="/Sources/Resources/Agents/AgentsClient.swift">patchVersionedSettings</a>(organizationReferenceId: String, agentReferenceId: String, request: Requests.VersionedAgentSettingsPatchRequest, requestOptions: RequestOptions?) -> VersionedAgentSettings</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the agent's settings that can be versioned per agent variant (see `AgentSettingName`).
+Only the specified fields change; a null value clears one.
+
+A specified setting that is versioned on the agent is staged in the named variant, live once
+the variant is published; the rest are updated on the agent directly. The variant rule of
+`getVersionedSettings` applies to the specified settings (to all, when none is specified).
+The response is what `getVersionedSettings` returns for the same variant; with none named,
+versioned settings are omitted.
+
+<Note>**Required permission:** `edit:agents`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.agents.patchVersionedSettings(
+        organizationReferenceId: "organizationReferenceId",
+        agentReferenceId: "agentReferenceId",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**organizationReferenceId:** `String` — The ID of the organization.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**agentReferenceId:** `String` — The ID of the agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.VersionedAgentSettingsPatchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Analytics
 <details><summary><code>client.analytics.<a href="/Sources/Resources/Analytics/AnalyticsClient.swift">getConversationTable</a>(request: ConversationTableRequest, requestOptions: RequestOptions?) -> ConversationTableResponse</code></summary>
 <dl>
@@ -1164,7 +2775,7 @@ try await main()
 
 Export the conversation analytics table to a CSV file.
 
-This outputs the current table view defined by the request. For most programmatic use cases, prefer `getConversationTable` and format client-side. The CSV format may change and should not be relied upon by code consumers. A maximum of 10,000 rows can be exported at a time.
+This outputs the current table view defined by the request. For most programmatic use cases, prefer `getConversationTable` and format client-side. The CSV format may change and should not be relied upon by code consumers.
 
 <Note>**Required permission:** `read:conversations`</Note>
 </dd>
@@ -1607,6 +3218,31 @@ try await main()
 <dd>
 
 Gets an app and its installation status for the agent.
+
+Before installing, read `installationInstructions` for what to gather and set up first, and
+`settingsSchema` for the settings `install` takes.
+
+Installing is often not the last step. Once the app is installed:
+
+1. Follow `instructions`, the app's post-install steps, filled in for this agent. They can
+   name changes to make in the other system, such as a webhook to add.
+2. Each `settingsSchema` entry of type `oauth`, including one nested in a `section`, needs a
+   person to sign in to the other system, which the API cannot do. Ask someone with access to
+   it to open the agent in Agent Designer, go to **Apps**, open this app and click
+   **Connect**. Its value sits at the same path in `settings` as the entry in the schema:
+   `settings.<key>`, or `settings.<section key>.<key>` inside a section. It is connected once
+   that value has an `accessToken` (returned redacted). `status.ok: false` means the
+   connection failed and needs **Reconnect**; a missing value means it was never connected.
+   Connecting re-runs the app's postInstall hook.
+3. An app that imports knowledge creates knowledge bases under its own `appId`, often only
+   once its connection works. Find them with `knowledge.searchKnowledgeBases`, request body
+   `{"filter": {"appIds": [appId]}}`. Check each import with
+   `knowledge.listKnowledgeBaseVersions`: pass the returned `knowledgeBaseId.referenceId` as
+   `knowledgeBaseReferenceId` and the same `appId`. `IN_PROGRESS` is still running,
+   `SUCCEEDED` is done, `FAILED` needs a look, and `CANCELED` was stopped by a cancel request.
+   Both calls need `read:agents`, which a caller holding only app permissions lacks.
+
+<Note>**Required permission:** `read:apps`</Note>
 </dd>
 </dl>
 </dd>
@@ -1665,7 +3301,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.appDirectory.<a href="/Sources/Resources/AppDirectory/AppDirectoryClient.swift">install</a>(appId: String, request: InstallDirectoryAppRequest, requestOptions: RequestOptions?) -> Void</code></summary>
+<details><summary><code>client.appDirectory.<a href="/Sources/Resources/AppDirectory/AppDirectoryClient.swift">install</a>(appId: String, request: InstallDirectoryAppRequest, requestOptions: RequestOptions?) -> MarketplaceAppDetail</code></summary>
 <dl>
 <dd>
 
@@ -1677,7 +3313,15 @@ try await main()
 <dl>
 <dd>
 
-Installs the app on the agent, or updates settings for an existing installation. Re-runs the postInstall lifecycle hook on each call.
+Installs the app on the agent, or updates settings for an existing installation. Re-runs the
+postInstall lifecycle hook on each call. Returns the app as `get` does once the install is
+done, with its settings and post-install `instructions` filled in for the agent.
+
+The app may not work yet. Finish its setup as `get` describes: follow `instructions`, hand
+each `oauth` setting to a person to connect in Agent Designer, and check any knowledge
+import.
+
+<Note>**Required permission:** `install:apps`</Note>
 </dd>
 </dl>
 </dd>
@@ -1919,6 +3563,12 @@ try await main()
 <dd>
 
 Gets a presigned url for uploading a file app setting before installation.
+Upload the file by sending its bytes in an HTTP PUT to the returned url.
+The file must be a PNG, JPEG or web font of at most 2 MB. Once uploaded, it is read back
+as the key's value, including for a key that was cleared.
+
+`settingsKey` is the setting's full path in the app's settings schema. For an image inside a
+`section`, join the section's key and the image's key with a dot, such as `branding.logo`.
 </dd>
 </dl>
 </dd>
@@ -2015,6 +3665,8 @@ try await main()
 
 Search for app settings which have the `$index` key set to the provided value.
 
+Searches only the installations of the calling app, the app whose credentials make the request.
+
 You can set the `$index` key using the Update app settings API.
 
 <Warning>This API currently requires an organization ID and agent ID for any agent which is installed on the app. This requirement will be removed in a future update.</Warning>
@@ -2088,7 +3740,10 @@ try await main()
 <dl>
 <dd>
 
-Get app settings set during installation
+Get the settings of the calling app's installation on the agent. The calling app is the app
+whose credentials make the request, so this cannot read another app's settings. Returns 404
+when the calling app is not installed on the agent. To read another app's settings, use the
+app directory `get` endpoint with that app's ID.
 </dd>
 </dl>
 </dd>
@@ -2151,7 +3806,11 @@ try await main()
 <dl>
 <dd>
 
-Update app settings. Performs a merge of the provided settings with the existing app settings.
+Update the settings of the calling app's installation on the agent. The calling app is the
+app whose credentials make the request, so this cannot change another app's settings. To
+change another app's settings, use the app directory `install` endpoint with that app's ID.
+
+Performs a merge of the provided settings with the existing app settings.
 
 - If a new key is provided, it will be added to the app settings.
 - If an existing key is provided, it will be updated.
@@ -3088,6 +4747,12 @@ for leaf charters as we enforce mutual exclusion among the leafs and
 pick only the highest ranked (lowest numerical value) leaf to include in
 the round. userRank may have gaps.
 
+A charter saved as `ACTIVE` applies to the agent's conversations from its next reply. Create a new
+charter `INACTIVE` and activate it with `patch` once its manual, precondition and references are
+complete. An agent has a limit on how many charters can be `ACTIVE` at once. A change into `ACTIVE`
+past that limit is rejected with a 400 whose message gives the limit; charters that are already
+`ACTIVE` stay editable. `childrenExclusionPolicy` is not part of this request; set it with `patch`.
+
 <Note>**Required permission:** `edit:agents`</Note>
 </dd>
 </dl>
@@ -3505,7 +5170,8 @@ Search for charters matching the provided filters. Supports filtering by
 referenced action IDs and knowledge base IDs to find charters that make
 specific context items available.
 
-Returns both ACTIVE and INACTIVE charters (DELETED charters are excluded).
+Returns both ACTIVE and INACTIVE charters (DELETED charters are excluded). Each result is a
+summary without `description`, `manual`, `references` or `userRank`; read those with `get`.
 
 Results are ordered by the `sort` field (defaults to CreatedAt). Use `sortDesc`
 to control direction (defaults to descending). An empty filter list is
@@ -3880,6 +5546,9 @@ Only required if the ask request wishes to supply conversation level data or whe
 
 Conversations can not be modified using this API. If the conversation already exists then the existing conversation will be returned.
 
+The conversation belongs to the calling app. Whether it is a simulation is fixed here, when it is created: pass
+`simulationContext` to make it one.
+
 After initialization,
 - metadata can be changed using the `updateConversationMetadata` API.
 - messages can be added to the conversation with the `appendNewMessages` or `ask` APIs.
@@ -4117,7 +5786,7 @@ try await main()
 <dl>
 <dd>
 
-**includeLogic:** `Bool?` — Whether to return `logic` on each bot message. Defaults to `true`. Pass `false` to leave it out, which makes the response much smaller.
+**includeLogic:** `Bool?` — Whether to return `logic` on each bot message. Defaults to `true`. Pass `false` to leave it out, which makes the response much smaller. Its `knowledge` item lists the documents the agent reviewed and used, including ones without a URL that `metadata.sources` leaves out.
     
 </dd>
 </dl>
@@ -4363,6 +6032,16 @@ try await main()
 Get an answer from Maven for a given user question. If the user question or its answer already exists,
 they will be reused and will not be updated. Messages do not allow modification once generated.
 
+If no conversation with this ID exists for the calling app, `ask` creates one, and it is live, not a simulation:
+its actions run against real systems. To test without acting on real systems, call `initialize` first with a
+`simulationContext` whose `defaultActionBehavior` is a `fixedResponse`. The lookup uses the calling app only, so
+the ID of a conversation another app created starts a new conversation under the calling app rather than
+continuing that one.
+
+The response leaves out each message's `logic`. Its `summary` and `analysis` are calculated on a delay, so they
+may not reflect this answer yet (for example `summary.matchedCharterIds` or `analysis.intelligentFieldValues`);
+read them later with `get`.
+
 A closed conversation (`open` set to false) takes no new questions and returns a 400.
 
 Concurrency Behavior:
@@ -4476,6 +6155,12 @@ try await main()
 Get an answer from Maven for a given user question with a streaming response. The response will be sent as a stream of events.
 The text portions of stream responses should be concatenated to form the full response text.
 Action and metadata events should overwrite past data and do not need concatenation.
+
+If no conversation with this ID exists for the calling app, `askStream` creates one, and it is live, not a
+simulation: its actions run against real systems. To test without acting on real systems, call `initialize`
+first with a `simulationContext` whose `defaultActionBehavior` is a `fixedResponse`. The lookup uses the calling
+app only, so the ID of a conversation another app created starts a new conversation under the calling app rather
+than continuing that one.
 
 If the user question or its answer already exists, they will be reused and will not be updated.
 Messages do not allow modification once generated.
@@ -6844,16 +8529,21 @@ Create a new intelligent field, or replace it if one already exists with the sam
 `fieldId.referenceId`. Intelligent fields hold LLM-generated values computed for
 entities such as conversations.
 
+To list an agent's fields, or read one, use the capabilities `searchCapabilities` and
+`getCapability` endpoints with capability type `INTELLIGENT_FIELD`.
+
 New fields are created with `status: INACTIVE` and are not evaluated until activated
 with the patch endpoint. A new field created in a `variantId` starts `ACTIVE` instead,
 since it is evaluated only once that variant is published and given traffic; it starts
 `INACTIVE` while the agent is at its limit of active fields. `definition` is limited
 to 5,000 characters.
 
-A replace that names a `variantId` must keep the field's `validationType` as that
-variant has it, or it is rejected with reason `INTELLIGENT_FIELD_TYPE_CHANGED`. To use
-a different type, create a new field. A field deleted in the variant may be recreated
-with any type.
+A replace must keep the field's `validationType`, or it is rejected with reason
+`INTELLIGENT_FIELD_TYPE_CHANGED`; one that names a `variantId` keeps the type as that
+variant has it. To use a different type, create a new field. A deleted field may be
+recreated with any type (for a variant write, one deleted in that variant), but the
+values it computed before the delete keep their old type and drop out of analytics for
+the new one. A replace may change the field's `name`.
 
 <Note>**Required permission:** `edit:agents`</Note>
 </dd>
@@ -7262,6 +8952,10 @@ value was computed.
 Values only exist for fields that were ACTIVE when the entity was evaluated, so a
 newly activated field returns nothing until evaluation has run.
 
+A field can be evaluated again as a conversation goes on, and every successful evaluation is
+returned here, not only the latest. A conversation's `analysis.intelligentFieldValues` shows only the latest
+value for each field; use `createdAfter` and `createdBefore` to see how it changed.
+
 <Note>**Required permission:** `read:agents`</Note>
 </dd>
 </dl>
@@ -7441,6 +9135,13 @@ try await main()
 <dd>
 
 Update a knowledge base or create it if it doesn't exist.
+
+Every knowledge base this endpoint creates has type `API`. The request has no type field.
+
+Creating a knowledge base also opens its first version. To load it, add documents with
+`createKnowledgeDocument` and then call `finalizeKnowledgeBaseVersion`. Do not call
+`createKnowledgeBaseVersion` right after creating the knowledge base: it fails that first
+version and opens a second one. Updating an existing knowledge base does not open a version.
 
 <Note>**Required permission:** `edit:agents`</Note>
 </dd>
@@ -7782,6 +9483,10 @@ try await main()
 
 Rolls the knowledge base back to its previous published version.
 
+<Warning>This endpoint is in development and is not supported on every agent yet. Where it
+isn't, it returns 404. It also returns 404 when the knowledge base has no earlier published
+version to roll back to.</Warning>
+
 <Note>**Required permission:** `edit:agents`</Note>
 </dd>
 </dl>
@@ -7950,8 +9655,13 @@ try await main()
 <dd>
 
 Create a new knowledge base version.
+The knowledge base is looked up under the calling app, so these calls can't reach a knowledge base another app created.
 
 If an existing version is in progress, then that version will be finalized in an error state.
+
+A new knowledge base already has an open first version from `createOrUpdateKnowledgeBase`.
+Add the first documents to that version and finalize it. Call this endpoint for later
+refreshes. Calling it right after creating the knowledge base leaves the first version `FAILED`.
 
 If another version create for the same knowledge base is still in progress, this request may
 return 503 with a `Retry-After` header. Nothing is changed in that case, so it is safe to retry.
@@ -8041,6 +9751,7 @@ try await main()
 <dd>
 
 Finalize the latest knowledge base version. Required to indicate the version is complete. Will throw an exception if the latest version is not in progress.
+The knowledge base is looked up under the calling app, so these calls can't reach a knowledge base another app created.
 
 A `FULL` version starts empty and replaces the live documents. Finalizing a `FULL` version
 with status `SUCCEEDED` (the default when `status` is omitted) succeeds even if no
@@ -8398,6 +10109,7 @@ try await main()
 
 Create or update a knowledge document. Requires an existing knowledge base with an in progress version.
 Will throw an exception if the latest version is not in progress.
+The knowledge base is looked up under the calling app, so these calls can't reach a knowledge base another app created.
 
 <Tip>
 This API maintains document version history. If for the same reference ID none of the `title`, `text`, `sourceUrl`, `metadata` fields
@@ -8505,6 +10217,7 @@ try await main()
 
 Delete knowledge document from a specific version.
 Requires an existing knowledge base with an in progress version of type PARTIAL. Will throw an exception if the version is not in progress.
+The knowledge base is looked up under the calling app, so these calls can't reach a knowledge base another app created.
 
 <Note>**Required permission:** `delete:documents`</Note>
 </dd>
@@ -10150,7 +11863,12 @@ try await main()
 <dl>
 <dd>
 
-Updates an event trigger. `enabled` and `condition` are the editable fields.
+Updates an event trigger. `enabled`, `condition`, `schedule`, `wait` and `rateLimit` are
+the editable fields.
+
+While timing is not available for the agent, setting `schedule`, `wait` or `rateLimit`
+answers 400. Clearing one with an explicit null still succeeds; a trigger whose
+`timingActive` is false is delivered again once none of the three is left.
 
 `PATCH /v1/capabilities/TRIGGER/{referenceId}` with a `status` also turns a trigger on and
 off, the same way it publishes and unpublishes any kind of capability.
@@ -10496,7 +12214,7 @@ Update an app user or create it if it doesn't exist.
 
 When a metadata size limit is enforced for the agent, each `data` entry may be at most 8,192 bytes by default, counting the key and value together, plus one byte, in UTF-8. A larger entry returns a 400 that names the key.
 
-<Note>**Required permission:** `edit:agents`. A user with `executionMode` `SIMULATION` also needs `create:simulations`.</Note>
+<Note>**Required permission:** `ask:agent`. A user with `executionMode` `SIMULATION` also needs `create:simulations`.</Note>
 </dd>
 </dl>
 </dd>

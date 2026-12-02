@@ -22,8 +22,8 @@ public enum ErrorReason: String, Codable, Hashable, CaseIterable, Sendable {
     case variantHasStagedEdits = "VARIANT_HAS_STAGED_EDITS"
     /// The entity type is versioned on this agent, so the request must name the agent variant to read or write. Pass the variant's reference ID, and its owning app where the endpoint takes one; a request that names none is rejected.
     case variantRequired = "VARIANT_REQUIRED"
-    /// The write would change an intelligent field's `validationType` in an agent variant. A field keeps its type across variants; to use a different type, create a new field.
+    /// The write would change an intelligent field's `validationType`. A field keeps its type, in every agent variant; to use a different type, create a new field.
     case intelligentFieldTypeChanged = "INTELLIGENT_FIELD_TYPE_CHANGED"
-    /// The working set holds staged edits of an entity type or agent setting that isn't versioned for the agent now (see `agents.getVersionedEntityTypes`), left from before its versioning was turned off - note that this can only happen in case of a reverted rollout. Committing would  publish them. Discard them with `discardWorkingSetEdits`' `entityType` or `agentSetting`, then retry.
+    /// The working set holds staged edits of an entity type or agent setting that isn't versioned for the agent now (see the agent's `migrations.versionedEntityTypes`), left from before Maven turned its versioning off. Committing would publish them. Contact Maven support, or discard the working set with `discardEdits`.
     case workingSetHasUnversionedEdits = "WORKING_SET_HAS_UNVERSIONED_EDITS"
 }

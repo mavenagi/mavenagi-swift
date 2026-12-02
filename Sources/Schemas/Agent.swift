@@ -7,6 +7,12 @@ public struct Agent: Codable, Hashable, Sendable {
     public let name: String
     /// When the agent was created.
     public let createdAt: Date
+    /// When the agent was last changed, through `patch`, `updateCharterMode`, or a `patchVersionedSettings` write of a setting that isn't versioned on the agent. Staging or publishing a setting versioned on the agent (see `migrations.versionedEntityTypes`) doesn't move it, and neither does a change to the agent's charters, actions, knowledge, or other resources. Maven's own upkeep of the agent, such as recording its default app, does.
+    public let updatedAt: Date?
+    /// Who created the agent. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the agent, as `updatedAt` dates it. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// The environment of the agent. Default is `DEMO`.
     public let environment: AgentEnvironment
     /// The agent's default timezone. This is used when a timezone is not set on a conversation.
@@ -21,9 +27,11 @@ public struct Agent: Codable, Hashable, Sendable {
     /// 
     /// Shown in Agent Designer as "PII Redaction".
     public let enabledPiiCategories: JSONValue
+    /// Where the agent stands in Maven's platform migrations, one field per migration.
+    public let migrations: AgentMigrations
     /// Text shown to end users when the system encounters an error while generating a bot response message.
     /// 
-    /// Omitted while `SYSTEM_FALLBACK_MESSAGE` is in `getVersionedEntityTypes`; read it through `getVersionedSettings`.
+    /// Omitted while `SYSTEM_FALLBACK_MESSAGE` is in `migrations.versionedEntityTypes`; read it through `getVersionedSettings`, naming an agent variant.
     public let systemFallbackMessage: String?
     /// Agent prompting settings.
     public let prompting: AgentPrompting
@@ -38,9 +46,13 @@ public struct Agent: Codable, Hashable, Sendable {
         agentId: EntityId,
         name: String,
         createdAt: Date,
+        updatedAt: Date? = nil,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         environment: AgentEnvironment,
         defaultTimezone: String,
         enabledPiiCategories: JSONValue,
+        migrations: AgentMigrations,
         systemFallbackMessage: String? = nil,
         prompting: AgentPrompting,
         categoryIntelligentFieldId: EntityIdWithoutAgent? = nil,
@@ -49,9 +61,13 @@ public struct Agent: Codable, Hashable, Sendable {
         self.agentId = agentId
         self.name = name
         self.createdAt = createdAt
+        self.updatedAt = updatedAt
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.environment = environment
         self.defaultTimezone = defaultTimezone
         self.enabledPiiCategories = enabledPiiCategories
+        self.migrations = migrations
         self.systemFallbackMessage = systemFallbackMessage
         self.prompting = prompting
         self.categoryIntelligentFieldId = categoryIntelligentFieldId
@@ -63,9 +79,13 @@ public struct Agent: Codable, Hashable, Sendable {
         self.agentId = try container.decode(EntityId.self, forKey: .agentId)
         self.name = try container.decode(String.self, forKey: .name)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
+        self.updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.environment = try container.decode(AgentEnvironment.self, forKey: .environment)
         self.defaultTimezone = try container.decode(String.self, forKey: .defaultTimezone)
         self.enabledPiiCategories = try container.decode(JSONValue.self, forKey: .enabledPiiCategories)
+        self.migrations = try container.decode(AgentMigrations.self, forKey: .migrations)
         self.systemFallbackMessage = try container.decodeIfPresent(String.self, forKey: .systemFallbackMessage)
         self.prompting = try container.decode(AgentPrompting.self, forKey: .prompting)
         self.categoryIntelligentFieldId = try container.decodeIfPresent(EntityIdWithoutAgent.self, forKey: .categoryIntelligentFieldId)
@@ -78,9 +98,13 @@ public struct Agent: Codable, Hashable, Sendable {
         try container.encode(self.agentId, forKey: .agentId)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.createdAt, forKey: .createdAt)
+        try container.encodeIfPresent(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.environment, forKey: .environment)
         try container.encode(self.defaultTimezone, forKey: .defaultTimezone)
         try container.encode(self.enabledPiiCategories, forKey: .enabledPiiCategories)
+        try container.encode(self.migrations, forKey: .migrations)
         try container.encodeIfPresent(self.systemFallbackMessage, forKey: .systemFallbackMessage)
         try container.encode(self.prompting, forKey: .prompting)
         try container.encodeIfPresent(self.categoryIntelligentFieldId, forKey: .categoryIntelligentFieldId)
@@ -91,9 +115,13 @@ public struct Agent: Codable, Hashable, Sendable {
         case agentId
         case name
         case createdAt
+        case updatedAt
+        case createdBy
+        case updatedBy
         case environment
         case defaultTimezone
         case enabledPiiCategories
+        case migrations
         case systemFallbackMessage
         case prompting
         case categoryIntelligentFieldId

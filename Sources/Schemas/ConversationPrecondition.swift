@@ -456,7 +456,9 @@ public enum ConversationPrecondition: Codable, Hashable, Sendable {
 
     public struct IntelligentField: Codable, Hashable, Sendable {
         public let conversationPreconditionType: String = "intelligentField"
-        /// The ID of the intelligent field.
+        /// The ID of the intelligent field. It must be an active field with entityType `CONVERSATION`.
+        /// `appId` is the app that created the field (for example `agent-designer` for a field made in
+        /// Agent Designer); a field that doesn't exist under that app is rejected with a 404.
         public let fieldIdWithoutAgent: EntityIdWithoutAgent
         /// The condition to evaluate against the field's value.
         public let fieldCondition: FieldCondition

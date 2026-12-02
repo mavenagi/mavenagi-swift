@@ -30,6 +30,10 @@ public struct ActionResponse: Codable, Hashable, Sendable {
     public let updatedAt: Date
     /// Whether the agent uses this capability, and whether it still exists.
     public let status: CapabilityStatus
+    /// Who created the capability. For an intelligent field, who wrote the version this response reads. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the capability, as `updatedAt` dates it. For an intelligent field, who last changed this version. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// ID that uniquely identifies this action
     public let actionId: EntityId
     /// The instructions given to the LLM when determining whether to execute the action.
@@ -68,6 +72,8 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         createdAt: Date,
         updatedAt: Date,
         status: CapabilityStatus,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         actionId: EntityId,
         instructions: String? = nil,
         llmInclusionStatus: LlmInclusionStatus,
@@ -87,6 +93,8 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.status = status
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.actionId = actionId
         self.instructions = instructions
         self.llmInclusionStatus = llmInclusionStatus
@@ -109,6 +117,8 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
         self.status = try container.decode(CapabilityStatus.self, forKey: .status)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.actionId = try container.decode(EntityId.self, forKey: .actionId)
         self.instructions = try container.decodeIfPresent(String.self, forKey: .instructions)
         self.llmInclusionStatus = try container.decode(LlmInclusionStatus.self, forKey: .llmInclusionStatus)
@@ -132,6 +142,8 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.status, forKey: .status)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.actionId, forKey: .actionId)
         try container.encodeIfPresent(self.instructions, forKey: .instructions)
         try container.encode(self.llmInclusionStatus, forKey: .llmInclusionStatus)
@@ -153,6 +165,8 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         case createdAt
         case updatedAt
         case status
+        case createdBy
+        case updatedBy
         case actionId
         case instructions
         case llmInclusionStatus

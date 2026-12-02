@@ -6,16 +6,28 @@ extension Requests {
         public let enabled: Bool?
         /// Narrows which events fire this trigger. Omitted leaves the current condition alone; an explicit null removes it, so the trigger fires for every event again.
         public let condition: Nullable<EventCondition>?
+        /// Fires the trigger on a timer instead of on events. Omitted leaves the schedule alone; an explicit null removes it. Setting a different schedule resets its fire count; sending the same one keeps it. Changing `spec`, `endAt` or `maxFires` counts as a new schedule and restarts the count.
+        public let schedule: Nullable<TriggerSchedule>?
+        /// Fires the trigger some time after its event instead of immediately. Omitted leaves the wait alone; an explicit null removes it.
+        public let wait: Nullable<TriggerWait>?
+        /// Caps how often the trigger is delivered. Omitted leaves the rate limit alone; an explicit null removes it.
+        public let rateLimit: Nullable<TriggerRateLimit>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
         public init(
             enabled: Bool? = nil,
             condition: Nullable<EventCondition>? = nil,
+            schedule: Nullable<TriggerSchedule>? = nil,
+            wait: Nullable<TriggerWait>? = nil,
+            rateLimit: Nullable<TriggerRateLimit>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.enabled = enabled
             self.condition = condition
+            self.schedule = schedule
+            self.wait = wait
+            self.rateLimit = rateLimit
             self.additionalProperties = additionalProperties
         }
 
@@ -23,6 +35,9 @@ extension Requests {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.enabled = try container.decodeIfPresent(Bool.self, forKey: .enabled)
             self.condition = try container.decodeNullableIfPresent(EventCondition.self, forKey: .condition)
+            self.schedule = try container.decodeNullableIfPresent(TriggerSchedule.self, forKey: .schedule)
+            self.wait = try container.decodeNullableIfPresent(TriggerWait.self, forKey: .wait)
+            self.rateLimit = try container.decodeNullableIfPresent(TriggerRateLimit.self, forKey: .rateLimit)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -31,12 +46,18 @@ extension Requests {
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.enabled, forKey: .enabled)
             try container.encodeNullableIfPresent(self.condition, forKey: .condition)
+            try container.encodeNullableIfPresent(self.schedule, forKey: .schedule)
+            try container.encodeNullableIfPresent(self.wait, forKey: .wait)
+            try container.encodeNullableIfPresent(self.rateLimit, forKey: .rateLimit)
         }
 
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
             case enabled
             case condition
+            case schedule
+            case wait
+            case rateLimit
         }
     }
 }

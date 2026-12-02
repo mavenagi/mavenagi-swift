@@ -31,6 +31,8 @@ import Api
                           "referenceId": "x"
                         }
                       },
+                      "nextFireAt": "2024-01-15T09:30:00Z",
+                      "timingActive": true,
                       "type": "CONVERSATION_CREATED",
                       "condition": {
                         "eventConditionType": "userEventName",
@@ -40,11 +42,62 @@ import Api
                           "BUTTON_CLICKED"
                         ]
                       },
+                      "schedule": {
+                        "spec": {
+                          "scheduleType": "interval",
+                          "every": "DAY",
+                          "at": "at",
+                          "timezone": "timezone",
+                          "day": "MONDAY"
+                        },
+                        "endAt": "2024-01-15T09:30:00Z",
+                        "maxFires": 1
+                      },
+                      "wait": {
+                        "waitType": "delay",
+                        "per": "AGENT",
+                        "after": {
+                          "value": 1,
+                          "unit": "MINUTES"
+                        }
+                      },
+                      "rateLimit": {
+                        "max": 1,
+                        "window": {
+                          "value": 1,
+                          "unit": "MINUTES"
+                        },
+                        "per": "AGENT"
+                      },
                       "name": "name",
                       "description": "description",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
-                      "status": "ACTIVE"
+                      "status": "ACTIVE",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      }
                     },
                     {
                       "triggerId": {
@@ -67,6 +120,8 @@ import Api
                           "referenceId": "x"
                         }
                       },
+                      "nextFireAt": "2024-01-15T09:30:00Z",
+                      "timingActive": true,
                       "type": "CONVERSATION_CREATED",
                       "condition": {
                         "eventConditionType": "userEventName",
@@ -76,11 +131,62 @@ import Api
                           "BUTTON_CLICKED"
                         ]
                       },
+                      "schedule": {
+                        "spec": {
+                          "scheduleType": "interval",
+                          "every": "DAY",
+                          "at": "at",
+                          "timezone": "timezone",
+                          "day": "MONDAY"
+                        },
+                        "endAt": "2024-01-15T09:30:00Z",
+                        "maxFires": 1
+                      },
+                      "wait": {
+                        "waitType": "delay",
+                        "per": "AGENT",
+                        "after": {
+                          "value": 1,
+                          "unit": "MINUTES"
+                        }
+                      },
+                      "rateLimit": {
+                        "max": 1,
+                        "window": {
+                          "value": 1,
+                          "unit": "MINUTES"
+                        },
+                        "per": "AGENT"
+                      },
                       "name": "name",
                       "description": "description",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
-                      "status": "ACTIVE"
+                      "status": "ACTIVE",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      }
                     }
                   ],
                   "number": 1,
@@ -107,6 +213,8 @@ import Api
                         referenceId: "x"
                     ),
                     enabled: true,
+                    nextFireAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    timingActive: Optional(true),
                     type: .conversationCreated,
                     condition: Optional(.userEventName(
                         .init(
@@ -117,11 +225,66 @@ import Api
                             ]
                         )
                     )),
+                    schedule: Optional(TriggerSchedule(
+                        spec: .interval(
+                            .init(
+                                every: .day,
+                                at: Optional("at"),
+                                timezone: Optional("timezone"),
+                                day: Optional(.monday)
+                            )
+                        ),
+                        endAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                        maxFires: Optional(1)
+                    )),
+                    wait: Optional(.delay(
+                        .init(
+                            per: Optional(.agent),
+                            after: TimeSpan(
+                                value: 1,
+                                unit: .minutes
+                            )
+                        )
+                    )),
+                    rateLimit: Optional(TriggerRateLimit(
+                        max: Optional(1),
+                        window: TimeSpan(
+                            value: 1,
+                            unit: .minutes
+                        ),
+                        per: Optional(.agent)
+                    )),
                     name: "name",
                     description: Optional("description"),
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    status: .active
+                    status: .active,
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    ))
                 ),
                 EventTriggerResponse(
                     triggerId: EntityId(
@@ -132,6 +295,8 @@ import Api
                         referenceId: "x"
                     ),
                     enabled: true,
+                    nextFireAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    timingActive: Optional(true),
                     type: .conversationCreated,
                     condition: Optional(.userEventName(
                         .init(
@@ -142,11 +307,66 @@ import Api
                             ]
                         )
                     )),
+                    schedule: Optional(TriggerSchedule(
+                        spec: .interval(
+                            .init(
+                                every: .day,
+                                at: Optional("at"),
+                                timezone: Optional("timezone"),
+                                day: Optional(.monday)
+                            )
+                        ),
+                        endAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                        maxFires: Optional(1)
+                    )),
+                    wait: Optional(.delay(
+                        .init(
+                            per: Optional(.agent),
+                            after: TimeSpan(
+                                value: 1,
+                                unit: .minutes
+                            )
+                        )
+                    )),
+                    rateLimit: Optional(TriggerRateLimit(
+                        max: Optional(1),
+                        window: TimeSpan(
+                            value: 1,
+                            unit: .minutes
+                        ),
+                        per: Optional(.agent)
+                    )),
                     name: "name",
                     description: Optional("description"),
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    status: .active
+                    status: .active,
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    ))
                 )
             ],
             number: 1,
@@ -287,6 +507,8 @@ import Api
                     "referenceId": "x"
                   },
                   "enabled": true,
+                  "nextFireAt": "2024-01-15T09:30:00Z",
+                  "timingActive": true,
                   "type": "CONVERSATION_CREATED",
                   "condition": {
                     "eventConditionType": "userEventName",
@@ -296,11 +518,62 @@ import Api
                       "BUTTON_CLICKED"
                     ]
                   },
+                  "schedule": {
+                    "spec": {
+                      "scheduleType": "interval",
+                      "every": "DAY",
+                      "at": "at",
+                      "timezone": "timezone",
+                      "day": "MONDAY"
+                    },
+                    "endAt": "2024-01-15T09:30:00Z",
+                    "maxFires": 1
+                  },
+                  "wait": {
+                    "waitType": "delay",
+                    "per": "AGENT",
+                    "after": {
+                      "value": 1,
+                      "unit": "MINUTES"
+                    }
+                  },
+                  "rateLimit": {
+                    "max": 1,
+                    "window": {
+                      "value": 1,
+                      "unit": "MINUTES"
+                    },
+                    "per": "AGENT"
+                  },
                   "name": "name",
                   "description": "description",
                   "createdAt": "2024-01-15T09:30:00Z",
                   "updatedAt": "2024-01-15T09:30:00Z",
-                  "status": "ACTIVE"
+                  "status": "ACTIVE",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  }
                 }
                 """.utf8
             )
@@ -319,6 +592,8 @@ import Api
                 referenceId: "x"
             ),
             enabled: true,
+            nextFireAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            timingActive: Optional(true),
             type: .conversationCreated,
             condition: Optional(.userEventName(
                 .init(
@@ -329,11 +604,66 @@ import Api
                     ]
                 )
             )),
+            schedule: Optional(TriggerSchedule(
+                spec: .interval(
+                    .init(
+                        every: .day,
+                        at: Optional("at"),
+                        timezone: Optional("timezone"),
+                        day: Optional(.monday)
+                    )
+                ),
+                endAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                maxFires: Optional(1)
+            )),
+            wait: Optional(.delay(
+                .init(
+                    per: Optional(.agent),
+                    after: TimeSpan(
+                        value: 1,
+                        unit: .minutes
+                    )
+                )
+            )),
+            rateLimit: Optional(TriggerRateLimit(
+                max: Optional(1),
+                window: TimeSpan(
+                    value: 1,
+                    unit: .minutes
+                ),
+                per: Optional(.agent)
+            )),
             name: "name",
             description: Optional("description"),
             createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-            status: .active
+            status: .active,
+            createdBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            )),
+            updatedBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            ))
         )
         let response = try await client.triggers.partialUpdate(
             triggerReferenceId: "triggerReferenceId",

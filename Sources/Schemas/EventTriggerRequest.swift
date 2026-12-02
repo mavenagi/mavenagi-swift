@@ -18,6 +18,21 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
     /// 
     /// Shown in Agent Designer as "When".
     public let condition: EventCondition?
+    /// Fires the trigger on a timer instead of on events. A scheduled trigger rejects
+    /// `condition` and `wait`, since the schedule decides when it fires. Each fire saves a
+    /// `TRIGGER_SCHEDULE_FIRED` system event referencing this trigger, and the trigger receives
+    /// that event.
+    /// 
+    /// Only allowed on `EVENT_CREATED`.
+    public let schedule: TriggerSchedule?
+    /// Fires the trigger some time after a matching event instead of immediately. Only allowed
+    /// on `EVENT_CREATED`, and a scheduled trigger rejects it.
+    public let wait: TriggerWait?
+    /// Caps how often the trigger is delivered. Deliveries over the limit are dropped, not
+    /// queued or delayed, and each one is recorded as a `SUPPRESSED` trigger execution.
+    /// 
+    /// Only allowed on `EVENT_CREATED`.
+    public let rateLimit: TriggerRateLimit?
     /// The name of the trigger, displayed to end users. If not set, a name is derived from the app ID and trigger type.
     public let name: String?
     /// The description of what the event trigger does, shown in the Maven Dashboard
@@ -30,6 +45,9 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
     public init(
         type: EventTriggerType,
         condition: EventCondition? = nil,
+        schedule: TriggerSchedule? = nil,
+        wait: TriggerWait? = nil,
+        rateLimit: TriggerRateLimit? = nil,
         name: String? = nil,
         description: String,
         triggerId: EntityIdBase,
@@ -37,6 +55,9 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
     ) {
         self.type = type
         self.condition = condition
+        self.schedule = schedule
+        self.wait = wait
+        self.rateLimit = rateLimit
         self.name = name
         self.description = description
         self.triggerId = triggerId
@@ -47,6 +68,9 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.type = try container.decode(EventTriggerType.self, forKey: .type)
         self.condition = try container.decodeIfPresent(EventCondition.self, forKey: .condition)
+        self.schedule = try container.decodeIfPresent(TriggerSchedule.self, forKey: .schedule)
+        self.wait = try container.decodeIfPresent(TriggerWait.self, forKey: .wait)
+        self.rateLimit = try container.decodeIfPresent(TriggerRateLimit.self, forKey: .rateLimit)
         self.name = try container.decodeIfPresent(String.self, forKey: .name)
         self.description = try container.decode(String.self, forKey: .description)
         self.triggerId = try container.decode(EntityIdBase.self, forKey: .triggerId)
@@ -58,6 +82,9 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.type, forKey: .type)
         try container.encodeIfPresent(self.condition, forKey: .condition)
+        try container.encodeIfPresent(self.schedule, forKey: .schedule)
+        try container.encodeIfPresent(self.wait, forKey: .wait)
+        try container.encodeIfPresent(self.rateLimit, forKey: .rateLimit)
         try container.encodeIfPresent(self.name, forKey: .name)
         try container.encode(self.description, forKey: .description)
         try container.encode(self.triggerId, forKey: .triggerId)
@@ -67,6 +94,9 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case type
         case condition
+        case schedule
+        case wait
+        case rateLimit
         case name
         case description
         case triggerId

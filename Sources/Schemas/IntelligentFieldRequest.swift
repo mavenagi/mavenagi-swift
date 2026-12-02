@@ -1,7 +1,7 @@
 import Foundation
 
 public struct IntelligentFieldRequest: Codable, Hashable, Sendable {
-    /// Target entity type for evaluation. CONVERSATION is supported, and AGENT_USER is supported for agents with user-level intelligent fields enabled. The backend will return an error for other types. Shown in Agent Designer as "Target", with `CONVERSATION` as "On conversations" and `AGENT_USER` as "On users".
+    /// Target entity type for evaluation. CONVERSATION is supported, and AGENT_USER is supported for agents with user-level intelligent fields enabled. The backend will return an error for other types. Only a `CONVERSATION` field can be used in a charter or segment precondition. An `AGENT_USER` field has no value on a conversation, so a precondition that names one is rejected. Shown in Agent Designer as "Target", with `CONVERSATION` as "On conversations" and `AGENT_USER` as "On users".
     public let entityType: EntityType
     /// On a request, the agent variant to stage the write in. On a response, the variant the request named, if any; absent when it named none.
     public let variantId: EntityIdWithoutAgent?

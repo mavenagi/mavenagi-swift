@@ -39,7 +39,7 @@ public final class AnalyticsClient: Sendable {
 
     /// Export the conversation analytics table to a CSV file.
     /// 
-    /// This outputs the current table view defined by the request. For most programmatic use cases, prefer `getConversationTable` and format client-side. The CSV format may change and should not be relied upon by code consumers. A maximum of 10,000 rows can be exported at a time.
+    /// This outputs the current table view defined by the request. For most programmatic use cases, prefer `getConversationTable` and format client-side. The CSV format may change and should not be relied upon by code consumers.
     /// 
     /// <Note>**Required permission:** `read:conversations`</Note>
     ///

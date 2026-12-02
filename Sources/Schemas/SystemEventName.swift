@@ -29,6 +29,10 @@ public enum SystemEventName: String, Codable, Hashable, CaseIterable, Sendable {
     case botReplyCreated = "BOT_REPLY_CREATED"
     /// The user sent a message in a conversation. `references` carries the conversation and the message. Unlike `BOT_REPLY_CREATED`, it is recorded as soon as Maven saves the message, without waiting for analysis. Each message is recorded once.
     case userMessageCreated = "USER_MESSAGE_CREATED"
+    /// A scheduled event trigger came due. `references` carries the trigger, and `contextInfo.additionalData` carries the time it was due as `scheduledFor`. Maven saves one per fire, and only that trigger receives it: no other trigger can match one, so a schedule fire never starts a chain of triggers. A trigger condition that names it is rejected with 400. In development.
+    case triggerScheduleFired = "TRIGGER_SCHEDULE_FIRED"
     /// An intelligent field's value on a conversation or agent user was set or changed. `references` carries the field and the conversation or agent user the value belongs to; `contextInfo.additionalData` carries the new `value` and the `previousValue` (see `AdditionalDataKey`). A string value is written as is, a boolean or number as its text (`true`, `3`), and a multi-select's options as a JSON array. A key is absent when its value is undetermined or, for `previousValue`, when the field had no previous value.
     case intelligentFieldValueChanged = "INTELLIGENT_FIELD_VALUE_CHANGED"
+    /// An agent was created. Maven records this event for the organization, not for the new agent, so Maven's record of it is not returned by an agent's event search and does not fire an agent's triggers. Agents created before this event existed have none, and a rare failure can leave one out.
+    case agentCreated = "AGENT_CREATED"
 }

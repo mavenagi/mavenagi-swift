@@ -3,11 +3,7 @@ import Foundation
 public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
     /// ID that uniquely identifies this intelligent field
     public let fieldId: EntityId
-    /// Who wrote this version of the field. Absent when no one was recorded. Shown in Agent Designer as "Created by" on a field a variant adds.
-    public let createdBy: ChangeAuthor?
-    /// Who last changed this version of the field. Absent when no one was recorded. Shown in Agent Designer as "Modified by" on a field a variant changes.
-    public let updatedBy: ChangeAuthor?
-    /// Target entity type for evaluation. CONVERSATION is supported, and AGENT_USER is supported for agents with user-level intelligent fields enabled. The backend will return an error for other types. Shown in Agent Designer as "Target", with `CONVERSATION` as "On conversations" and `AGENT_USER` as "On users".
+    /// Target entity type for evaluation. CONVERSATION is supported, and AGENT_USER is supported for agents with user-level intelligent fields enabled. The backend will return an error for other types. Only a `CONVERSATION` field can be used in a charter or segment precondition. An `AGENT_USER` field has no value on a conversation, so a precondition that names one is rejected. Shown in Agent Designer as "Target", with `CONVERSATION` as "On conversations" and `AGENT_USER` as "On users".
     public let entityType: EntityType
     /// On a request, the agent variant to stage the write in. On a response, the variant the request named, if any; absent when it named none.
     public let variantId: EntityIdWithoutAgent?
@@ -43,6 +39,10 @@ public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
     public let updatedAt: Date
     /// Whether the agent uses this capability, and whether it still exists.
     public let status: CapabilityStatus
+    /// Who created the capability. For an intelligent field, who wrote the version this response reads. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the capability, as `updatedAt` dates it. For an intelligent field, who last changed this version. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// Charters whose precondition references this intelligent field. A field referenced by
     /// an active precondition cannot be deactivated.
     public let referencingCharters: [CharterSummary]?
@@ -51,8 +51,6 @@ public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
 
     public init(
         fieldId: EntityId,
-        createdBy: ChangeAuthor? = nil,
-        updatedBy: ChangeAuthor? = nil,
         entityType: EntityType,
         variantId: EntityIdWithoutAgent? = nil,
         validationType: IntelligentFieldType,
@@ -63,12 +61,12 @@ public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
         createdAt: Date,
         updatedAt: Date,
         status: CapabilityStatus,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         referencingCharters: [CharterSummary]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.fieldId = fieldId
-        self.createdBy = createdBy
-        self.updatedBy = updatedBy
         self.entityType = entityType
         self.variantId = variantId
         self.validationType = validationType
@@ -79,6 +77,8 @@ public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.status = status
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.referencingCharters = referencingCharters
         self.additionalProperties = additionalProperties
     }
@@ -86,8 +86,6 @@ public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.fieldId = try container.decode(EntityId.self, forKey: .fieldId)
-        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
-        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.entityType = try container.decode(EntityType.self, forKey: .entityType)
         self.variantId = try container.decodeIfPresent(EntityIdWithoutAgent.self, forKey: .variantId)
         self.validationType = try container.decode(IntelligentFieldType.self, forKey: .validationType)
@@ -98,6 +96,8 @@ public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
         self.status = try container.decode(CapabilityStatus.self, forKey: .status)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.referencingCharters = try container.decodeIfPresent([CharterSummary].self, forKey: .referencingCharters)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -106,8 +106,6 @@ public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.fieldId, forKey: .fieldId)
-        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
-        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.entityType, forKey: .entityType)
         try container.encodeIfPresent(self.variantId, forKey: .variantId)
         try container.encode(self.validationType, forKey: .validationType)
@@ -118,14 +116,14 @@ public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.status, forKey: .status)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encodeIfPresent(self.referencingCharters, forKey: .referencingCharters)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case fieldId
-        case createdBy
-        case updatedBy
         case entityType
         case variantId
         case validationType
@@ -136,6 +134,8 @@ public struct IntelligentFieldDetailResponse: Codable, Hashable, Sendable {
         case createdAt
         case updatedAt
         case status
+        case createdBy
+        case updatedBy
         case referencingCharters
     }
 }

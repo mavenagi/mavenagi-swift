@@ -34,8 +34,8 @@ public enum ResolutionStatus: String, Codable, Hashable, CaseIterable, Sendable 
     /// transcript found a handoff, or a handoff action that Maven recognizes ran successfully.
     /// The AI analysis can be wrong. Once escalation is detected, later messages do not undo
     /// it, but the earlier checks, such as `NEGATIVE_FEEDBACK`, still take precedence. Agent
-    /// Assist copilot conversations are never `ESCALATED`, in any mode: those tagged `copilot`
-    /// or `copilot-research` count as `RESOLVED` instead, and copilot chat and Advice
+    /// Assist copilot conversations are never `ESCALATED`, in any mode: those tagged `copilot`,
+    /// `copilot-research` or `copilot-advice` count as `RESOLVED` instead, and copilot chat
     /// conversations are `INELIGIBLE`. Billing status: not billable. Shown in Agent
     /// Designer as "Escalated".
     case escalated = "ESCALATED"
@@ -55,8 +55,8 @@ public enum ResolutionStatus: String, Codable, Hashable, CaseIterable, Sendable 
     /// A voice call of 5 seconds or less, measured from the first message to the last. Billing
     /// status: not eligible. Shown in Agent Designer as "Hangup".
     case hangup = "HANGUP"
-    /// A copilot chat or Advice conversation (tagged `copilot-chat` or `copilot-advice`). Other
-    /// Agent Assist copilot conversations, such as those tagged `copilot` or `copilot-research`,
+    /// A copilot chat conversation (tagged `copilot-chat`). Other Agent Assist copilot
+    /// conversations, such as those tagged `copilot`, `copilot-research` or `copilot-advice`,
     /// keep the normal statuses but are never `ESCALATED`. Billing status: not eligible. Shown in
     /// Agent Designer as "Ineligible". Not the same as the `INELIGIBLE` billing status, which
     /// covers every not eligible status.

@@ -2,6 +2,10 @@ import Foundation
 
 public struct ConversationTableRequest: Codable, Hashable, Sendable {
     /// Optional filter applied to refine the conversation data before processing.
+    /// 
+    /// The filter's defaults apply even when it is omitted: simulations and conversations that
+    /// aren't eligible for billing are left out. To count every conversation, set
+    /// `simulationFilter` to `ALL` and list every billing status in `billable`.
     public let conversationFilter: ConversationFilter?
     /// IANA timezone identifier (e.g., "America/Los_Angeles").
     /// When provided, time-based groupings (e.g., DAY) and date filters are evaluated in this timezone;
@@ -10,8 +14,14 @@ public struct ConversationTableRequest: Codable, Hashable, Sendable {
     /// Defines the time interval for grouping data. If specified, data is grouped accordingly  based on the time they were created. Example: If set to "DAY," data will be aggregated by day.
     public let timeGrouping: TimeInterval?
     /// Specifies the fields by which data should be grouped. Each unique combination forms a row.
+    /// At most 3 fields.
     /// If multiple fields are provided, the result is grouped by their unique value combinations.
-    /// If empty, all data is aggregated into a single row. |
+    /// If empty, all data is aggregated into a single row.
+    /// A conversation with no value for a grouped field is left out of every row. The one
+    /// exception is `Variant`, which counts conversations without one under `BEFORE_VERSIONING`.
+    /// With several groupings, a conversation must have a value for every grouped field to be
+    /// counted, so grouping by fields that are often empty, such as `QualityReason`, can return
+    /// few or no rows. Group by fewer fields, or filter, to count those conversations.
     /// Note: The field `CreatedAt` should not be used here, all time-based grouping should be done using the `timeGrouping` field.
     public let fieldGroupings: [ConversationGroupBy]
     /// Specifies the metrics to be displayed as columns. Column headers act as keys, with computed metric values as their mapped values. There needs to be at least one column definition in the table request.
