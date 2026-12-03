@@ -30,6 +30,9 @@ extension Requests {
         public let segmentIds: [EntityId]?
         /// How often the knowledge base should be refreshed.
         public let refreshFrequency: KnowledgeBaseRefreshFrequency?
+        /// The Function versions that sync this knowledge base. A null value unbinds it, so the
+        /// app's own handler syncs it again.
+        public let functionBindings: Nullable<KnowledgeBaseFunctionBindings>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -42,6 +45,7 @@ extension Requests {
             segmentId: Nullable<EntityId>? = nil,
             segmentIds: [EntityId]? = nil,
             refreshFrequency: KnowledgeBaseRefreshFrequency? = nil,
+            functionBindings: Nullable<KnowledgeBaseFunctionBindings>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.appId = appId
@@ -52,6 +56,7 @@ extension Requests {
             self.segmentId = segmentId
             self.segmentIds = segmentIds
             self.refreshFrequency = refreshFrequency
+            self.functionBindings = functionBindings
             self.additionalProperties = additionalProperties
         }
 
@@ -65,6 +70,7 @@ extension Requests {
             self.segmentId = try container.decodeNullableIfPresent(EntityId.self, forKey: .segmentId)
             self.segmentIds = try container.decodeIfPresent([EntityId].self, forKey: .segmentIds)
             self.refreshFrequency = try container.decodeIfPresent(KnowledgeBaseRefreshFrequency.self, forKey: .refreshFrequency)
+            self.functionBindings = try container.decodeNullableIfPresent(KnowledgeBaseFunctionBindings.self, forKey: .functionBindings)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -79,6 +85,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.segmentId, forKey: .segmentId)
             try container.encodeIfPresent(self.segmentIds, forKey: .segmentIds)
             try container.encodeIfPresent(self.refreshFrequency, forKey: .refreshFrequency)
+            try container.encodeNullableIfPresent(self.functionBindings, forKey: .functionBindings)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -91,6 +98,7 @@ extension Requests {
             case segmentId
             case segmentIds
             case refreshFrequency
+            case functionBindings
         }
     }
 }

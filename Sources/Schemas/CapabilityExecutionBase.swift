@@ -28,6 +28,11 @@ public struct CapabilityExecutionBase: Codable, Hashable, Sendable {
     public let subjectId: EntityId
     /// When the execution was recorded. Results are ordered by this field.
     public let createdAt: Date
+    /// Who the execution was recorded for. Event Triggers usually fire in the background, so
+    /// most trigger executions read "Maven AGI" with no `actingAppId`; one recorded while
+    /// handling a caller's request names that caller. Always absent on Conversation Kickoff
+    /// executions, which record no author, and absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -42,6 +47,7 @@ public struct CapabilityExecutionBase: Codable, Hashable, Sendable {
         executionMode: ExecutionMode,
         subjectId: EntityId,
         createdAt: Date,
+        createdBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.capabilityId = capabilityId
@@ -54,6 +60,7 @@ public struct CapabilityExecutionBase: Codable, Hashable, Sendable {
         self.executionMode = executionMode
         self.subjectId = subjectId
         self.createdAt = createdAt
+        self.createdBy = createdBy
         self.additionalProperties = additionalProperties
     }
 
@@ -69,6 +76,7 @@ public struct CapabilityExecutionBase: Codable, Hashable, Sendable {
         self.executionMode = try container.decode(ExecutionMode.self, forKey: .executionMode)
         self.subjectId = try container.decode(EntityId.self, forKey: .subjectId)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -85,6 +93,7 @@ public struct CapabilityExecutionBase: Codable, Hashable, Sendable {
         try container.encode(self.executionMode, forKey: .executionMode)
         try container.encode(self.subjectId, forKey: .subjectId)
         try container.encode(self.createdAt, forKey: .createdAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -99,5 +108,6 @@ public struct CapabilityExecutionBase: Codable, Hashable, Sendable {
         case executionMode
         case subjectId
         case createdAt
+        case createdBy
     }
 }

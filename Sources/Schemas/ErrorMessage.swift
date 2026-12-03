@@ -9,6 +9,8 @@ public struct ErrorMessage: Codable, Hashable, Sendable {
     public let message: String?
     /// Machine-readable reason for the failure, when the API defines one. Match on this rather than on `message`, whose wording may change.
     public let reason: ErrorReason?
+    /// The fields the request was rejected for, each with its own message. Set with reason `INVALID_SETTINGS`.
+    public let fieldErrors: [FieldError]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -17,12 +19,14 @@ public struct ErrorMessage: Codable, Hashable, Sendable {
         error: String? = nil,
         message: String? = nil,
         reason: ErrorReason? = nil,
+        fieldErrors: [FieldError]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.status = status
         self.error = error
         self.message = message
         self.reason = reason
+        self.fieldErrors = fieldErrors
         self.additionalProperties = additionalProperties
     }
 
@@ -32,6 +36,7 @@ public struct ErrorMessage: Codable, Hashable, Sendable {
         self.error = try container.decodeIfPresent(String.self, forKey: .error)
         self.message = try container.decodeIfPresent(String.self, forKey: .message)
         self.reason = try container.decodeIfPresent(ErrorReason.self, forKey: .reason)
+        self.fieldErrors = try container.decodeIfPresent([FieldError].self, forKey: .fieldErrors)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -42,6 +47,7 @@ public struct ErrorMessage: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.error, forKey: .error)
         try container.encodeIfPresent(self.message, forKey: .message)
         try container.encodeIfPresent(self.reason, forKey: .reason)
+        try container.encodeIfPresent(self.fieldErrors, forKey: .fieldErrors)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -50,5 +56,6 @@ public struct ErrorMessage: Codable, Hashable, Sendable {
         case error
         case message
         case reason
+        case fieldErrors
     }
 }

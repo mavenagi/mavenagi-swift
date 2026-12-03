@@ -34,6 +34,10 @@ public struct UserMessage: Codable, Hashable, Sendable {
     /// * `FAILED`: The message sending encountered an error.
     /// * `UNKNOWN`: The message status is unknown.
     public let status: MessageStatus
+    /// Who sent the request that added this message. This is the caller, such as an app or a person signed in through one, not necessarily the user in `userId`. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed this message, as `updatedAt` dates it. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// Only present on newer messaged where `userMessageType` is `USER`.
     /// Indicates the state of the answer to the user message.
     /// 
@@ -62,6 +66,8 @@ public struct UserMessage: Codable, Hashable, Sendable {
         agentUserId: String? = nil,
         userDisplayName: String? = nil,
         status: MessageStatus,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         responseState: UserMessageResponseState? = nil,
         timezone: String? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -78,6 +84,8 @@ public struct UserMessage: Codable, Hashable, Sendable {
         self.agentUserId = agentUserId
         self.userDisplayName = userDisplayName
         self.status = status
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.responseState = responseState
         self.timezone = timezone
         self.additionalProperties = additionalProperties
@@ -97,6 +105,8 @@ public struct UserMessage: Codable, Hashable, Sendable {
         self.agentUserId = try container.decodeIfPresent(String.self, forKey: .agentUserId)
         self.userDisplayName = try container.decodeIfPresent(String.self, forKey: .userDisplayName)
         self.status = try container.decode(MessageStatus.self, forKey: .status)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.responseState = try container.decodeIfPresent(UserMessageResponseState.self, forKey: .responseState)
         self.timezone = try container.decodeIfPresent(String.self, forKey: .timezone)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -117,6 +127,8 @@ public struct UserMessage: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.agentUserId, forKey: .agentUserId)
         try container.encodeIfPresent(self.userDisplayName, forKey: .userDisplayName)
         try container.encode(self.status, forKey: .status)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encodeIfPresent(self.responseState, forKey: .responseState)
         try container.encodeIfPresent(self.timezone, forKey: .timezone)
     }
@@ -135,6 +147,8 @@ public struct UserMessage: Codable, Hashable, Sendable {
         case agentUserId
         case userDisplayName
         case status
+        case createdBy
+        case updatedBy
         case responseState
         case timezone
     }

@@ -12,6 +12,9 @@ extension Requests {
         public let wait: Nullable<TriggerWait>?
         /// Caps how often the trigger is delivered. Omitted leaves the rate limit alone; an explicit null removes it.
         public let rateLimit: Nullable<TriggerRateLimit>?
+        /// The Function version to bind this trigger to. A null value unbinds it, so the app's
+        /// own handler runs it again.
+        public let functionBinding: Nullable<FunctionVersionBinding>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -21,6 +24,7 @@ extension Requests {
             schedule: Nullable<TriggerSchedule>? = nil,
             wait: Nullable<TriggerWait>? = nil,
             rateLimit: Nullable<TriggerRateLimit>? = nil,
+            functionBinding: Nullable<FunctionVersionBinding>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.enabled = enabled
@@ -28,6 +32,7 @@ extension Requests {
             self.schedule = schedule
             self.wait = wait
             self.rateLimit = rateLimit
+            self.functionBinding = functionBinding
             self.additionalProperties = additionalProperties
         }
 
@@ -38,6 +43,7 @@ extension Requests {
             self.schedule = try container.decodeNullableIfPresent(TriggerSchedule.self, forKey: .schedule)
             self.wait = try container.decodeNullableIfPresent(TriggerWait.self, forKey: .wait)
             self.rateLimit = try container.decodeNullableIfPresent(TriggerRateLimit.self, forKey: .rateLimit)
+            self.functionBinding = try container.decodeNullableIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -49,6 +55,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.schedule, forKey: .schedule)
             try container.encodeNullableIfPresent(self.wait, forKey: .wait)
             try container.encodeNullableIfPresent(self.rateLimit, forKey: .rateLimit)
+            try container.encodeNullableIfPresent(self.functionBinding, forKey: .functionBinding)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -58,6 +65,7 @@ extension Requests {
             case schedule
             case wait
             case rateLimit
+            case functionBinding
         }
     }
 }

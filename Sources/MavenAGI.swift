@@ -8,6 +8,7 @@ public final class MavenAGI: Sendable {
     public let analytics: AnalyticsClient
     public let appDirectory: AppDirectoryClient
     public let appSettings: AppSettingsClient
+    public let apps: AppsClient
     public let assets: AssetsClient
     public let capabilities: CapabilitiesClient
     public let charters: ChartersClient
@@ -124,6 +125,7 @@ public final class MavenAGI: Sendable {
         self.analytics = AnalyticsClient(config: config)
         self.appDirectory = AppDirectoryClient(config: config)
         self.appSettings = AppSettingsClient(config: config)
+        self.apps = AppsClient(config: config)
         self.assets = AssetsClient(config: config)
         self.capabilities = CapabilitiesClient(config: config)
         self.charters = ChartersClient(config: config)

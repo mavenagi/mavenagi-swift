@@ -16,6 +16,13 @@ public struct IntelligentFieldValueResponse: Codable, Hashable, Sendable {
     public let rationale: String?
     /// The date and time this value was computed
     public let createdAt: Date?
+    /// Who recorded this value. Most values are computed in the background and read "Maven AGI"
+    /// with no `actingAppId`. A value computed for a caller's request can name that caller
+    /// instead, or read "Anonymous" when it was saved with no signed-in caller. Only
+    /// `intelligentFields.searchValues` returns it; the values a conversation or agent user
+    /// response carries come from the search index, which stores no author, so they never have
+    /// it. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -27,6 +34,7 @@ public struct IntelligentFieldValueResponse: Codable, Hashable, Sendable {
         confidence: Double? = nil,
         rationale: String? = nil,
         createdAt: Date? = nil,
+        createdBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.fieldId = fieldId
@@ -36,6 +44,7 @@ public struct IntelligentFieldValueResponse: Codable, Hashable, Sendable {
         self.confidence = confidence
         self.rationale = rationale
         self.createdAt = createdAt
+        self.createdBy = createdBy
         self.additionalProperties = additionalProperties
     }
 
@@ -48,6 +57,7 @@ public struct IntelligentFieldValueResponse: Codable, Hashable, Sendable {
         self.confidence = try container.decodeIfPresent(Double.self, forKey: .confidence)
         self.rationale = try container.decodeIfPresent(String.self, forKey: .rationale)
         self.createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -61,6 +71,7 @@ public struct IntelligentFieldValueResponse: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.confidence, forKey: .confidence)
         try container.encodeIfPresent(self.rationale, forKey: .rationale)
         try container.encodeIfPresent(self.createdAt, forKey: .createdAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -72,5 +83,6 @@ public struct IntelligentFieldValueResponse: Codable, Hashable, Sendable {
         case confidence
         case rationale
         case createdAt
+        case createdBy
     }
 }

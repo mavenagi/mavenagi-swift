@@ -360,6 +360,18 @@ import Api
                         appId: "appId",
                         referenceId: "x"
                     ),
+                    functionBinding: Optional(FunctionVersionBinding(
+                        functionId: EntityIdWithoutAgent(
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        ),
+                        versionId: EntityIdWithoutAgent(
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
                     instructions: Optional("instructions"),
                     llmInclusionStatus: .always,
                     segmentId: Optional(EntityId(
@@ -520,6 +532,18 @@ import Api
                         appId: "appId",
                         referenceId: "x"
                     ),
+                    functionBinding: Optional(FunctionVersionBinding(
+                        functionId: EntityIdWithoutAgent(
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        ),
+                        versionId: EntityIdWithoutAgent(
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
                     instructions: Optional("instructions"),
                     llmInclusionStatus: .always,
                     segmentId: Optional(EntityId(

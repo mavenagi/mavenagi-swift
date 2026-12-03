@@ -43,6 +43,11 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
         public let subjectId: EntityId
         /// When the execution was recorded. Results are ordered by this field.
         public let createdAt: Date
+        /// Who the execution was recorded for. Event Triggers usually fire in the background, so
+        /// most trigger executions read "Maven AGI" with no `actingAppId`; one recorded while
+        /// handling a caller's request names that caller. Always absent on Conversation Kickoff
+        /// executions, which record no author, and absent when no one was recorded.
+        public let createdBy: ChangeAuthor?
         /// The capability that ran.
         public let capabilityId: EntityId
         public let status: CapabilityExecutionStatus
@@ -77,6 +82,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
         public init(
             subjectId: EntityId,
             createdAt: Date,
+            createdBy: ChangeAuthor? = nil,
             capabilityId: EntityId,
             status: CapabilityExecutionStatus,
             completionReason: CapabilityExecutionCompletionReason? = nil,
@@ -93,6 +99,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
         ) {
             self.subjectId = subjectId
             self.createdAt = createdAt
+            self.createdBy = createdBy
             self.capabilityId = capabilityId
             self.status = status
             self.completionReason = completionReason
@@ -112,6 +119,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.subjectId = try container.decode(EntityId.self, forKey: .subjectId)
             self.createdAt = try container.decode(Date.self, forKey: .createdAt)
+            self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
             self.capabilityId = try container.decode(EntityId.self, forKey: .capabilityId)
             self.status = try container.decode(CapabilityExecutionStatus.self, forKey: .status)
             self.completionReason = try container.decodeIfPresent(CapabilityExecutionCompletionReason.self, forKey: .completionReason)
@@ -133,6 +141,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
             try container.encode(self.capabilityType, forKey: .capabilityType)
             try container.encode(self.subjectId, forKey: .subjectId)
             try container.encode(self.createdAt, forKey: .createdAt)
+            try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
             try container.encode(self.capabilityId, forKey: .capabilityId)
             try container.encode(self.status, forKey: .status)
             try container.encodeIfPresent(self.completionReason, forKey: .completionReason)
@@ -152,6 +161,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
             case capabilityType
             case subjectId
             case createdAt
+            case createdBy
             case capabilityId
             case status
             case completionReason
@@ -177,6 +187,11 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
         public let subjectId: EntityId
         /// When the execution was recorded. Results are ordered by this field.
         public let createdAt: Date
+        /// Who the execution was recorded for. Event Triggers usually fire in the background, so
+        /// most trigger executions read "Maven AGI" with no `actingAppId`; one recorded while
+        /// handling a caller's request names that caller. Always absent on Conversation Kickoff
+        /// executions, which record no author, and absent when no one was recorded.
+        public let createdBy: ChangeAuthor?
         /// The capability that ran.
         public let capabilityId: EntityId
         public let status: CapabilityExecutionStatus
@@ -201,6 +216,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
         public init(
             subjectId: EntityId,
             createdAt: Date,
+            createdBy: ChangeAuthor? = nil,
             capabilityId: EntityId,
             status: CapabilityExecutionStatus,
             completionReason: CapabilityExecutionCompletionReason? = nil,
@@ -213,6 +229,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
         ) {
             self.subjectId = subjectId
             self.createdAt = createdAt
+            self.createdBy = createdBy
             self.capabilityId = capabilityId
             self.status = status
             self.completionReason = completionReason
@@ -228,6 +245,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.subjectId = try container.decode(EntityId.self, forKey: .subjectId)
             self.createdAt = try container.decode(Date.self, forKey: .createdAt)
+            self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
             self.capabilityId = try container.decode(EntityId.self, forKey: .capabilityId)
             self.status = try container.decode(CapabilityExecutionStatus.self, forKey: .status)
             self.completionReason = try container.decodeIfPresent(CapabilityExecutionCompletionReason.self, forKey: .completionReason)
@@ -245,6 +263,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
             try container.encode(self.capabilityType, forKey: .capabilityType)
             try container.encode(self.subjectId, forKey: .subjectId)
             try container.encode(self.createdAt, forKey: .createdAt)
+            try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
             try container.encode(self.capabilityId, forKey: .capabilityId)
             try container.encode(self.status, forKey: .status)
             try container.encodeIfPresent(self.completionReason, forKey: .completionReason)
@@ -260,6 +279,7 @@ public enum CapabilityExecution: Codable, Hashable, Sendable {
             case capabilityType
             case subjectId
             case createdAt
+            case createdBy
             case capabilityId
             case status
             case completionReason

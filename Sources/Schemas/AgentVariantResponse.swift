@@ -20,8 +20,10 @@ public struct AgentVariantResponse: Codable, Hashable, Sendable {
     public let createdAt: Date?
     /// Who created the agent variant. Absent when no one was recorded. A deleted variant brought back by `createOrUpdate` keeps its original creator. A variant made by `commit` names whoever made the commit. An agent's first variant names whoever's request set up versioning for it, or reads "Anonymous" when background setup created it, so for an agent created before versioning it is not necessarily the agent's creator.
     public let createdBy: ChangeAuthor?
-    /// The date and time the agent variant was last updated
+    /// When the agent variant last changed. It moves when `createOrUpdate` or `patch` changes the variant's title, description, or status (archiving, unarchiving, or bringing back a deleted variant), when `delete` deletes it (including when it is a descendant of the deleted variant), and whenever `workingSetRevision` advances (a staged edit, an un-staged one, a discard, or a commit that clears its working set). A traffic change doesn't move it. A variant made by `commit` starts with its `createdAt`.
     public let updatedAt: Date?
+    /// Who last changed the agent variant, as `updatedAt` dates it, so it also names whoever last staged, un-staged, or discarded an edit in the variant. A variant made by `commit` starts with whoever made the commit. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -36,6 +38,7 @@ public struct AgentVariantResponse: Codable, Hashable, Sendable {
         createdAt: Date? = nil,
         createdBy: ChangeAuthor? = nil,
         updatedAt: Date? = nil,
+        updatedBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.variantId = variantId
@@ -48,6 +51,7 @@ public struct AgentVariantResponse: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.createdBy = createdBy
         self.updatedAt = updatedAt
+        self.updatedBy = updatedBy
         self.additionalProperties = additionalProperties
     }
 
@@ -63,6 +67,7 @@ public struct AgentVariantResponse: Codable, Hashable, Sendable {
         self.createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
         self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -79,6 +84,7 @@ public struct AgentVariantResponse: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.createdAt, forKey: .createdAt)
         try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
         try container.encodeIfPresent(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -93,5 +99,6 @@ public struct AgentVariantResponse: Codable, Hashable, Sendable {
         case createdAt
         case createdBy
         case updatedAt
+        case updatedBy
     }
 }

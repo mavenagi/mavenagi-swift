@@ -23,6 +23,13 @@ public struct BotMessage: Codable, Hashable, Sendable {
     /// Why the agent could not answer. Present only when `status` is `REJECTED` or `FAILED`, and absent for every other status.
     /// A `FAILED` message without a reason failed for some other cause, such as the model returning no answer.
     public let statusReason: BotMessageStatusReason?
+    /// Problems the agent ran into while generating this response that did not stop it from answering,
+    /// such as a user attachment the model could not read. Empty or absent when there were none.
+    public let warnings: [BotMessageWarning]?
+    /// Whoever's request produced this message, such as the app or person that called `ask`, rather than the agent that wrote the reply. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed this message. Saving more of a streamed reply's text can move `updatedAt` without changing it. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -37,6 +44,9 @@ public struct BotMessage: Codable, Hashable, Sendable {
         status: MessageStatus,
         logic: BotLogic? = nil,
         statusReason: BotMessageStatusReason? = nil,
+        warnings: [BotMessageWarning]? = nil,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.createdAt = createdAt
@@ -49,6 +59,9 @@ public struct BotMessage: Codable, Hashable, Sendable {
         self.status = status
         self.logic = logic
         self.statusReason = statusReason
+        self.warnings = warnings
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.additionalProperties = additionalProperties
     }
 
@@ -64,6 +77,9 @@ public struct BotMessage: Codable, Hashable, Sendable {
         self.status = try container.decode(MessageStatus.self, forKey: .status)
         self.logic = try container.decodeIfPresent(BotLogic.self, forKey: .logic)
         self.statusReason = try container.decodeIfPresent(BotMessageStatusReason.self, forKey: .statusReason)
+        self.warnings = try container.decodeIfPresent([BotMessageWarning].self, forKey: .warnings)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -80,6 +96,9 @@ public struct BotMessage: Codable, Hashable, Sendable {
         try container.encode(self.status, forKey: .status)
         try container.encodeIfPresent(self.logic, forKey: .logic)
         try container.encodeIfPresent(self.statusReason, forKey: .statusReason)
+        try container.encodeIfPresent(self.warnings, forKey: .warnings)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -94,5 +113,8 @@ public struct BotMessage: Codable, Hashable, Sendable {
         case status
         case logic
         case statusReason
+        case warnings
+        case createdBy
+        case updatedBy
     }
 }

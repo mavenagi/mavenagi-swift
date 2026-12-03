@@ -39,6 +39,9 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
     public let description: String
     /// ID that uniquely identifies this event trigger
     public let triggerId: EntityIdBase
+    /// The Function version to bind this trigger to. A bound trigger runs exactly this version.
+    /// Omitting it keeps the trigger's existing binding.
+    public let functionBinding: FunctionVersionBinding?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -51,6 +54,7 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
         name: String? = nil,
         description: String,
         triggerId: EntityIdBase,
+        functionBinding: FunctionVersionBinding? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.type = type
@@ -61,6 +65,7 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
         self.name = name
         self.description = description
         self.triggerId = triggerId
+        self.functionBinding = functionBinding
         self.additionalProperties = additionalProperties
     }
 
@@ -74,6 +79,7 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
         self.name = try container.decodeIfPresent(String.self, forKey: .name)
         self.description = try container.decode(String.self, forKey: .description)
         self.triggerId = try container.decode(EntityIdBase.self, forKey: .triggerId)
+        self.functionBinding = try container.decodeIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -88,6 +94,7 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.name, forKey: .name)
         try container.encode(self.description, forKey: .description)
         try container.encode(self.triggerId, forKey: .triggerId)
+        try container.encodeIfPresent(self.functionBinding, forKey: .functionBinding)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -100,5 +107,6 @@ public struct EventTriggerRequest: Codable, Hashable, Sendable {
         case name
         case description
         case triggerId
+        case functionBinding
     }
 }

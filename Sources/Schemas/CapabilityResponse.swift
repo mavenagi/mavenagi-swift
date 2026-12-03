@@ -83,6 +83,8 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
         public let updatedBy: ChangeAuthor?
         /// ID that uniquely identifies this action
         public let actionId: EntityId
+        /// The Function version this action runs. Absent when the app's own handler runs it.
+        public let functionBinding: FunctionVersionBinding?
         /// The instructions given to the LLM when determining whether to execute the action.
         /// This field defaults to the `description` field if not provided. Use the `patch` API to update.
         public let instructions: String?
@@ -122,6 +124,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             createdBy: ChangeAuthor? = nil,
             updatedBy: ChangeAuthor? = nil,
             actionId: EntityId,
+            functionBinding: FunctionVersionBinding? = nil,
             instructions: String? = nil,
             llmInclusionStatus: LlmInclusionStatus,
             segmentId: EntityId? = nil,
@@ -143,6 +146,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             self.createdBy = createdBy
             self.updatedBy = updatedBy
             self.actionId = actionId
+            self.functionBinding = functionBinding
             self.instructions = instructions
             self.llmInclusionStatus = llmInclusionStatus
             self.segmentId = segmentId
@@ -167,6 +171,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
             self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
             self.actionId = try container.decode(EntityId.self, forKey: .actionId)
+            self.functionBinding = try container.decodeIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
             self.instructions = try container.decodeIfPresent(String.self, forKey: .instructions)
             self.llmInclusionStatus = try container.decode(LlmInclusionStatus.self, forKey: .llmInclusionStatus)
             self.segmentId = try container.decodeIfPresent(EntityId.self, forKey: .segmentId)
@@ -193,6 +198,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
             try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
             try container.encode(self.actionId, forKey: .actionId)
+            try container.encodeIfPresent(self.functionBinding, forKey: .functionBinding)
             try container.encodeIfPresent(self.instructions, forKey: .instructions)
             try container.encode(self.llmInclusionStatus, forKey: .llmInclusionStatus)
             try container.encodeIfPresent(self.segmentId, forKey: .segmentId)
@@ -217,6 +223,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             case createdBy
             case updatedBy
             case actionId
+            case functionBinding
             case instructions
             case llmInclusionStatus
             case segmentId
@@ -281,6 +288,8 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
         /// 
         /// Whether this trigger will be called by Maven.
         public let enabled: Bool
+        /// The Function version this trigger runs. Absent when the app's own handler runs it.
+        public let functionBinding: FunctionVersionBinding?
         /// When a scheduled trigger is next due, approximately. Absent for event triggers, for a
         /// disabled or uninstalled trigger, and for a schedule that has ended (past `endAt`, or
         /// after `maxFires` fires).
@@ -307,6 +316,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             updatedBy: ChangeAuthor? = nil,
             triggerId: EntityId,
             enabled: Bool,
+            functionBinding: FunctionVersionBinding? = nil,
             nextFireAt: Date? = nil,
             timingActive: Bool? = nil,
             additionalProperties: [String: JSONValue] = .init()
@@ -325,6 +335,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             self.updatedBy = updatedBy
             self.triggerId = triggerId
             self.enabled = enabled
+            self.functionBinding = functionBinding
             self.nextFireAt = nextFireAt
             self.timingActive = timingActive
             self.additionalProperties = additionalProperties
@@ -346,6 +357,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
             self.triggerId = try container.decode(EntityId.self, forKey: .triggerId)
             self.enabled = try container.decode(Bool.self, forKey: .enabled)
+            self.functionBinding = try container.decodeIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
             self.nextFireAt = try container.decodeIfPresent(Date.self, forKey: .nextFireAt)
             self.timingActive = try container.decodeIfPresent(Bool.self, forKey: .timingActive)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -369,6 +381,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
             try container.encode(self.triggerId, forKey: .triggerId)
             try container.encode(self.enabled, forKey: .enabled)
+            try container.encodeIfPresent(self.functionBinding, forKey: .functionBinding)
             try container.encodeIfPresent(self.nextFireAt, forKey: .nextFireAt)
             try container.encodeIfPresent(self.timingActive, forKey: .timingActive)
         }
@@ -390,6 +403,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             case updatedBy
             case triggerId
             case enabled
+            case functionBinding
             case nextFireAt
             case timingActive
         }
@@ -550,6 +564,8 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
         public let updatedBy: ChangeAuthor?
         /// ID that uniquely identifies this Conversation Kickoff.
         public let kickoffId: EntityId
+        /// The Function version this kickoff runs. Absent when the app's own handler runs it.
+        public let functionBinding: FunctionVersionBinding?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -562,6 +578,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             createdBy: ChangeAuthor? = nil,
             updatedBy: ChangeAuthor? = nil,
             kickoffId: EntityId,
+            functionBinding: FunctionVersionBinding? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.name = name
@@ -572,6 +589,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             self.createdBy = createdBy
             self.updatedBy = updatedBy
             self.kickoffId = kickoffId
+            self.functionBinding = functionBinding
             self.additionalProperties = additionalProperties
         }
 
@@ -585,6 +603,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
             self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
             self.kickoffId = try container.decode(EntityId.self, forKey: .kickoffId)
+            self.functionBinding = try container.decodeIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -600,6 +619,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
             try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
             try container.encode(self.kickoffId, forKey: .kickoffId)
+            try container.encodeIfPresent(self.functionBinding, forKey: .functionBinding)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -613,6 +633,7 @@ public enum CapabilityResponse: Codable, Hashable, Sendable {
             case createdBy
             case updatedBy
             case kickoffId
+            case functionBinding
         }
     }
 

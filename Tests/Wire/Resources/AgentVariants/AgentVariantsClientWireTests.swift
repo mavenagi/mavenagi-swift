@@ -404,7 +404,19 @@ import Api
                     "name": "name",
                     "actingAppId": "actingAppId"
                   },
-                  "updatedAt": "2024-01-15T09:30:00Z"
+                  "updatedAt": "2024-01-15T09:30:00Z",
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  }
                 }
                 """.utf8
             )
@@ -454,7 +466,20 @@ import Api
                 name: Optional("name"),
                 actingAppId: Optional("actingAppId")
             )),
-            updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601))
+            updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            updatedBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            ))
         )
         let response = try await client.agentVariants.patch(
             variantReferenceId: "variantReferenceId",
@@ -2250,7 +2275,19 @@ import Api
                     "name": "name",
                     "actingAppId": "actingAppId"
                   },
-                  "updatedAt": "2024-01-15T09:30:00Z"
+                  "updatedAt": "2024-01-15T09:30:00Z",
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  }
                 }
                 """.utf8
             )
@@ -2300,7 +2337,20 @@ import Api
                 name: Optional("name"),
                 actingAppId: Optional("actingAppId")
             )),
-            updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601))
+            updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            updatedBy: Optional(ChangeAuthor(
+                mavenUserId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
+                name: Optional("name"),
+                actingAppId: Optional("actingAppId")
+            ))
         )
         let response = try await client.agentVariants.commit(
             variantReferenceId: "variantReferenceId",

@@ -161,6 +161,30 @@ import Api
                       },
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "status": "OPEN",
                       "severity": "LOW",
                       "tags": [
@@ -318,6 +342,30 @@ import Api
                       },
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "status": "OPEN",
                       "severity": "LOW",
                       "tags": [
@@ -491,6 +539,32 @@ import Api
                         ),
                         createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                         updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                        createdBy: Optional(ChangeAuthor(
+                            mavenUserId: Optional(.agent(
+                                .init(
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: .agent,
+                                    appId: "appId",
+                                    referenceId: "x"
+                                )
+                            )),
+                            name: Optional("name"),
+                            actingAppId: Optional("actingAppId")
+                        )),
+                        updatedBy: Optional(ChangeAuthor(
+                            mavenUserId: Optional(.agent(
+                                .init(
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: .agent,
+                                    appId: "appId",
+                                    referenceId: "x"
+                                )
+                            )),
+                            name: Optional("name"),
+                            actingAppId: Optional("actingAppId")
+                        )),
                         status: .open,
                         severity: .low,
                         tags: Optional([])
@@ -647,6 +721,32 @@ import Api
                         ),
                         createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                         updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                        createdBy: Optional(ChangeAuthor(
+                            mavenUserId: Optional(.agent(
+                                .init(
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: .agent,
+                                    appId: "appId",
+                                    referenceId: "x"
+                                )
+                            )),
+                            name: Optional("name"),
+                            actingAppId: Optional("actingAppId")
+                        )),
+                        updatedBy: Optional(ChangeAuthor(
+                            mavenUserId: Optional(.agent(
+                                .init(
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: .agent,
+                                    appId: "appId",
+                                    referenceId: "x"
+                                )
+                            )),
+                            name: Optional("name"),
+                            actingAppId: Optional("actingAppId")
+                        )),
                         status: .open,
                         severity: .low,
                         tags: Optional([])
@@ -1007,6 +1107,30 @@ import Api
                   },
                   "createdAt": "2024-01-15T09:30:00Z",
                   "updatedAt": "2024-01-15T09:30:00Z",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
+                  "updatedBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
                   "status": "OPEN",
                   "severity": "LOW",
                   "tags": [
@@ -1172,6 +1296,32 @@ import Api
                 ),
                 createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                 updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                createdBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
+                updatedBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
                 status: .open,
                 severity: .low,
                 tags: Optional([])

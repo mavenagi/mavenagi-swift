@@ -1,6 +1,6 @@
 import Foundation
 
-/// Why a request was rejected. Values are UPPER_SNAKE_CASE, at most 63 characters. New values may be added, so treat an unrecognized one as a generic error. All current values come from agent-variant operations.
+/// Why a request was rejected. Values are UPPER_SNAKE_CASE, at most 63 characters. New values may be added, so treat an unrecognized one as a generic error.
 public enum ErrorReason: String, Codable, Hashable, CaseIterable, Sendable {
     /// The variant is receiving live traffic, so it can't be edited. Fork a working variant and edit that instead.
     case variantLive = "VARIANT_LIVE"
@@ -22,8 +22,12 @@ public enum ErrorReason: String, Codable, Hashable, CaseIterable, Sendable {
     case variantHasStagedEdits = "VARIANT_HAS_STAGED_EDITS"
     /// The entity type is versioned on this agent, so the request must name the agent variant to read or write. Pass the variant's reference ID, and its owning app where the endpoint takes one; a request that names none is rejected.
     case variantRequired = "VARIANT_REQUIRED"
+    /// The agent is versioned (its `migrations.versionedEntityTypes` isn't empty), so it can't leave charter mode.
+    case charterModeRequired = "CHARTER_MODE_REQUIRED"
     /// The write would change an intelligent field's `validationType`. A field keeps its type, in every agent variant; to use a different type, create a new field.
     case intelligentFieldTypeChanged = "INTELLIGENT_FIELD_TYPE_CHANGED"
     /// The working set holds staged edits of an entity type or agent setting that isn't versioned for the agent now (see the agent's `migrations.versionedEntityTypes`), left from before Maven turned its versioning off. Committing would publish them. Contact Maven support, or discard the working set with `discardEdits`.
     case workingSetHasUnversionedEdits = "WORKING_SET_HAS_UNVERSIONED_EDITS"
+    /// The app rejected the settings it was asked to store and named the fields in `fieldErrors`. An app that rejects settings without naming a field answers a 400 with no `reason`.
+    case invalidSettings = "INVALID_SETTINGS"
 }

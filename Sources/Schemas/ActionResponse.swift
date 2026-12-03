@@ -36,6 +36,8 @@ public struct ActionResponse: Codable, Hashable, Sendable {
     public let updatedBy: ChangeAuthor?
     /// ID that uniquely identifies this action
     public let actionId: EntityId
+    /// The Function version this action runs. Absent when the app's own handler runs it.
+    public let functionBinding: FunctionVersionBinding?
     /// The instructions given to the LLM when determining whether to execute the action.
     /// This field defaults to the `description` field if not provided. Use the `patch` API to update.
     public let instructions: String?
@@ -75,6 +77,7 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         createdBy: ChangeAuthor? = nil,
         updatedBy: ChangeAuthor? = nil,
         actionId: EntityId,
+        functionBinding: FunctionVersionBinding? = nil,
         instructions: String? = nil,
         llmInclusionStatus: LlmInclusionStatus,
         segmentId: EntityId? = nil,
@@ -96,6 +99,7 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         self.createdBy = createdBy
         self.updatedBy = updatedBy
         self.actionId = actionId
+        self.functionBinding = functionBinding
         self.instructions = instructions
         self.llmInclusionStatus = llmInclusionStatus
         self.segmentId = segmentId
@@ -120,6 +124,7 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.actionId = try container.decode(EntityId.self, forKey: .actionId)
+        self.functionBinding = try container.decodeIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
         self.instructions = try container.decodeIfPresent(String.self, forKey: .instructions)
         self.llmInclusionStatus = try container.decode(LlmInclusionStatus.self, forKey: .llmInclusionStatus)
         self.segmentId = try container.decodeIfPresent(EntityId.self, forKey: .segmentId)
@@ -145,6 +150,7 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
         try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.actionId, forKey: .actionId)
+        try container.encodeIfPresent(self.functionBinding, forKey: .functionBinding)
         try container.encodeIfPresent(self.instructions, forKey: .instructions)
         try container.encode(self.llmInclusionStatus, forKey: .llmInclusionStatus)
         try container.encodeIfPresent(self.segmentId, forKey: .segmentId)
@@ -168,6 +174,7 @@ public struct ActionResponse: Codable, Hashable, Sendable {
         case createdBy
         case updatedBy
         case actionId
+        case functionBinding
         case instructions
         case llmInclusionStatus
         case segmentId

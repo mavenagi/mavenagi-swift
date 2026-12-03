@@ -18,6 +18,18 @@ import Api
                     "referenceId": "x"
                   },
                   "createdAt": "2024-01-15T09:30:00Z",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
                   "eventName": "BUTTON_CLICKED",
                   "userInfo": {
                     "id": {
@@ -141,6 +153,19 @@ import Api
                     referenceId: "x"
                 ),
                 createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                createdBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
                 eventName: .buttonClicked,
                 userInfo: EventUserInfo(
                     id: Optional(EntityId(
@@ -266,6 +291,18 @@ import Api
                         "referenceId": "x"
                       },
                       "createdAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "eventName": "BUTTON_CLICKED",
                       "userInfo": {
                         "id": {
@@ -381,6 +418,18 @@ import Api
                         "referenceId": "x"
                       },
                       "createdAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "eventName": "BUTTON_CLICKED",
                       "userInfo": {
                         "id": {
@@ -512,6 +561,19 @@ import Api
                             referenceId: "x"
                         ),
                         createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                        createdBy: Optional(ChangeAuthor(
+                            mavenUserId: Optional(.agent(
+                                .init(
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: .agent,
+                                    appId: "appId",
+                                    referenceId: "x"
+                                )
+                            )),
+                            name: Optional("name"),
+                            actingAppId: Optional("actingAppId")
+                        )),
                         eventName: .buttonClicked,
                         userInfo: EventUserInfo(
                             id: Optional(EntityId(
@@ -611,6 +673,19 @@ import Api
                             referenceId: "x"
                         ),
                         createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                        createdBy: Optional(ChangeAuthor(
+                            mavenUserId: Optional(.agent(
+                                .init(
+                                    organizationId: "organizationId",
+                                    agentId: "agentId",
+                                    type: .agent,
+                                    appId: "appId",
+                                    referenceId: "x"
+                                )
+                            )),
+                            name: Optional("name"),
+                            actingAppId: Optional("actingAppId")
+                        )),
                         eventName: .buttonClicked,
                         userInfo: EventUserInfo(
                             id: Optional(EntityId(
@@ -730,6 +805,18 @@ import Api
                     "referenceId": "x"
                   },
                   "createdAt": "2024-01-15T09:30:00Z",
+                  "createdBy": {
+                    "mavenUserId": {
+                      "level": "AGENT",
+                      "organizationId": "organizationId",
+                      "agentId": "agentId",
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "name": "name",
+                    "actingAppId": "actingAppId"
+                  },
                   "eventName": "BUTTON_CLICKED",
                   "userInfo": {
                     "id": {
@@ -853,6 +940,19 @@ import Api
                     referenceId: "x"
                 ),
                 createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                createdBy: Optional(ChangeAuthor(
+                    mavenUserId: Optional(.agent(
+                        .init(
+                            organizationId: "organizationId",
+                            agentId: "agentId",
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
+                    name: Optional("name"),
+                    actingAppId: Optional("actingAppId")
+                )),
                 eventName: .buttonClicked,
                 userInfo: EventUserInfo(
                     id: Optional(EntityId(

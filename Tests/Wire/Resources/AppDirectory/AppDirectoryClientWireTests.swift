@@ -23,9 +23,10 @@ import Api
                         "phone": "phone"
                       },
                       "visibility": "IN_DEVELOPMENT",
+                      "logoUrl": "logoUrl",
+                      "isAgentApp": true,
                       "description": "description",
                       "shortDescription": "shortDescription",
-                      "logoUrl": "logoUrl",
                       "categories": [
                         "COMMUNICATION",
                         "COMMUNICATION"
@@ -33,8 +34,7 @@ import Api
                       "capabilities": [
                         "ACTIONS",
                         "ACTIONS"
-                      ],
-                      "isAgentApp": true
+                      ]
                     },
                     {
                       "installed": "INSTALLED",
@@ -49,9 +49,10 @@ import Api
                         "phone": "phone"
                       },
                       "visibility": "IN_DEVELOPMENT",
+                      "logoUrl": "logoUrl",
+                      "isAgentApp": true,
                       "description": "description",
                       "shortDescription": "shortDescription",
-                      "logoUrl": "logoUrl",
                       "categories": [
                         "COMMUNICATION",
                         "COMMUNICATION"
@@ -59,8 +60,7 @@ import Api
                       "capabilities": [
                         "ACTIONS",
                         "ACTIONS"
-                      ],
-                      "isAgentApp": true
+                      ]
                     }
                   ],
                   "allAppsCountByFilter": {
@@ -107,9 +107,10 @@ import Api
                         phone: Optional("phone")
                     )),
                     visibility: .inDevelopment,
+                    logoUrl: Optional("logoUrl"),
+                    isAgentApp: Optional(true),
                     description: Optional("description"),
                     shortDescription: Optional("shortDescription"),
-                    logoUrl: Optional("logoUrl"),
                     categories: [
                         .communication,
                         .communication
@@ -117,8 +118,7 @@ import Api
                     capabilities: [
                         .actions,
                         .actions
-                    ],
-                    isAgentApp: Optional(true)
+                    ]
                 ),
                 MarketplaceApp(
                     installed: .installed,
@@ -133,9 +133,10 @@ import Api
                         phone: Optional("phone")
                     )),
                     visibility: .inDevelopment,
+                    logoUrl: Optional("logoUrl"),
+                    isAgentApp: Optional(true),
                     description: Optional("description"),
                     shortDescription: Optional("shortDescription"),
-                    logoUrl: Optional("logoUrl"),
                     categories: [
                         .communication,
                         .communication
@@ -143,8 +144,7 @@ import Api
                     capabilities: [
                         .actions,
                         .actions
-                    ],
-                    isAgentApp: Optional(true)
+                    ]
                 )
             ],
             allAppsCountByFilter: Optional(CountByFilterResult(
@@ -187,9 +187,32 @@ import Api
                   "settings": {
                     "key": "value"
                   },
+                  "previewUrl": "previewUrl",
+                  "id": "id",
+                  "name": "name",
+                  "developerOrganizationId": "developerOrganizationId",
+                  "creator": {
+                    "organizationId": "organizationId",
+                    "name": "name",
+                    "website": "website",
+                    "email": "email",
+                    "phone": "phone"
+                  },
+                  "visibility": "IN_DEVELOPMENT",
+                  "logoUrl": "logoUrl",
+                  "isAgentApp": true,
+                  "description": "description",
+                  "shortDescription": "shortDescription",
+                  "categories": [
+                    "COMMUNICATION",
+                    "COMMUNICATION"
+                  ],
+                  "capabilities": [
+                    "ACTIONS",
+                    "ACTIONS"
+                  ],
                   "installationInstructions": "installationInstructions",
                   "instructions": "instructions",
-                  "previewUrl": "previewUrl",
                   "links": [
                     {
                       "title": "title",
@@ -249,30 +272,7 @@ import Api
                       "visibility": "VISIBLE",
                       "required": true
                     }
-                  ],
-                  "id": "id",
-                  "name": "name",
-                  "developerOrganizationId": "developerOrganizationId",
-                  "creator": {
-                    "organizationId": "organizationId",
-                    "name": "name",
-                    "website": "website",
-                    "email": "email",
-                    "phone": "phone"
-                  },
-                  "visibility": "IN_DEVELOPMENT",
-                  "description": "description",
-                  "shortDescription": "shortDescription",
-                  "logoUrl": "logoUrl",
-                  "categories": [
-                    "COMMUNICATION",
-                    "COMMUNICATION"
-                  ],
-                  "capabilities": [
-                    "ACTIONS",
-                    "ACTIONS"
-                  ],
-                  "isAgentApp": true
+                  ]
                 }
                 """.utf8
             )
@@ -289,9 +289,32 @@ import Api
                     "key": JSONValue.string("value")
                 ]
             )),
+            previewUrl: Optional("previewUrl"),
+            id: "id",
+            name: "name",
+            developerOrganizationId: "developerOrganizationId",
+            creator: Optional(DeveloperOrganization(
+                organizationId: "organizationId",
+                name: "name",
+                website: Optional("website"),
+                email: Optional("email"),
+                phone: Optional("phone")
+            )),
+            visibility: .inDevelopment,
+            logoUrl: Optional("logoUrl"),
+            isAgentApp: Optional(true),
+            description: Optional("description"),
+            shortDescription: Optional("shortDescription"),
+            categories: [
+                .communication,
+                .communication
+            ],
+            capabilities: [
+                .actions,
+                .actions
+            ],
             installationInstructions: Optional("installationInstructions"),
             instructions: Optional("instructions"),
-            previewUrl: Optional("previewUrl"),
             links: [
                 Link(
                     title: "title",
@@ -353,30 +376,7 @@ import Api
                         required: Optional(true)
                     )
                 )
-            ],
-            id: "id",
-            name: "name",
-            developerOrganizationId: "developerOrganizationId",
-            creator: Optional(DeveloperOrganization(
-                organizationId: "organizationId",
-                name: "name",
-                website: Optional("website"),
-                email: Optional("email"),
-                phone: Optional("phone")
-            )),
-            visibility: .inDevelopment,
-            description: Optional("description"),
-            shortDescription: Optional("shortDescription"),
-            logoUrl: Optional("logoUrl"),
-            categories: [
-                .communication,
-                .communication
-            ],
-            capabilities: [
-                .actions,
-                .actions
-            ],
-            isAgentApp: Optional(true)
+            ]
         )
         let response = try await client.appDirectory.get(
             appId: "appId",
@@ -395,9 +395,32 @@ import Api
                   "settings": {
                     "key": "value"
                   },
+                  "previewUrl": "previewUrl",
+                  "id": "id",
+                  "name": "name",
+                  "developerOrganizationId": "developerOrganizationId",
+                  "creator": {
+                    "organizationId": "organizationId",
+                    "name": "name",
+                    "website": "website",
+                    "email": "email",
+                    "phone": "phone"
+                  },
+                  "visibility": "IN_DEVELOPMENT",
+                  "logoUrl": "logoUrl",
+                  "isAgentApp": true,
+                  "description": "description",
+                  "shortDescription": "shortDescription",
+                  "categories": [
+                    "COMMUNICATION",
+                    "COMMUNICATION"
+                  ],
+                  "capabilities": [
+                    "ACTIONS",
+                    "ACTIONS"
+                  ],
                   "installationInstructions": "installationInstructions",
                   "instructions": "instructions",
-                  "previewUrl": "previewUrl",
                   "links": [
                     {
                       "title": "title",
@@ -457,30 +480,7 @@ import Api
                       "visibility": "VISIBLE",
                       "required": true
                     }
-                  ],
-                  "id": "id",
-                  "name": "name",
-                  "developerOrganizationId": "developerOrganizationId",
-                  "creator": {
-                    "organizationId": "organizationId",
-                    "name": "name",
-                    "website": "website",
-                    "email": "email",
-                    "phone": "phone"
-                  },
-                  "visibility": "IN_DEVELOPMENT",
-                  "description": "description",
-                  "shortDescription": "shortDescription",
-                  "logoUrl": "logoUrl",
-                  "categories": [
-                    "COMMUNICATION",
-                    "COMMUNICATION"
-                  ],
-                  "capabilities": [
-                    "ACTIONS",
-                    "ACTIONS"
-                  ],
-                  "isAgentApp": true
+                  ]
                 }
                 """.utf8
             )
@@ -497,9 +497,32 @@ import Api
                     "key": JSONValue.string("value")
                 ]
             )),
+            previewUrl: Optional("previewUrl"),
+            id: "id",
+            name: "name",
+            developerOrganizationId: "developerOrganizationId",
+            creator: Optional(DeveloperOrganization(
+                organizationId: "organizationId",
+                name: "name",
+                website: Optional("website"),
+                email: Optional("email"),
+                phone: Optional("phone")
+            )),
+            visibility: .inDevelopment,
+            logoUrl: Optional("logoUrl"),
+            isAgentApp: Optional(true),
+            description: Optional("description"),
+            shortDescription: Optional("shortDescription"),
+            categories: [
+                .communication,
+                .communication
+            ],
+            capabilities: [
+                .actions,
+                .actions
+            ],
             installationInstructions: Optional("installationInstructions"),
             instructions: Optional("instructions"),
-            previewUrl: Optional("previewUrl"),
             links: [
                 Link(
                     title: "title",
@@ -561,30 +584,7 @@ import Api
                         required: Optional(true)
                     )
                 )
-            ],
-            id: "id",
-            name: "name",
-            developerOrganizationId: "developerOrganizationId",
-            creator: Optional(DeveloperOrganization(
-                organizationId: "organizationId",
-                name: "name",
-                website: Optional("website"),
-                email: Optional("email"),
-                phone: Optional("phone")
-            )),
-            visibility: .inDevelopment,
-            description: Optional("description"),
-            shortDescription: Optional("shortDescription"),
-            logoUrl: Optional("logoUrl"),
-            categories: [
-                .communication,
-                .communication
-            ],
-            capabilities: [
-                .actions,
-                .actions
-            ],
-            isAgentApp: Optional(true)
+            ]
         )
         let response = try await client.appDirectory.install(
             appId: "appId",

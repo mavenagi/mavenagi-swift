@@ -50,6 +50,8 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
     /// Refresh progress most recently reported by the app that owns this knowledge base.
     /// Only populated while the latest version is in progress - absent once it has completed.
     public let progress: KnowledgeBaseVersionProgress?
+    /// The Function versions that sync this knowledge base. Absent when the app's own handler syncs it.
+    public let functionBindings: KnowledgeBaseFunctionBindings?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -73,6 +75,7 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         url: String? = nil,
         indexingState: KnowledgeBaseIndexingProgressState? = nil,
         progress: KnowledgeBaseVersionProgress? = nil,
+        functionBindings: KnowledgeBaseFunctionBindings? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.name = name
@@ -94,6 +97,7 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         self.url = url
         self.indexingState = indexingState
         self.progress = progress
+        self.functionBindings = functionBindings
         self.additionalProperties = additionalProperties
     }
 
@@ -118,6 +122,7 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         self.url = try container.decodeIfPresent(String.self, forKey: .url)
         self.indexingState = try container.decodeIfPresent(KnowledgeBaseIndexingProgressState.self, forKey: .indexingState)
         self.progress = try container.decodeIfPresent(KnowledgeBaseVersionProgress.self, forKey: .progress)
+        self.functionBindings = try container.decodeIfPresent(KnowledgeBaseFunctionBindings.self, forKey: .functionBindings)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -143,6 +148,7 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.url, forKey: .url)
         try container.encodeIfPresent(self.indexingState, forKey: .indexingState)
         try container.encodeIfPresent(self.progress, forKey: .progress)
+        try container.encodeIfPresent(self.functionBindings, forKey: .functionBindings)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -166,5 +172,6 @@ public struct KnowledgeBaseResponse: Codable, Hashable, Sendable {
         case url
         case indexingState
         case progress
+        case functionBindings
     }
 }

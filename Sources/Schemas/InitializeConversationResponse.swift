@@ -23,6 +23,10 @@ public struct InitializeConversationResponse: Codable, Hashable, Sendable {
     public let createdAt: Date?
     /// The date and time the conversation was last updated
     public let updatedAt: Date?
+    /// The caller whose request started the conversation. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the conversation, as `updatedAt` dates it. Maven's own background work on the conversation, such as categorizing it or detecting its language, counts as a change and reads "Maven AGI" with no `actingAppId`, so this often names Maven rather than the last caller. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// The tags of the conversation. Used for filtering in Agent Designer.
     public let tags: JSONValue?
     /// The metadata of the conversation supplied by the app which created the conversation.
@@ -81,6 +85,8 @@ public struct InitializeConversationResponse: Codable, Hashable, Sendable {
         url: String? = nil,
         createdAt: Date? = nil,
         updatedAt: Date? = nil,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         tags: JSONValue? = nil,
         metadata: [String: String]? = nil,
         allMetadata: [String: [String: String]],
@@ -106,6 +112,8 @@ public struct InitializeConversationResponse: Codable, Hashable, Sendable {
         self.url = url
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.tags = tags
         self.metadata = metadata
         self.allMetadata = allMetadata
@@ -134,6 +142,8 @@ public struct InitializeConversationResponse: Codable, Hashable, Sendable {
         self.url = try container.decodeIfPresent(String.self, forKey: .url)
         self.createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.tags = try container.decodeIfPresent(JSONValue.self, forKey: .tags)
         self.metadata = try container.decodeIfPresent([String: String].self, forKey: .metadata)
         self.allMetadata = try container.decode([String: [String: String]].self, forKey: .allMetadata)
@@ -163,6 +173,8 @@ public struct InitializeConversationResponse: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.url, forKey: .url)
         try container.encodeIfPresent(self.createdAt, forKey: .createdAt)
         try container.encodeIfPresent(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encodeIfPresent(self.tags, forKey: .tags)
         try container.encodeIfPresent(self.metadata, forKey: .metadata)
         try container.encode(self.allMetadata, forKey: .allMetadata)
@@ -190,6 +202,8 @@ public struct InitializeConversationResponse: Codable, Hashable, Sendable {
         case url
         case createdAt
         case updatedAt
+        case createdBy
+        case updatedBy
         case tags
         case metadata
         case allMetadata

@@ -15,6 +15,12 @@ public struct Feedback: Codable, Hashable, Sendable {
     public let userId: EntityId?
     /// The date and time the feedback was created
     public let createdAt: Date?
+    /// Who recorded the feedback through `createFeedback`: the person an app acted for when they were
+    /// signed in to Maven, or the app itself when it acted for no one. This is the caller, not the
+    /// user the feedback came from, which is `userId`. Only the `createFeedback` response returns
+    /// it; the `Feedback` sent to a developer app's `feedbackCreatedOrUpdated` hook doesn't carry it.
+    /// Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -26,6 +32,7 @@ public struct Feedback: Codable, Hashable, Sendable {
         conversationMessageId: EntityId,
         userId: EntityId? = nil,
         createdAt: Date? = nil,
+        createdBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.type = type
@@ -35,6 +42,7 @@ public struct Feedback: Codable, Hashable, Sendable {
         self.conversationMessageId = conversationMessageId
         self.userId = userId
         self.createdAt = createdAt
+        self.createdBy = createdBy
         self.additionalProperties = additionalProperties
     }
 
@@ -47,6 +55,7 @@ public struct Feedback: Codable, Hashable, Sendable {
         self.conversationMessageId = try container.decode(EntityId.self, forKey: .conversationMessageId)
         self.userId = try container.decodeIfPresent(EntityId.self, forKey: .userId)
         self.createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -60,6 +69,7 @@ public struct Feedback: Codable, Hashable, Sendable {
         try container.encode(self.conversationMessageId, forKey: .conversationMessageId)
         try container.encodeIfPresent(self.userId, forKey: .userId)
         try container.encodeIfPresent(self.createdAt, forKey: .createdAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -71,5 +81,6 @@ public struct Feedback: Codable, Hashable, Sendable {
         case conversationMessageId
         case userId
         case createdAt
+        case createdBy
     }
 }

@@ -24,6 +24,9 @@ public struct ActionRequest: Codable, Hashable, Sendable {
     public let sideEffects: SideEffects?
     /// ID that uniquely identifies this action
     public let actionId: EntityIdBase
+    /// The Function version to bind this action to. A bound action runs exactly this version.
+    /// Omitting it keeps the action's existing binding.
+    public let functionBinding: FunctionVersionBinding?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -37,6 +40,7 @@ public struct ActionRequest: Codable, Hashable, Sendable {
         language: String? = nil,
         sideEffects: SideEffects? = nil,
         actionId: EntityIdBase,
+        functionBinding: FunctionVersionBinding? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.name = name
@@ -48,6 +52,7 @@ public struct ActionRequest: Codable, Hashable, Sendable {
         self.language = language
         self.sideEffects = sideEffects
         self.actionId = actionId
+        self.functionBinding = functionBinding
         self.additionalProperties = additionalProperties
     }
 
@@ -62,6 +67,7 @@ public struct ActionRequest: Codable, Hashable, Sendable {
         self.language = try container.decodeIfPresent(String.self, forKey: .language)
         self.sideEffects = try container.decodeIfPresent(SideEffects.self, forKey: .sideEffects)
         self.actionId = try container.decode(EntityIdBase.self, forKey: .actionId)
+        self.functionBinding = try container.decodeIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -77,6 +83,7 @@ public struct ActionRequest: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.language, forKey: .language)
         try container.encodeIfPresent(self.sideEffects, forKey: .sideEffects)
         try container.encode(self.actionId, forKey: .actionId)
+        try container.encodeIfPresent(self.functionBinding, forKey: .functionBinding)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -90,5 +97,6 @@ public struct ActionRequest: Codable, Hashable, Sendable {
         case language
         case sideEffects
         case actionId
+        case functionBinding
     }
 }

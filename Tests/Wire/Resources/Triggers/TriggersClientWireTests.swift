@@ -213,6 +213,18 @@ import Api
                         referenceId: "x"
                     ),
                     enabled: true,
+                    functionBinding: Optional(FunctionVersionBinding(
+                        functionId: EntityIdWithoutAgent(
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        ),
+                        versionId: EntityIdWithoutAgent(
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
                     nextFireAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     timingActive: Optional(true),
                     type: .conversationCreated,
@@ -295,6 +307,18 @@ import Api
                         referenceId: "x"
                     ),
                     enabled: true,
+                    functionBinding: Optional(FunctionVersionBinding(
+                        functionId: EntityIdWithoutAgent(
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        ),
+                        versionId: EntityIdWithoutAgent(
+                            type: .agent,
+                            appId: "appId",
+                            referenceId: "x"
+                        )
+                    )),
                     nextFireAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     timingActive: Optional(true),
                     type: .conversationCreated,
@@ -507,6 +531,18 @@ import Api
                     "referenceId": "x"
                   },
                   "enabled": true,
+                  "functionBinding": {
+                    "functionId": {
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "versionId": {
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    }
+                  },
                   "nextFireAt": "2024-01-15T09:30:00Z",
                   "timingActive": true,
                   "type": "CONVERSATION_CREATED",
@@ -592,6 +628,18 @@ import Api
                 referenceId: "x"
             ),
             enabled: true,
+            functionBinding: Optional(FunctionVersionBinding(
+                functionId: EntityIdWithoutAgent(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x"
+                ),
+                versionId: EntityIdWithoutAgent(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x"
+                )
+            )),
             nextFireAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             timingActive: Optional(true),
             type: .conversationCreated,

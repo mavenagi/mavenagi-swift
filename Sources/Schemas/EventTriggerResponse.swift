@@ -55,6 +55,8 @@ public struct EventTriggerResponse: Codable, Hashable, Sendable {
     /// 
     /// Whether this trigger will be called by Maven.
     public let enabled: Bool
+    /// The Function version this trigger runs. Absent when the app's own handler runs it.
+    public let functionBinding: FunctionVersionBinding?
     /// When a scheduled trigger is next due, approximately. Absent for event triggers, for a
     /// disabled or uninstalled trigger, and for a schedule that has ended (past `endAt`, or
     /// after `maxFires` fires).
@@ -81,6 +83,7 @@ public struct EventTriggerResponse: Codable, Hashable, Sendable {
         updatedBy: ChangeAuthor? = nil,
         triggerId: EntityId,
         enabled: Bool,
+        functionBinding: FunctionVersionBinding? = nil,
         nextFireAt: Date? = nil,
         timingActive: Bool? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -99,6 +102,7 @@ public struct EventTriggerResponse: Codable, Hashable, Sendable {
         self.updatedBy = updatedBy
         self.triggerId = triggerId
         self.enabled = enabled
+        self.functionBinding = functionBinding
         self.nextFireAt = nextFireAt
         self.timingActive = timingActive
         self.additionalProperties = additionalProperties
@@ -120,6 +124,7 @@ public struct EventTriggerResponse: Codable, Hashable, Sendable {
         self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.triggerId = try container.decode(EntityId.self, forKey: .triggerId)
         self.enabled = try container.decode(Bool.self, forKey: .enabled)
+        self.functionBinding = try container.decodeIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
         self.nextFireAt = try container.decodeIfPresent(Date.self, forKey: .nextFireAt)
         self.timingActive = try container.decodeIfPresent(Bool.self, forKey: .timingActive)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -142,6 +147,7 @@ public struct EventTriggerResponse: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.triggerId, forKey: .triggerId)
         try container.encode(self.enabled, forKey: .enabled)
+        try container.encodeIfPresent(self.functionBinding, forKey: .functionBinding)
         try container.encodeIfPresent(self.nextFireAt, forKey: .nextFireAt)
         try container.encodeIfPresent(self.timingActive, forKey: .timingActive)
     }
@@ -162,6 +168,7 @@ public struct EventTriggerResponse: Codable, Hashable, Sendable {
         case updatedBy
         case triggerId
         case enabled
+        case functionBinding
         case nextFireAt
         case timingActive
     }

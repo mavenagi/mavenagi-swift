@@ -95,11 +95,11 @@ public struct ConversationFilter: Codable, Hashable, Sendable {
     /// Superseded by `matchedCharterIds`. Segments are being phased out in favour of
     /// charter preconditions.
     public let matchedSegmentIds: [EntityIdFilter]?
-    /// Filter by the charters that any bot-response message on a conversation matched.
+    /// Filter by the charters that any bot reply on a conversation matched, Copilot suggestions included.
     /// References without a matching charter for the calling agent contribute nothing
     /// to the filter — they neither error nor warn, they simply produce no matches.
     public let matchedCharterIds: [EntityIdFilter]?
-    /// Filter by whether any bot-response message in the conversation ran in charter mode.
+    /// Filter by whether any bot reply in the conversation, Copilot suggestions included, ran in charter mode.
     /// Omit to match every conversation regardless of charter state.
     public let anyMsgCharterMode: Bool?
     /// Filter by inbox item IDs associated with the conversation

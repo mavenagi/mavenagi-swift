@@ -66,6 +66,10 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
         /// * `FAILED`: The message sending encountered an error.
         /// * `UNKNOWN`: The message status is unknown.
         public let status: MessageStatus
+        /// Who sent the request that added this message. This is the caller, such as an app or a person signed in through one, not necessarily the user in `userId`. Absent when no one was recorded.
+        public let createdBy: ChangeAuthor?
+        /// Who last changed this message, as `updatedAt` dates it. Absent when no one was recorded.
+        public let updatedBy: ChangeAuthor?
         /// Only present on newer messaged where `userMessageType` is `USER`.
         /// Indicates the state of the answer to the user message.
         /// 
@@ -94,6 +98,8 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             agentUserId: String? = nil,
             userDisplayName: String? = nil,
             status: MessageStatus,
+            createdBy: ChangeAuthor? = nil,
+            updatedBy: ChangeAuthor? = nil,
             responseState: UserMessageResponseState? = nil,
             timezone: String? = nil,
             additionalProperties: [String: JSONValue] = .init()
@@ -110,6 +116,8 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             self.agentUserId = agentUserId
             self.userDisplayName = userDisplayName
             self.status = status
+            self.createdBy = createdBy
+            self.updatedBy = updatedBy
             self.responseState = responseState
             self.timezone = timezone
             self.additionalProperties = additionalProperties
@@ -129,6 +137,8 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             self.agentUserId = try container.decodeIfPresent(String.self, forKey: .agentUserId)
             self.userDisplayName = try container.decodeIfPresent(String.self, forKey: .userDisplayName)
             self.status = try container.decode(MessageStatus.self, forKey: .status)
+            self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+            self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
             self.responseState = try container.decodeIfPresent(UserMessageResponseState.self, forKey: .responseState)
             self.timezone = try container.decodeIfPresent(String.self, forKey: .timezone)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -150,6 +160,8 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.agentUserId, forKey: .agentUserId)
             try container.encodeIfPresent(self.userDisplayName, forKey: .userDisplayName)
             try container.encode(self.status, forKey: .status)
+            try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+            try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
             try container.encodeIfPresent(self.responseState, forKey: .responseState)
             try container.encodeIfPresent(self.timezone, forKey: .timezone)
         }
@@ -169,6 +181,8 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             case agentUserId
             case userDisplayName
             case status
+            case createdBy
+            case updatedBy
             case responseState
             case timezone
         }
@@ -198,6 +212,13 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
         /// Why the agent could not answer. Present only when `status` is `REJECTED` or `FAILED`, and absent for every other status.
         /// A `FAILED` message without a reason failed for some other cause, such as the model returning no answer.
         public let statusReason: BotMessageStatusReason?
+        /// Problems the agent ran into while generating this response that did not stop it from answering,
+        /// such as a user attachment the model could not read. Empty or absent when there were none.
+        public let warnings: [BotMessageWarning]?
+        /// Whoever's request produced this message, such as the app or person that called `ask`, rather than the agent that wrote the reply. Absent when no one was recorded.
+        public let createdBy: ChangeAuthor?
+        /// Who last changed this message. Saving more of a streamed reply's text can move `updatedAt` without changing it. Absent when no one was recorded.
+        public let updatedBy: ChangeAuthor?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -212,6 +233,9 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             status: MessageStatus,
             logic: BotLogic? = nil,
             statusReason: BotMessageStatusReason? = nil,
+            warnings: [BotMessageWarning]? = nil,
+            createdBy: ChangeAuthor? = nil,
+            updatedBy: ChangeAuthor? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.createdAt = createdAt
@@ -224,6 +248,9 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             self.status = status
             self.logic = logic
             self.statusReason = statusReason
+            self.warnings = warnings
+            self.createdBy = createdBy
+            self.updatedBy = updatedBy
             self.additionalProperties = additionalProperties
         }
 
@@ -239,6 +266,9 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             self.status = try container.decode(MessageStatus.self, forKey: .status)
             self.logic = try container.decodeIfPresent(BotLogic.self, forKey: .logic)
             self.statusReason = try container.decodeIfPresent(BotMessageStatusReason.self, forKey: .statusReason)
+            self.warnings = try container.decodeIfPresent([BotMessageWarning].self, forKey: .warnings)
+            self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+            self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -256,6 +286,9 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             try container.encode(self.status, forKey: .status)
             try container.encodeIfPresent(self.logic, forKey: .logic)
             try container.encodeIfPresent(self.statusReason, forKey: .statusReason)
+            try container.encodeIfPresent(self.warnings, forKey: .warnings)
+            try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+            try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -271,6 +304,9 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             case status
             case logic
             case statusReason
+            case warnings
+            case createdBy
+            case updatedBy
         }
     }
 

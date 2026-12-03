@@ -16,6 +16,13 @@ extension Requests {
         /// Whether executing this action causes side effects.
         /// A null value clears it back to undeclared.
         public let sideEffects: Nullable<SideEffects>?
+        /// The Function version to bind this action to. A null value unbinds it, so the app's
+        /// own handler runs it again.
+        public let functionBinding: Nullable<FunctionVersionBinding>?
+        /// The parameters the action collects. A bound action's parameters must match its
+        /// Function version's exactly, so moving to a version that declares different
+        /// parameters sends them with `functionBinding` in the same request.
+        public let userFormParameters: [ActionParameter]?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -25,6 +32,8 @@ extension Requests {
             llmInclusionStatus: LlmInclusionStatus? = nil,
             segmentId: Nullable<EntityId>? = nil,
             sideEffects: Nullable<SideEffects>? = nil,
+            functionBinding: Nullable<FunctionVersionBinding>? = nil,
+            userFormParameters: [ActionParameter]? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.appId = appId
@@ -32,6 +41,8 @@ extension Requests {
             self.llmInclusionStatus = llmInclusionStatus
             self.segmentId = segmentId
             self.sideEffects = sideEffects
+            self.functionBinding = functionBinding
+            self.userFormParameters = userFormParameters
             self.additionalProperties = additionalProperties
         }
 
@@ -42,6 +53,8 @@ extension Requests {
             self.llmInclusionStatus = try container.decodeIfPresent(LlmInclusionStatus.self, forKey: .llmInclusionStatus)
             self.segmentId = try container.decodeNullableIfPresent(EntityId.self, forKey: .segmentId)
             self.sideEffects = try container.decodeNullableIfPresent(SideEffects.self, forKey: .sideEffects)
+            self.functionBinding = try container.decodeNullableIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
+            self.userFormParameters = try container.decodeIfPresent([ActionParameter].self, forKey: .userFormParameters)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -53,6 +66,8 @@ extension Requests {
             try container.encodeIfPresent(self.llmInclusionStatus, forKey: .llmInclusionStatus)
             try container.encodeNullableIfPresent(self.segmentId, forKey: .segmentId)
             try container.encodeNullableIfPresent(self.sideEffects, forKey: .sideEffects)
+            try container.encodeNullableIfPresent(self.functionBinding, forKey: .functionBinding)
+            try container.encodeIfPresent(self.userFormParameters, forKey: .userFormParameters)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -62,6 +77,8 @@ extension Requests {
             case llmInclusionStatus
             case segmentId
             case sideEffects
+            case functionBinding
+            case userFormParameters
         }
     }
 }

@@ -23,6 +23,8 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
     public let updatedBy: ChangeAuthor?
     /// ID that uniquely identifies this Conversation Kickoff.
     public let kickoffId: EntityId
+    /// The Function version this kickoff runs. Absent when the app's own handler runs it.
+    public let functionBinding: FunctionVersionBinding?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -35,6 +37,7 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         createdBy: ChangeAuthor? = nil,
         updatedBy: ChangeAuthor? = nil,
         kickoffId: EntityId,
+        functionBinding: FunctionVersionBinding? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.name = name
@@ -45,6 +48,7 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         self.createdBy = createdBy
         self.updatedBy = updatedBy
         self.kickoffId = kickoffId
+        self.functionBinding = functionBinding
         self.additionalProperties = additionalProperties
     }
 
@@ -58,6 +62,7 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.kickoffId = try container.decode(EntityId.self, forKey: .kickoffId)
+        self.functionBinding = try container.decodeIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -72,6 +77,7 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
         try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.kickoffId, forKey: .kickoffId)
+        try container.encodeIfPresent(self.functionBinding, forKey: .functionBinding)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -84,5 +90,6 @@ public struct ConversationKickoff: Codable, Hashable, Sendable {
         case createdBy
         case updatedBy
         case kickoffId
+        case functionBinding
     }
 }

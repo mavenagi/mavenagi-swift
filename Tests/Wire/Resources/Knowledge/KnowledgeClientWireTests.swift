@@ -392,6 +392,44 @@ import Api
                         completedCount: Optional(1000000),
                         totalCount: Optional(1000000)
                     )),
+                    functionBindings: Optional(KnowledgeBaseFunctionBindings(
+                        fetchMetadata: FunctionVersionBinding(
+                            functionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            ),
+                            versionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        ),
+                        fetchDocuments: FunctionVersionBinding(
+                            functionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            ),
+                            versionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        ),
+                        convertDocuments: FunctionVersionBinding(
+                            functionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            ),
+                            versionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )
+                    )),
                     name: "name",
                     precondition: Optional(.user(
                         .init(
@@ -488,6 +526,44 @@ import Api
                         message: "message",
                         completedCount: Optional(1000000),
                         totalCount: Optional(1000000)
+                    )),
+                    functionBindings: Optional(KnowledgeBaseFunctionBindings(
+                        fetchMetadata: FunctionVersionBinding(
+                            functionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            ),
+                            versionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        ),
+                        fetchDocuments: FunctionVersionBinding(
+                            functionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            ),
+                            versionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        ),
+                        convertDocuments: FunctionVersionBinding(
+                            functionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            ),
+                            versionId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )
                     )),
                     name: "name",
                     precondition: Optional(.user(

@@ -14,6 +14,30 @@ import Api
                       "id": "id",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "identifiers": [
                         {
                           "value": "value",
@@ -81,7 +105,19 @@ import Api
                           },
                           "confidence": 1.1,
                           "rationale": "rationale",
-                          "createdAt": "2024-01-15T09:30:00Z"
+                          "createdAt": "2024-01-15T09:30:00Z",
+                          "createdBy": {
+                            "mavenUserId": {
+                              "level": "AGENT",
+                              "organizationId": "organizationId",
+                              "agentId": "agentId",
+                              "type": "AGENT",
+                              "appId": "appId",
+                              "referenceId": "x"
+                            },
+                            "name": "name",
+                            "actingAppId": "actingAppId"
+                          }
                         },
                         {
                           "fieldId": {
@@ -104,7 +140,19 @@ import Api
                           },
                           "confidence": 1.1,
                           "rationale": "rationale",
-                          "createdAt": "2024-01-15T09:30:00Z"
+                          "createdAt": "2024-01-15T09:30:00Z",
+                          "createdBy": {
+                            "mavenUserId": {
+                              "level": "AGENT",
+                              "organizationId": "organizationId",
+                              "agentId": "agentId",
+                              "type": "AGENT",
+                              "appId": "appId",
+                              "referenceId": "x"
+                            },
+                            "name": "name",
+                            "actingAppId": "actingAppId"
+                          }
                         }
                       ],
                       "executionMode": "LIVE"
@@ -113,6 +161,30 @@ import Api
                       "id": "id",
                       "createdAt": "2024-01-15T09:30:00Z",
                       "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
                       "identifiers": [
                         {
                           "value": "value",
@@ -180,7 +252,19 @@ import Api
                           },
                           "confidence": 1.1,
                           "rationale": "rationale",
-                          "createdAt": "2024-01-15T09:30:00Z"
+                          "createdAt": "2024-01-15T09:30:00Z",
+                          "createdBy": {
+                            "mavenUserId": {
+                              "level": "AGENT",
+                              "organizationId": "organizationId",
+                              "agentId": "agentId",
+                              "type": "AGENT",
+                              "appId": "appId",
+                              "referenceId": "x"
+                            },
+                            "name": "name",
+                            "actingAppId": "actingAppId"
+                          }
                         },
                         {
                           "fieldId": {
@@ -203,7 +287,19 @@ import Api
                           },
                           "confidence": 1.1,
                           "rationale": "rationale",
-                          "createdAt": "2024-01-15T09:30:00Z"
+                          "createdAt": "2024-01-15T09:30:00Z",
+                          "createdBy": {
+                            "mavenUserId": {
+                              "level": "AGENT",
+                              "organizationId": "organizationId",
+                              "agentId": "agentId",
+                              "type": "AGENT",
+                              "appId": "appId",
+                              "referenceId": "x"
+                            },
+                            "name": "name",
+                            "actingAppId": "actingAppId"
+                          }
                         }
                       ],
                       "executionMode": "LIVE"
@@ -228,6 +324,32 @@ import Api
                     id: "id",
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     identifiers: [],
                     defaultName: Optional("defaultName"),
                     users: [
@@ -282,7 +404,20 @@ import Api
                             )),
                             confidence: Optional(1.1),
                             rationale: Optional("rationale"),
-                            createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601))
+                            createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                            createdBy: Optional(ChangeAuthor(
+                                mavenUserId: Optional(.agent(
+                                    .init(
+                                        organizationId: "organizationId",
+                                        agentId: "agentId",
+                                        type: .agent,
+                                        appId: "appId",
+                                        referenceId: "x"
+                                    )
+                                )),
+                                name: Optional("name"),
+                                actingAppId: Optional("actingAppId")
+                            ))
                         ),
                         IntelligentFieldValueResponse(
                             fieldId: EntityId(
@@ -307,7 +442,20 @@ import Api
                             )),
                             confidence: Optional(1.1),
                             rationale: Optional("rationale"),
-                            createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601))
+                            createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                            createdBy: Optional(ChangeAuthor(
+                                mavenUserId: Optional(.agent(
+                                    .init(
+                                        organizationId: "organizationId",
+                                        agentId: "agentId",
+                                        type: .agent,
+                                        appId: "appId",
+                                        referenceId: "x"
+                                    )
+                                )),
+                                name: Optional("name"),
+                                actingAppId: Optional("actingAppId")
+                            ))
                         )
                     ]),
                     executionMode: .live
@@ -316,6 +464,32 @@ import Api
                     id: "id",
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
                     identifiers: [],
                     defaultName: Optional("defaultName"),
                     users: [
@@ -370,7 +544,20 @@ import Api
                             )),
                             confidence: Optional(1.1),
                             rationale: Optional("rationale"),
-                            createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601))
+                            createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                            createdBy: Optional(ChangeAuthor(
+                                mavenUserId: Optional(.agent(
+                                    .init(
+                                        organizationId: "organizationId",
+                                        agentId: "agentId",
+                                        type: .agent,
+                                        appId: "appId",
+                                        referenceId: "x"
+                                    )
+                                )),
+                                name: Optional("name"),
+                                actingAppId: Optional("actingAppId")
+                            ))
                         ),
                         IntelligentFieldValueResponse(
                             fieldId: EntityId(
@@ -395,7 +582,20 @@ import Api
                             )),
                             confidence: Optional(1.1),
                             rationale: Optional("rationale"),
-                            createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601))
+                            createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                            createdBy: Optional(ChangeAuthor(
+                                mavenUserId: Optional(.agent(
+                                    .init(
+                                        organizationId: "organizationId",
+                                        agentId: "agentId",
+                                        type: .agent,
+                                        appId: "appId",
+                                        referenceId: "x"
+                                    )
+                                )),
+                                name: Optional("name"),
+                                actingAppId: Optional("actingAppId")
+                            ))
                         )
                     ]),
                     executionMode: .live

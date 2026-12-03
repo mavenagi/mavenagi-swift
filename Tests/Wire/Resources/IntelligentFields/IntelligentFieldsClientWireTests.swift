@@ -467,7 +467,10 @@ import Api
                       "value": "HIGH",
                       "confidence": 0.95,
                       "rationale": "The conversation mentions a production outage affecting multiple customers, indicating high urgency and impact.",
-                      "createdAt": "2024-01-15T10:30:00Z"
+                      "createdAt": "2024-01-15T10:30:00Z",
+                      "createdBy": {
+                        "name": "Maven AGI"
+                      }
                     }
                   ],
                   "totalElements": 1,
@@ -504,7 +507,10 @@ import Api
                     value: Optional(JSONValue.string("HIGH")),
                     confidence: Optional(0.95),
                     rationale: Optional("The conversation mentions a production outage affecting multiple customers, indicating high urgency and impact."),
-                    createdAt: Optional(try! Date("2024-01-15T10:30:00Z", strategy: .iso8601))
+                    createdAt: Optional(try! Date("2024-01-15T10:30:00Z", strategy: .iso8601)),
+                    createdBy: Optional(ChangeAuthor(
+                        name: Optional("Maven AGI")
+                    ))
                 )
             ],
             totalElements: 1,

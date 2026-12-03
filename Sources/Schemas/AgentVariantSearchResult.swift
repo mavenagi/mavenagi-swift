@@ -19,8 +19,10 @@ public struct AgentVariantSearchResult: Codable, Hashable, Sendable {
     public let createdAt: Date?
     /// Who created the agent variant. Absent when no one was recorded. A deleted variant brought back by `createOrUpdate` keeps its original creator. A variant made by `commit` names whoever made the commit. An agent's first variant names whoever's request set up versioning for it, or reads "Anonymous" when background setup created it, so for an agent created before versioning it is not necessarily the agent's creator.
     public let createdBy: ChangeAuthor?
-    /// The date and time the agent variant was last updated
+    /// When the agent variant last changed. It moves when `createOrUpdate` or `patch` changes the variant's title, description, or status (archiving, unarchiving, or bringing back a deleted variant), when `delete` deletes it (including when it is a descendant of the deleted variant), and whenever `workingSetRevision` advances (a staged edit, an un-staged one, a discard, or a commit that clears its working set). A traffic change doesn't move it. A variant made by `commit` starts with its `createdAt`.
     public let updatedAt: Date?
+    /// Who last changed the agent variant, as `updatedAt` dates it, so it also names whoever last staged, un-staged, or discarded an edit in the variant. A variant made by `commit` starts with whoever made the commit. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// The variant's traffic in the agent's latest traffic configuration revision.
     public let traffic: AgentVariantTraffic
     /// The number of edits staged in the variant's working set. Includes staged deletions. Shown in Agent Designer as "Unpublished changes".
@@ -39,6 +41,7 @@ public struct AgentVariantSearchResult: Codable, Hashable, Sendable {
         createdAt: Date? = nil,
         createdBy: ChangeAuthor? = nil,
         updatedAt: Date? = nil,
+        updatedBy: ChangeAuthor? = nil,
         traffic: AgentVariantTraffic,
         stagedEditCount: Int,
         additionalProperties: [String: JSONValue] = .init()
@@ -53,6 +56,7 @@ public struct AgentVariantSearchResult: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.createdBy = createdBy
         self.updatedAt = updatedAt
+        self.updatedBy = updatedBy
         self.traffic = traffic
         self.stagedEditCount = stagedEditCount
         self.additionalProperties = additionalProperties
@@ -70,6 +74,7 @@ public struct AgentVariantSearchResult: Codable, Hashable, Sendable {
         self.createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
         self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.traffic = try container.decode(AgentVariantTraffic.self, forKey: .traffic)
         self.stagedEditCount = try container.decode(Int.self, forKey: .stagedEditCount)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -88,6 +93,7 @@ public struct AgentVariantSearchResult: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.createdAt, forKey: .createdAt)
         try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
         try container.encodeIfPresent(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.traffic, forKey: .traffic)
         try container.encode(self.stagedEditCount, forKey: .stagedEditCount)
     }
@@ -104,6 +110,7 @@ public struct AgentVariantSearchResult: Codable, Hashable, Sendable {
         case createdAt
         case createdBy
         case updatedAt
+        case updatedBy
         case traffic
         case stagedEditCount
     }

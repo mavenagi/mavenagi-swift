@@ -7,6 +7,15 @@ public struct AgentUser: Codable, Hashable, Sendable {
     public let createdAt: Date
     /// The date and time the agent user was last updated
     public let updatedAt: Date
+    /// Who created the agent user: the caller of the first request that named one of its app users,
+    /// either `users.createOrUpdate` or, for an anonymous user, a conversation, event, or feedback
+    /// request naming a user Maven didn't know yet. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the agent user, as `updatedAt` dates it. A `users.createOrUpdate` that
+    /// identifies a user who was anonymous changes it; a change to an app user's data or identifiers
+    /// doesn't.
+    /// Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// All identifiers for the agent user. This is a merged set of identifiers from the app created users.
     public let identifiers: JSONValue
     /// A name for the agent user, if one can be determined.
@@ -26,6 +35,8 @@ public struct AgentUser: Codable, Hashable, Sendable {
         id: String,
         createdAt: Date,
         updatedAt: Date,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         identifiers: JSONValue,
         defaultName: String? = nil,
         users: [AppUserSummary],
@@ -36,6 +47,8 @@ public struct AgentUser: Codable, Hashable, Sendable {
         self.id = id
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.identifiers = identifiers
         self.defaultName = defaultName
         self.users = users
@@ -49,6 +62,8 @@ public struct AgentUser: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.identifiers = try container.decode(JSONValue.self, forKey: .identifiers)
         self.defaultName = try container.decodeIfPresent(String.self, forKey: .defaultName)
         self.users = try container.decode([AppUserSummary].self, forKey: .users)
@@ -63,6 +78,8 @@ public struct AgentUser: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.identifiers, forKey: .identifiers)
         try container.encodeIfPresent(self.defaultName, forKey: .defaultName)
         try container.encode(self.users, forKey: .users)
@@ -75,6 +92,8 @@ public struct AgentUser: Codable, Hashable, Sendable {
         case id
         case createdAt
         case updatedAt
+        case createdBy
+        case updatedBy
         case identifiers
         case defaultName
         case users

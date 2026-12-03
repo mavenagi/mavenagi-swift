@@ -1,6 +1,6 @@
 import Foundation
 
-/// An agent's settings that can be versioned per agent variant, one field per `AgentSettingName`.
+/// The agent settings whose changes can go through agent variants, one field per `AgentSettingName`.
 public struct VersionedAgentSettings: Codable, Hashable, Sendable {
     /// Text shown to end users when the system encounters an error while generating a bot response message.
     public let systemFallbackMessage: String?

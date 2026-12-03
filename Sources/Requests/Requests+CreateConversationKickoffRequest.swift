@@ -9,6 +9,9 @@ extension Requests {
         public let name: String
         /// What the kickoff does, shown to whoever manages the agent.
         public let description: String?
+        /// The Function version to bind this kickoff to. A bound kickoff runs exactly this
+        /// version. Omitting it keeps the kickoff's existing binding.
+        public let functionBinding: FunctionVersionBinding?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -16,11 +19,13 @@ extension Requests {
             kickoffId: EntityIdBase,
             name: String,
             description: String? = nil,
+            functionBinding: FunctionVersionBinding? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.kickoffId = kickoffId
             self.name = name
             self.description = description
+            self.functionBinding = functionBinding
             self.additionalProperties = additionalProperties
         }
 
@@ -29,6 +34,7 @@ extension Requests {
             self.kickoffId = try container.decode(EntityIdBase.self, forKey: .kickoffId)
             self.name = try container.decode(String.self, forKey: .name)
             self.description = try container.decodeIfPresent(String.self, forKey: .description)
+            self.functionBinding = try container.decodeIfPresent(FunctionVersionBinding.self, forKey: .functionBinding)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -38,6 +44,7 @@ extension Requests {
             try container.encode(self.kickoffId, forKey: .kickoffId)
             try container.encode(self.name, forKey: .name)
             try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encodeIfPresent(self.functionBinding, forKey: .functionBinding)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -45,6 +52,7 @@ extension Requests {
             case kickoffId
             case name
             case description
+            case functionBinding
         }
     }
 }

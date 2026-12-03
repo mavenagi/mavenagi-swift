@@ -29,6 +29,8 @@ public enum EntityType: String, Codable, Hashable, CaseIterable, Sendable {
     case scenario = "SCENARIO"
     case scenarioSuite = "SCENARIO_SUITE"
     case scenarioRun = "SCENARIO_RUN"
+    /// The outcome of one scenario in one run. Minted by Maven, so `appId` is `maven`.
+    case scenarioResult = "SCENARIO_RESULT"
     case function = "FUNCTION"
     case functionVersion = "FUNCTION_VERSION"
     /// In development. A person or a service account, identified above the organization level. No

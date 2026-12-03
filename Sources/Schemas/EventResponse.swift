@@ -46,6 +46,12 @@ public enum EventResponse: Codable, Hashable, Sendable {
         public let id: EntityId
         /// The date and time the event was created
         public let createdAt: Date?
+        /// Who recorded the event: the caller of `events.create`, or of `conversation.createFeedback` for
+        /// feedback Maven also records as an event. That is the person an app acted for when they were
+        /// signed in to Maven, or the app itself when it acted for no one. It is not the user the event is
+        /// about, which is `userInfo`. A developer app's `eventCreatedOrUpdated` hook doesn't receive it.
+        /// Absent when no one was recorded.
+        public let createdBy: ChangeAuthor?
         /// The name of the event. Shown in Agent Designer as "Event type".
         public let eventName: UserEventName
         /// Information about the user who triggered the event
@@ -69,6 +75,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             executionMode: ExecutionMode? = nil,
             id: EntityId,
             createdAt: Date? = nil,
+            createdBy: ChangeAuthor? = nil,
             eventName: UserEventName,
             userInfo: EventUserInfo,
             feedbackInfo: [FeedbackInfo]? = nil,
@@ -84,6 +91,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             self.executionMode = executionMode
             self.id = id
             self.createdAt = createdAt
+            self.createdBy = createdBy
             self.eventName = eventName
             self.userInfo = userInfo
             self.feedbackInfo = feedbackInfo
@@ -102,6 +110,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             self.executionMode = try container.decodeIfPresent(ExecutionMode.self, forKey: .executionMode)
             self.id = try container.decode(EntityId.self, forKey: .id)
             self.createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
+            self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
             self.eventName = try container.decode(UserEventName.self, forKey: .eventName)
             self.userInfo = try container.decode(EventUserInfo.self, forKey: .userInfo)
             self.feedbackInfo = try container.decodeIfPresent([FeedbackInfo].self, forKey: .feedbackInfo)
@@ -122,6 +131,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.executionMode, forKey: .executionMode)
             try container.encode(self.id, forKey: .id)
             try container.encodeIfPresent(self.createdAt, forKey: .createdAt)
+            try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
             try container.encode(self.eventName, forKey: .eventName)
             try container.encode(self.userInfo, forKey: .userInfo)
             try container.encodeIfPresent(self.feedbackInfo, forKey: .feedbackInfo)
@@ -140,6 +150,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             case executionMode
             case id
             case createdAt
+            case createdBy
             case eventName
             case userInfo
             case feedbackInfo
