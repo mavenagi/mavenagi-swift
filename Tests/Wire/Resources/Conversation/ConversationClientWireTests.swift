@@ -2801,6 +2801,93 @@ import Api
         try #require(response == expectedResponse)
     }
 
+    @Test func askSync1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "botMessageType": "BOT_RESPONSE",
+                  "conversationMessageId": {
+                    "referenceId": "message-1",
+                    "appId": "myapp",
+                    "organizationId": "acme",
+                    "agentId": "support",
+                    "type": "CONVERSATION_MESSAGE"
+                  },
+                  "status": "SENT",
+                  "responses": [
+                    {
+                      "type": "text",
+                      "text": "Hi! Go to acme.com/reset-password"
+                    }
+                  ],
+                  "metadata": {
+                    "followupQuestions": [
+                      "What if I did not get the reset email?"
+                    ],
+                    "sources": []
+                  }
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = BotMessage(
+            botMessageType: .botResponse,
+            conversationMessageId: EntityId(
+                referenceId: "message-1",
+                appId: "myapp",
+                organizationId: "acme",
+                agentId: "support",
+                type: .conversationMessage
+            ),
+            status: .sent,
+            responses: [
+                .text(
+                    .init(
+                        text: "Hi! Go to acme.com/reset-password"
+                    )
+                )
+            ],
+            metadata: BotResponseMetadata(
+                followupQuestions: [
+                    "What if I did not get the reset email?"
+                ],
+                sources: []
+            )
+        )
+        let response = try await client.conversation.askSync(
+            conversationId: "conversation-0",
+            request: AskRequest(
+                conversationMessageId: EntityIdBase(
+                    referenceId: "message-0"
+                ),
+                text: "How do I reset my password?",
+                attachments: [
+                    AttachmentRequest(
+                        type: "image/png",
+                        content: "iVBORw0KGgo..."
+                    )
+                ],
+                transientData: [
+                    "userToken": "abcdef123", 
+                    "queryApiKey": "foobar456"
+                ],
+                timezone: "America/New_York",
+                userId: EntityIdBase(
+                    referenceId: "user-0"
+                )
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func categorize1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

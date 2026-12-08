@@ -28,4 +28,24 @@ public final class ConversationKickoffsClient: Sendable {
             responseType: ConversationKickoff.self
         )
     }
+
+    /// Update a Conversation Kickoff's Function binding: bind it to another version of its
+    /// Function, such as a newer release or an earlier one, or unbind it.
+    /// 
+    /// The `appId` field can be provided to update a kickoff owned by a different app. All other
+    /// fields overwrite the existing value only if provided.
+    /// 
+    /// <Note>**Required permission:** `edit:agents`</Note>
+    ///
+    /// - Parameter kickoffReferenceId: The reference ID of the Conversation Kickoff to patch.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func patch(kickoffReferenceId: String, request: Requests.PatchConversationKickoffRequest, requestOptions: RequestOptions? = nil) async throws -> ConversationKickoff {
+        return try await httpClient.performRequest(
+            method: .patch,
+            path: "/v1/conversation-kickoffs/\(kickoffReferenceId)",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: ConversationKickoff.self
+        )
+    }
 }

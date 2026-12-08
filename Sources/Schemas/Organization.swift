@@ -15,6 +15,8 @@ public struct Organization: Codable, Hashable, Sendable {
     public let createdBy: ChangeAuthor?
     /// Who last changed the organization, as `updatedAt` dates it. Absent when no one was recorded.
     public let updatedBy: ChangeAuthor?
+    /// Whether the organization is archived (`INACTIVE`). Set through `patch`. Organizations start `ACTIVE`.
+    public let status: OrganizationStatus
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -26,6 +28,7 @@ public struct Organization: Codable, Hashable, Sendable {
         updatedAt: Date? = nil,
         createdBy: ChangeAuthor? = nil,
         updatedBy: ChangeAuthor? = nil,
+        status: OrganizationStatus,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.name = name
@@ -35,6 +38,7 @@ public struct Organization: Codable, Hashable, Sendable {
         self.updatedAt = updatedAt
         self.createdBy = createdBy
         self.updatedBy = updatedBy
+        self.status = status
         self.additionalProperties = additionalProperties
     }
 
@@ -47,6 +51,7 @@ public struct Organization: Codable, Hashable, Sendable {
         self.updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
         self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
+        self.status = try container.decode(OrganizationStatus.self, forKey: .status)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -60,6 +65,7 @@ public struct Organization: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.updatedAt, forKey: .updatedAt)
         try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
         try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
+        try container.encode(self.status, forKey: .status)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -71,5 +77,6 @@ public struct Organization: Codable, Hashable, Sendable {
         case updatedAt
         case createdBy
         case updatedBy
+        case status
     }
 }

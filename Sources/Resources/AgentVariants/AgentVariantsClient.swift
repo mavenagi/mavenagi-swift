@@ -181,6 +181,22 @@ public final class AgentVariantsClient: Sendable {
         )
     }
 
+    /// List all working set edits associated with a specific agent variant. Intelligent field and charter edits are paged in `data`; the versioned agent settings staged are in `agentSettingEdits`, outside the page.
+    /// 
+    /// <Note>**Required permission:** `read:agents`</Note>
+    ///
+    /// - Parameter variantReferenceId: The referenceId of the agent variant to retrieve.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func listEdits(variantReferenceId: String, request: WorkingSetEditsRequest, requestOptions: RequestOptions? = nil) async throws -> WorkingSetEditsResponse {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/v1/agent-variants/\(variantReferenceId)/working-set",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: WorkingSetEditsResponse.self
+        )
+    }
+
     /// Get the edit staged for one entity in an agent variant's working set. A 404 means nothing is staged for it. `entityId.type` must be `INTELLIGENT_FIELD` or `CHARTER`; any other type is rejected with a 400. A versioned agent setting's staged edit is read with `getSettingEdit`.
     /// 
     /// <Note>**Required permission:** `read:agents`</Note>

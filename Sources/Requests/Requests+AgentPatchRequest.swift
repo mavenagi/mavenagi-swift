@@ -6,6 +6,8 @@ extension Requests {
         public let name: String?
         /// The environment of the agent.
         public let environment: AgentEnvironment?
+        /// Archive the agent with `INACTIVE`, or bring an archived agent back with `ACTIVE`. See `Agent.status`.
+        public let status: AgentStatus?
         /// The agent's default timezone. This is used when a timezone is not set on a conversation.
         public let defaultTimezone: String?
         /// The PII categories that are enabled for the agent. The set replaces the agent's
@@ -47,6 +49,7 @@ extension Requests {
         public init(
             name: String? = nil,
             environment: AgentEnvironment? = nil,
+            status: AgentStatus? = nil,
             defaultTimezone: String? = nil,
             enabledPiiCategories: JSONValue? = nil,
             migrations: AgentMigrationsPatch? = nil,
@@ -61,6 +64,7 @@ extension Requests {
         ) {
             self.name = name
             self.environment = environment
+            self.status = status
             self.defaultTimezone = defaultTimezone
             self.enabledPiiCategories = enabledPiiCategories
             self.migrations = migrations
@@ -78,6 +82,7 @@ extension Requests {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.name = try container.decodeIfPresent(String.self, forKey: .name)
             self.environment = try container.decodeIfPresent(AgentEnvironment.self, forKey: .environment)
+            self.status = try container.decodeIfPresent(AgentStatus.self, forKey: .status)
             self.defaultTimezone = try container.decodeIfPresent(String.self, forKey: .defaultTimezone)
             self.enabledPiiCategories = try container.decodeIfPresent(JSONValue.self, forKey: .enabledPiiCategories)
             self.migrations = try container.decodeIfPresent(AgentMigrationsPatch.self, forKey: .migrations)
@@ -96,6 +101,7 @@ extension Requests {
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.name, forKey: .name)
             try container.encodeIfPresent(self.environment, forKey: .environment)
+            try container.encodeIfPresent(self.status, forKey: .status)
             try container.encodeIfPresent(self.defaultTimezone, forKey: .defaultTimezone)
             try container.encodeIfPresent(self.enabledPiiCategories, forKey: .enabledPiiCategories)
             try container.encodeIfPresent(self.migrations, forKey: .migrations)
@@ -112,6 +118,7 @@ extension Requests {
         enum CodingKeys: String, CodingKey, CaseIterable {
             case name
             case environment
+            case status
             case defaultTimezone
             case enabledPiiCategories
             case migrations

@@ -55,7 +55,11 @@ public struct AskRequest: Codable, Hashable, Sendable {
     public let appMetadata: [String: String]?
     /// Externally supplied ID to uniquely identify the user that created this message. On a conversation
     /// with a `users` audience, a `USER_MESSAGE` ask from a user outside it is rejected with a 400.
-    public let userId: EntityIdBase
+    /// 
+    /// Required unless a person signed in through Maven for the token; otherwise, a missing `userId` is
+    /// a 400. With a token that a person signed in for, you can omit it, and the ask is then from that
+    /// person. In a simulation conversation, name a simulation user.
+    public let userId: EntityIdBase?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -68,7 +72,7 @@ public struct AskRequest: Codable, Hashable, Sendable {
         transientData: [String: String]? = nil,
         timezone: String? = nil,
         appMetadata: [String: String]? = nil,
-        userId: EntityIdBase,
+        userId: EntityIdBase? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.textFormat = textFormat
@@ -93,7 +97,7 @@ public struct AskRequest: Codable, Hashable, Sendable {
         self.transientData = try container.decodeIfPresent([String: String].self, forKey: .transientData)
         self.timezone = try container.decodeIfPresent(String.self, forKey: .timezone)
         self.appMetadata = try container.decodeIfPresent([String: String].self, forKey: .appMetadata)
-        self.userId = try container.decode(EntityIdBase.self, forKey: .userId)
+        self.userId = try container.decodeIfPresent(EntityIdBase.self, forKey: .userId)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -108,7 +112,7 @@ public struct AskRequest: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.transientData, forKey: .transientData)
         try container.encodeIfPresent(self.timezone, forKey: .timezone)
         try container.encodeIfPresent(self.appMetadata, forKey: .appMetadata)
-        try container.encode(self.userId, forKey: .userId)
+        try container.encodeIfPresent(self.userId, forKey: .userId)
     }
 
     /// Keys for encoding/decoding struct properties.

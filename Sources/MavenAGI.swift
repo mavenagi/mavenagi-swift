@@ -18,11 +18,13 @@ public final class MavenAGI: Sendable {
     public let customers: CustomersClient
     public let developersCommons: DevelopersCommonsClient
     public let events: EventsClient
+    public let functions: FunctionsClient
     public let inbox: InboxClient
     public let integrations: IntegrationsClient
     public let intelligentFields: IntelligentFieldsClient
     public let knowledge: KnowledgeClient
     public let organizations: OrganizationsClient
+    public let scenarios: ScenariosClient
     public let segments: SegmentsClient
     public let translations: TranslationsClient
     public let triggers: TriggersClient
@@ -135,11 +137,13 @@ public final class MavenAGI: Sendable {
         self.customers = CustomersClient(config: config)
         self.developersCommons = DevelopersCommonsClient(config: config)
         self.events = EventsClient(config: config)
+        self.functions = FunctionsClient(config: config)
         self.inbox = InboxClient(config: config)
         self.integrations = IntegrationsClient(config: config)
         self.intelligentFields = IntelligentFieldsClient(config: config)
         self.knowledge = KnowledgeClient(config: config)
         self.organizations = OrganizationsClient(config: config)
+        self.scenarios = ScenariosClient(config: config)
         self.segments = SegmentsClient(config: config)
         self.translations = TranslationsClient(config: config)
         self.triggers = TriggersClient(config: config)

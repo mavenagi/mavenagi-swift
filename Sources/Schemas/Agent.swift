@@ -15,6 +15,8 @@ public struct Agent: Codable, Hashable, Sendable {
     public let updatedBy: ChangeAuthor?
     /// The environment of the agent. Default is `DEMO`.
     public let environment: AgentEnvironment
+    /// Whether the agent is archived (`INACTIVE`) or in use (`ACTIVE`). Agents start `ACTIVE`; set it through `patch`.
+    public let status: AgentStatus
     /// The agent's default timezone. This is used when a timezone is not set on a conversation.
     public let defaultTimezone: String
     /// The PII categories that are enabled for the agent. 
@@ -50,6 +52,7 @@ public struct Agent: Codable, Hashable, Sendable {
         createdBy: ChangeAuthor? = nil,
         updatedBy: ChangeAuthor? = nil,
         environment: AgentEnvironment,
+        status: AgentStatus,
         defaultTimezone: String,
         enabledPiiCategories: JSONValue,
         migrations: AgentMigrations,
@@ -65,6 +68,7 @@ public struct Agent: Codable, Hashable, Sendable {
         self.createdBy = createdBy
         self.updatedBy = updatedBy
         self.environment = environment
+        self.status = status
         self.defaultTimezone = defaultTimezone
         self.enabledPiiCategories = enabledPiiCategories
         self.migrations = migrations
@@ -83,6 +87,7 @@ public struct Agent: Codable, Hashable, Sendable {
         self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.environment = try container.decode(AgentEnvironment.self, forKey: .environment)
+        self.status = try container.decode(AgentStatus.self, forKey: .status)
         self.defaultTimezone = try container.decode(String.self, forKey: .defaultTimezone)
         self.enabledPiiCategories = try container.decode(JSONValue.self, forKey: .enabledPiiCategories)
         self.migrations = try container.decode(AgentMigrations.self, forKey: .migrations)
@@ -102,6 +107,7 @@ public struct Agent: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
         try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
         try container.encode(self.environment, forKey: .environment)
+        try container.encode(self.status, forKey: .status)
         try container.encode(self.defaultTimezone, forKey: .defaultTimezone)
         try container.encode(self.enabledPiiCategories, forKey: .enabledPiiCategories)
         try container.encode(self.migrations, forKey: .migrations)
@@ -119,6 +125,7 @@ public struct Agent: Codable, Hashable, Sendable {
         case createdBy
         case updatedBy
         case environment
+        case status
         case defaultTimezone
         case enabledPiiCategories
         case migrations

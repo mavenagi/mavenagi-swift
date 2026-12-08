@@ -1079,6 +1079,312 @@ import Api
         try #require(response == expectedResponse)
     }
 
+    @Test func listEdits1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "variantId": {
+                    "organizationId": "organizationId",
+                    "agentId": "agentId",
+                    "type": "AGENT",
+                    "appId": "appId",
+                    "referenceId": "x"
+                  },
+                  "workingSetRevision": 1000000,
+                  "data": [
+                    {
+                      "editType": "intelligentField",
+                      "edit": {
+                        "entityId": {
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "debugInfo": {
+                          "version": 1000000,
+                          "parentVersion": 1000000
+                        },
+                        "payload": {
+                          "name": "name",
+                          "description": "description",
+                          "status": "ACTIVE",
+                          "validationType": "STRING",
+                          "definition": "definition",
+                          "enumOptions": [
+                            {
+                              "value": "value",
+                              "label": "label",
+                              "description": "description"
+                            },
+                            {
+                              "value": "value",
+                              "label": "label",
+                              "description": "description"
+                            }
+                          ]
+                        },
+                        "updatedAt": "2024-01-15T09:30:00Z",
+                        "updatedBy": {
+                          "mavenUserId": {
+                            "level": "AGENT",
+                            "organizationId": "organizationId",
+                            "agentId": "agentId",
+                            "type": "AGENT",
+                            "appId": "appId",
+                            "referenceId": "x"
+                          },
+                          "name": "name",
+                          "actingAppId": "actingAppId"
+                        }
+                      }
+                    },
+                    {
+                      "editType": "intelligentField",
+                      "edit": {
+                        "entityId": {
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "debugInfo": {
+                          "version": 1000000,
+                          "parentVersion": 1000000
+                        },
+                        "payload": {
+                          "name": "name",
+                          "description": "description",
+                          "status": "ACTIVE",
+                          "validationType": "STRING",
+                          "definition": "definition",
+                          "enumOptions": [
+                            {
+                              "value": "value",
+                              "label": "label",
+                              "description": "description"
+                            },
+                            {
+                              "value": "value",
+                              "label": "label",
+                              "description": "description"
+                            }
+                          ]
+                        },
+                        "updatedAt": "2024-01-15T09:30:00Z",
+                        "updatedBy": {
+                          "mavenUserId": {
+                            "level": "AGENT",
+                            "organizationId": "organizationId",
+                            "agentId": "agentId",
+                            "type": "AGENT",
+                            "appId": "appId",
+                            "referenceId": "x"
+                          },
+                          "name": "name",
+                          "actingAppId": "actingAppId"
+                        }
+                      }
+                    }
+                  ],
+                  "agentSettingEdits": {
+                    "staged": {
+                      "systemFallbackMessage": "systemFallbackMessage",
+                      "contentSafetyViolationResponsePromptText": "contentSafetyViolationResponsePromptText"
+                    },
+                    "cleared": [
+                      "SYSTEM_FALLBACK_MESSAGE"
+                    ],
+                    "debugInfo": {
+                      "SYSTEM_FALLBACK_MESSAGE": {
+                        "version": 1000000,
+                        "parentVersion": 1000000
+                      }
+                    },
+                    "updatedAt": {
+                      "SYSTEM_FALLBACK_MESSAGE": "2024-01-15T09:30:00Z"
+                    },
+                    "updatedBy": {
+                      "SYSTEM_FALLBACK_MESSAGE": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      }
+                    }
+                  },
+                  "number": 1,
+                  "size": 1,
+                  "totalElements": 1000000,
+                  "totalPages": 1
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = WorkingSetEditsResponse(
+            variantId: EntityId(
+                organizationId: "organizationId",
+                agentId: "agentId",
+                type: .agent,
+                appId: "appId",
+                referenceId: "x"
+            ),
+            workingSetRevision: 1000000,
+            data: [
+                .intelligentField(
+                    .init(
+                        edit: IntelligentFieldEdit(
+                            entityId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            ),
+                            debugInfo: VariantDebugInfo(
+                                version: 1000000,
+                                parentVersion: Optional(1000000)
+                            ),
+                            payload: IntelligentFieldPayload(
+                                name: "name",
+                                description: Optional("description"),
+                                status: Optional(.active),
+                                validationType: .string,
+                                definition: "definition",
+                                enumOptions: Optional([
+                                    EnumOption(
+                                        value: "value",
+                                        label: Optional("label"),
+                                        description: Optional("description")
+                                    ),
+                                    EnumOption(
+                                        value: "value",
+                                        label: Optional("label"),
+                                        description: Optional("description")
+                                    )
+                                ])
+                            ),
+                            updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                            updatedBy: Optional(ChangeAuthor(
+                                mavenUserId: Optional(.agent(
+                                    .init(
+                                        organizationId: "organizationId",
+                                        agentId: "agentId",
+                                        type: .agent,
+                                        appId: "appId",
+                                        referenceId: "x"
+                                    )
+                                )),
+                                name: Optional("name"),
+                                actingAppId: Optional("actingAppId")
+                            ))
+                        )
+                    )
+                ),
+                .intelligentField(
+                    .init(
+                        edit: IntelligentFieldEdit(
+                            entityId: EntityIdWithoutAgent(
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            ),
+                            debugInfo: VariantDebugInfo(
+                                version: 1000000,
+                                parentVersion: Optional(1000000)
+                            ),
+                            payload: IntelligentFieldPayload(
+                                name: "name",
+                                description: Optional("description"),
+                                status: Optional(.active),
+                                validationType: .string,
+                                definition: "definition",
+                                enumOptions: Optional([
+                                    EnumOption(
+                                        value: "value",
+                                        label: Optional("label"),
+                                        description: Optional("description")
+                                    ),
+                                    EnumOption(
+                                        value: "value",
+                                        label: Optional("label"),
+                                        description: Optional("description")
+                                    )
+                                ])
+                            ),
+                            updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                            updatedBy: Optional(ChangeAuthor(
+                                mavenUserId: Optional(.agent(
+                                    .init(
+                                        organizationId: "organizationId",
+                                        agentId: "agentId",
+                                        type: .agent,
+                                        appId: "appId",
+                                        referenceId: "x"
+                                    )
+                                )),
+                                name: Optional("name"),
+                                actingAppId: Optional("actingAppId")
+                            ))
+                        )
+                    )
+                )
+            ],
+            agentSettingEdits: Optional(AgentSettingEdits(
+                staged: VersionedAgentSettings(
+                    systemFallbackMessage: Optional("systemFallbackMessage"),
+                    contentSafetyViolationResponsePromptText: Optional("contentSafetyViolationResponsePromptText")
+                ),
+                cleared: [],
+                debugInfo: [
+                    .systemFallbackMessage: VariantDebugInfo(
+                        version: 1000000,
+                        parentVersion: Optional(1000000)
+                    )
+                ],
+                updatedAt: [
+                    .systemFallbackMessage: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+                ],
+                updatedBy: Optional([
+                    .systemFallbackMessage: ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )
+                ])
+            )),
+            number: 1,
+            size: 1,
+            totalElements: 1000000,
+            totalPages: 1
+        )
+        let response = try await client.agentVariants.listEdits(
+            variantReferenceId: "variantReferenceId",
+            request: WorkingSetEditsRequest(
+
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func getEntityEdit1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

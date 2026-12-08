@@ -19,9 +19,9 @@ public final class AppsClient: Sendable {
     /// runs as Functions, which you add with the Functions API. Making the app public, sharing it with
     /// other organizations, and setting its logo can't be done through this API.
     /// 
-    /// It can't change an app with a hosted deployment, made in App Studio, or an agent's own app (409),
-    /// and it can't change the permissions of an app other organizations can install, because the change
-    /// would reach them with no consent (409).
+    /// It can't change an app with a hosted deployment, made in App Studio (409), and it can't change
+    /// the permissions of an app other organizations can install, because the change would reach them
+    /// with no consent (409).
     /// 
     /// <Note>**Required permission:** `edit:apps`</Note>
     ///
@@ -36,13 +36,29 @@ public final class AppsClient: Sendable {
         )
     }
 
+    /// Get an app your organization owns, as `createOrUpdate`, `patch` and `search` return it. An app
+    /// your organization doesn't own, or that doesn't exist, is a 403.
+    /// 
+    /// <Note>**Required permission:** `read:apps`</Note>
+    ///
+    /// - Parameter appId: The ID of the app.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func get(appId: String, requestOptions: RequestOptions? = nil) async throws -> App {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/v1/apps/\(appId)",
+            requestOptions: requestOptions,
+            responseType: App.self
+        )
+    }
+
     /// Change some fields of an app your organization owns. Fields the request leaves out keep their
     /// values. Set a text field to null to clear it; send `[]` to empty a list.
     /// 
     /// An app your organization doesn't own, or that doesn't exist, is a 403. Requesting a permission
-    /// you don't hold is a 403. It can't change an app with a hosted deployment, made in App Studio, or
-    /// an agent's own app (409), and it can't change the permissions of an app other organizations can
-    /// install, because the change would reach them with no consent (409).
+    /// you don't hold is a 403. It can't change an app with a hosted deployment, made in App Studio
+    /// (409), and it can't change the permissions of an app other organizations can install, because
+    /// the change would reach them with no consent (409).
     /// 
     /// <Note>**Required permission:** `edit:apps`</Note>
     ///
@@ -59,7 +75,7 @@ public final class AppsClient: Sendable {
     }
 
     /// Search the apps your organization owns, newest first unless `sortDesc` is false, with how many
-    /// agents each is installed on. Leaves out each agent's own app.
+    /// agents each is installed on. Includes each agent's own app, which holds that agent's Functions.
     /// 
     /// <Note>**Required permission:** `read:apps`</Note>
     ///

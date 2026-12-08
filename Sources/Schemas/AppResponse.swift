@@ -40,7 +40,8 @@ public struct AppResponse: Codable, Hashable, Sendable {
     /// The settings the app accepts. Drives the install form, and describes which values are files
     /// rather than plain values.
     public let settingsSchema: SettingsSchema
-    /// The Maven API permissions the app's Functions get when they run.
+    /// The Maven API permissions the app gets: its Functions when they run, and an app with a hosted
+    /// deployment when it calls the API.
     public let requestedPermissions: [String]
     /// The number of agents the app is installed on.
     public let installCount: Int

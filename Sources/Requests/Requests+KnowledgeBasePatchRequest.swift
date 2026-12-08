@@ -31,7 +31,9 @@ extension Requests {
         /// How often the knowledge base should be refreshed.
         public let refreshFrequency: KnowledgeBaseRefreshFrequency?
         /// The Function versions that sync this knowledge base. A null value unbinds it, so the
-        /// app's own handler syncs it again.
+        /// app's own handler syncs it again. Only this request sets them: `createOrUpdateKnowledgeBase`
+        /// does not take them. Then call `refreshKnowledgeBase` to start a sync. See
+        /// [Syncing a knowledge base](/docs/api-reference/api-reference/apps/functions#syncing-a-knowledge-base).
         public let functionBindings: Nullable<KnowledgeBaseFunctionBindings>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]

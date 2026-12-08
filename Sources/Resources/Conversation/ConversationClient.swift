@@ -17,7 +17,7 @@ public final class ConversationClient: Sendable {
     /// 
     /// After initialization,
     /// - metadata can be changed using the `updateConversationMetadata` API.
-    /// - messages can be added to the conversation with the `appendNewMessages` or `ask` APIs.
+    /// - messages can be added to the conversation with the `appendNewMessages`, `askSync` or `ask` APIs.
     /// 
     /// <Note>**Required permission:** `ask:agent`</Note>
     ///
@@ -127,6 +127,9 @@ public final class ConversationClient: Sendable {
         )
     }
 
+    /// Deprecated: use `askSync`, which takes the same request and returns only the agent's reply instead of the
+    /// whole conversation.
+    /// 
     /// Get an answer from Maven for a given user question. If the user question or its answer already exists,
     /// they will be reused and will not be updated. Messages do not allow modification once generated.
     /// 
@@ -160,6 +163,41 @@ public final class ConversationClient: Sendable {
             body: request,
             requestOptions: requestOptions,
             responseType: ConversationResponse.self
+        )
+    }
+
+    /// Get an answer from Maven for a given user question, and return only the agent's reply to it. It takes the same
+    /// request as `ask`, which returns the whole conversation. If the user question or its answer already
+    /// exists, they will be reused and will not be updated.
+    /// 
+    /// If no conversation with this ID exists for the calling app, `askSync` creates one, and it is live, not a
+    /// simulation: its actions run against real systems. To test without acting on real systems, call `initialize`
+    /// first with a `simulationContext` whose `defaultActionBehavior` is a `fixedResponse`. The lookup uses only the calling
+    /// app. An ID from another app's conversation starts a new conversation under the calling app.
+    /// 
+    /// The reply has no `logic`. To read the `logic`, the `summary` or the `analysis`, call `get`.
+    /// 
+    /// A closed conversation (`open` set to false) takes no new questions and returns a 400. A conversation with
+    /// `llmEnabled` set to false records the question and returns a 400, since the agent writes no reply.
+    /// 
+    /// Concurrency Behavior:
+    /// - If another API call is made for the same user question while a response is mid-stream, partial answers may be returned.
+    /// - The second caller will receive a truncated or partial response depending on where the first stream is in its processing. The first caller's stream will remain unaffected and continue delivering the full response.
+    /// 
+    /// Known Limitation:
+    /// - The API does not currently expose metadata indicating whether a response or message is incomplete. This will be addressed in a future update.
+    /// 
+    /// <Note>**Required permission:** `ask:agent`</Note>
+    ///
+    /// - Parameter conversationId: The ID of a new or existing conversation to use as context for the question
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func askSync(conversationId: String, request: AskRequest, requestOptions: RequestOptions? = nil) async throws -> BotMessage {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/v1/conversations/\(conversationId)/ask_sync",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: BotMessage.self
         )
     }
 
@@ -221,6 +259,8 @@ public final class ConversationClient: Sendable {
     /// `TEXT_INSERTED` for inserts.
     /// 
     /// Update feedback or create it if it doesn't exist.
+    /// 
+    /// Once the conversation has been deleted, the request can be refused with `409 Conflict`.
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func createFeedback(request: FeedbackRequest, requestOptions: RequestOptions? = nil) async throws -> Feedback {
@@ -310,7 +350,7 @@ public final class ConversationClient: Sendable {
     /// - Without `sort`, `search` returns the oldest conversations first. `searchCursor` returns the
     ///   newest first unless `sortDesc` is `false`.
     /// - Without a `filter`, `search` returns conversations of every `billable` value.
-    ///   `searchCursor` leaves out `INELIGIBLE` ones unless `filter.billable` includes it.
+    ///   `searchCursor` leaves out `INELIGIBLE` ones unless `filter.billable` includes it; a `resolutionStatus` filter replaces that default.
     /// 
     /// <Note>**Required permission:** `read:conversations`</Note>
     ///
@@ -381,7 +421,7 @@ public final class ConversationClient: Sendable {
     /// 
     /// Shown in Agent Designer as "Import questions".
     /// 
-    /// <Note>**Required permission:** `ask:agent`. Importing simulations also needs `read:agents` and `edit:agents`.</Note>
+    /// <Note>**Required permission:** `create:simulations`. Importing simulations also needs `ask:agent`, `read:agents` and `edit:agents`.</Note>
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func importSimulations(request: Requests.SimulationImportRequest, requestOptions: RequestOptions? = nil) async throws -> Void {

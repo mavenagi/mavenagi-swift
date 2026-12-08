@@ -67,7 +67,7 @@ public final class ActionsClient: Sendable {
 
     /// Update mutable action fields
     /// 
-    /// The `appId` field can be provided to update an action owned by a different app. 
+    /// The `appId` field can be provided to update an action owned by a different app.
     /// All other fields will overwrite the existing value on the action only if provided.
     /// 
     /// <Note>**Required permission:** `edit:agents`</Note>

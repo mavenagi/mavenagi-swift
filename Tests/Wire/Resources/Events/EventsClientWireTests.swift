@@ -17,6 +17,14 @@ import Api
                     "appId": "appId",
                     "referenceId": "x"
                   },
+                  "leveledId": {
+                    "level": "AGENT",
+                    "organizationId": "organizationId",
+                    "agentId": "agentId",
+                    "type": "AGENT",
+                    "appId": "appId",
+                    "referenceId": "x"
+                  },
                   "createdAt": "2024-01-15T09:30:00Z",
                   "createdBy": {
                     "mavenUserId": {
@@ -152,6 +160,15 @@ import Api
                     appId: "appId",
                     referenceId: "x"
                 ),
+                leveledId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
                 createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                 createdBy: Optional(ChangeAuthor(
                     mavenUserId: Optional(.agent(
@@ -290,6 +307,14 @@ import Api
                         "appId": "appId",
                         "referenceId": "x"
                       },
+                      "leveledId": {
+                        "level": "AGENT",
+                        "organizationId": "organizationId",
+                        "agentId": "agentId",
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      },
                       "createdAt": "2024-01-15T09:30:00Z",
                       "createdBy": {
                         "mavenUserId": {
@@ -411,6 +436,14 @@ import Api
                     {
                       "eventType": "userEvent",
                       "id": {
+                        "organizationId": "organizationId",
+                        "agentId": "agentId",
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      },
+                      "leveledId": {
+                        "level": "AGENT",
                         "organizationId": "organizationId",
                         "agentId": "agentId",
                         "type": "AGENT",
@@ -560,6 +593,15 @@ import Api
                             appId: "appId",
                             referenceId: "x"
                         ),
+                        leveledId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
                         createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                         createdBy: Optional(ChangeAuthor(
                             mavenUserId: Optional(.agent(
@@ -672,6 +714,15 @@ import Api
                             appId: "appId",
                             referenceId: "x"
                         ),
+                        leveledId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
                         createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                         createdBy: Optional(ChangeAuthor(
                             mavenUserId: Optional(.agent(
@@ -798,6 +849,14 @@ import Api
                 {
                   "eventType": "userEvent",
                   "id": {
+                    "organizationId": "organizationId",
+                    "agentId": "agentId",
+                    "type": "AGENT",
+                    "appId": "appId",
+                    "referenceId": "x"
+                  },
+                  "leveledId": {
+                    "level": "AGENT",
                     "organizationId": "organizationId",
                     "agentId": "agentId",
                     "type": "AGENT",
@@ -939,6 +998,15 @@ import Api
                     appId: "appId",
                     referenceId: "x"
                 ),
+                leveledId: Optional(.agent(
+                    .init(
+                        organizationId: "organizationId",
+                        agentId: "agentId",
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )),
                 createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                 createdBy: Optional(ChangeAuthor(
                     mavenUserId: Optional(.agent(

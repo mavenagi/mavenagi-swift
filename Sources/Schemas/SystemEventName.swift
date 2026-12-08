@@ -33,6 +33,6 @@ public enum SystemEventName: String, Codable, Hashable, CaseIterable, Sendable {
     case triggerScheduleFired = "TRIGGER_SCHEDULE_FIRED"
     /// An intelligent field's value on a conversation or agent user was set or changed. `references` carries the field and the conversation or agent user the value belongs to; `contextInfo.additionalData` carries the new `value` and the `previousValue` (see `AdditionalDataKey`). A string value is written as is, a boolean or number as its text (`true`, `3`), and a multi-select's options as a JSON array. A key is absent when its value is undetermined or, for `previousValue`, when the field had no previous value.
     case intelligentFieldValueChanged = "INTELLIGENT_FIELD_VALUE_CHANGED"
-    /// An agent was created. Maven records this event for the organization, not for the new agent, so Maven's record of it is not returned by an agent's event search and does not fire an agent's triggers. Agents created before this event existed have none, and a rare failure can leave one out.
+    /// An agent was created. Maven records this event for the organization, not for the new agent, so Maven's record of it is not returned by an agent's event search and does not fire an agent's triggers. Its `references` hold the new agent's ID, as the agents API returns it, until the agent is deleted. Agents created before this event existed have none, and a rare failure can leave one out.
     case agentCreated = "AGENT_CREATED"
 }

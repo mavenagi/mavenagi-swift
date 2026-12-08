@@ -1,6 +1,7 @@
 import Foundation
 
-/// The three Function versions that sync a knowledge base, all in its own app.
+/// The three Function versions that sync a knowledge base. Each Function is in the knowledge
+/// base's own app or in an app installed on its agent.
 public struct KnowledgeBaseFunctionBindings: Codable, Hashable, Sendable {
     /// Fetches the lookup data the other two Functions need, once per sync.
     public let fetchMetadata: FunctionVersionBinding

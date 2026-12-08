@@ -1,7 +1,8 @@
 import Foundation
 
-/// Binds a capability to one version of a Function. Both IDs carry the Function's app, which
-/// must be the capability's own app.
+/// Binds a capability to one version of a Function. Both IDs carry the Function's app. That app
+/// is the capability's own app or an app installed on the capability's agent. The capability runs
+/// as the Function's app, with that app's installation settings and permissions.
 public struct FunctionVersionBinding: Codable, Hashable, Sendable {
     /// The bound Function. `type` is `FUNCTION`.
     public let functionId: EntityIdWithoutAgent

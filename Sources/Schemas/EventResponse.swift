@@ -42,8 +42,12 @@ public enum EventResponse: Codable, Hashable, Sendable {
         /// creating an event, and is always set on a returned event. Creating a `SIMULATION` event
         /// requires the `create:simulations` permission.
         public let executionMode: ExecutionMode?
-        /// The unique ID of the event
+        /// The unique ID of the event. `leveledId` carries the same ID with its level.
         public let id: EntityId
+        /// The unique ID of the event, with the level it lives at, always `AGENT`: a user event
+        /// belongs to an agent. Set on every event a search, get, or create returns; event hooks
+        /// don't carry it yet.
+        public let leveledId: LeveledEntityId?
         /// The date and time the event was created
         public let createdAt: Date?
         /// Who recorded the event: the caller of `events.create`, or of `conversation.createFeedback` for
@@ -74,6 +78,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             contextInfo: ContextInfo? = nil,
             executionMode: ExecutionMode? = nil,
             id: EntityId,
+            leveledId: LeveledEntityId? = nil,
             createdAt: Date? = nil,
             createdBy: ChangeAuthor? = nil,
             eventName: UserEventName,
@@ -90,6 +95,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             self.contextInfo = contextInfo
             self.executionMode = executionMode
             self.id = id
+            self.leveledId = leveledId
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.eventName = eventName
@@ -109,6 +115,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             self.contextInfo = try container.decodeIfPresent(ContextInfo.self, forKey: .contextInfo)
             self.executionMode = try container.decodeIfPresent(ExecutionMode.self, forKey: .executionMode)
             self.id = try container.decode(EntityId.self, forKey: .id)
+            self.leveledId = try container.decodeIfPresent(LeveledEntityId.self, forKey: .leveledId)
             self.createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
             self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
             self.eventName = try container.decode(UserEventName.self, forKey: .eventName)
@@ -130,6 +137,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.contextInfo, forKey: .contextInfo)
             try container.encodeIfPresent(self.executionMode, forKey: .executionMode)
             try container.encode(self.id, forKey: .id)
+            try container.encodeIfPresent(self.leveledId, forKey: .leveledId)
             try container.encodeIfPresent(self.createdAt, forKey: .createdAt)
             try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
             try container.encode(self.eventName, forKey: .eventName)
@@ -149,6 +157,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             case contextInfo
             case executionMode
             case id
+            case leveledId
             case createdAt
             case createdBy
             case eventName
@@ -172,8 +181,13 @@ public enum EventResponse: Codable, Hashable, Sendable {
         /// creating an event, and is always set on a returned event. Creating a `SIMULATION` event
         /// requires the `create:simulations` permission.
         public let executionMode: ExecutionMode?
-        /// The unique ID of the event
-        public let id: EntityId
+        /// The unique ID of the event. Use `leveledId`. An organization's own event, which belongs to
+        /// none of its agents, has none.
+        public let id: EntityId?
+        /// The unique ID of the event, with the level it lives at: `AGENT`, or `ORGANIZATION` for an
+        /// organization's own event, which only a search or get made without an agent returns. Set on
+        /// every event a search, get, or create returns; event hooks don't carry it yet.
+        public let leveledId: LeveledEntityId?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -185,7 +199,8 @@ public enum EventResponse: Codable, Hashable, Sendable {
             sessionInfo: SessionInfo? = nil,
             contextInfo: ContextInfo? = nil,
             executionMode: ExecutionMode? = nil,
-            id: EntityId,
+            id: EntityId? = nil,
+            leveledId: LeveledEntityId? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.eventName = eventName
@@ -196,6 +211,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             self.contextInfo = contextInfo
             self.executionMode = executionMode
             self.id = id
+            self.leveledId = leveledId
             self.additionalProperties = additionalProperties
         }
 
@@ -208,7 +224,8 @@ public enum EventResponse: Codable, Hashable, Sendable {
             self.sessionInfo = try container.decodeIfPresent(SessionInfo.self, forKey: .sessionInfo)
             self.contextInfo = try container.decodeIfPresent(ContextInfo.self, forKey: .contextInfo)
             self.executionMode = try container.decodeIfPresent(ExecutionMode.self, forKey: .executionMode)
-            self.id = try container.decode(EntityId.self, forKey: .id)
+            self.id = try container.decodeIfPresent(EntityId.self, forKey: .id)
+            self.leveledId = try container.decodeIfPresent(LeveledEntityId.self, forKey: .leveledId)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -223,7 +240,8 @@ public enum EventResponse: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.sessionInfo, forKey: .sessionInfo)
             try container.encodeIfPresent(self.contextInfo, forKey: .contextInfo)
             try container.encodeIfPresent(self.executionMode, forKey: .executionMode)
-            try container.encode(self.id, forKey: .id)
+            try container.encodeIfPresent(self.id, forKey: .id)
+            try container.encodeIfPresent(self.leveledId, forKey: .leveledId)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -237,6 +255,7 @@ public enum EventResponse: Codable, Hashable, Sendable {
             case contextInfo
             case executionMode
             case id
+            case leveledId
         }
     }
 

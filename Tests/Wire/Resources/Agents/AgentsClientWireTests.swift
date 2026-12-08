@@ -46,6 +46,7 @@ import Api
                         "actingAppId": "actingAppId"
                       },
                       "environment": "DEMO",
+                      "status": "ACTIVE",
                       "defaultTimezone": "defaultTimezone",
                       "enabledPiiCategories": [
                         "Name"
@@ -106,6 +107,7 @@ import Api
                         "actingAppId": "actingAppId"
                       },
                       "environment": "DEMO",
+                      "status": "ACTIVE",
                       "defaultTimezone": "defaultTimezone",
                       "enabledPiiCategories": [
                         "Name"
@@ -184,6 +186,7 @@ import Api
                         actingAppId: Optional("actingAppId")
                     )),
                     environment: .demo,
+                    status: .active,
                     defaultTimezone: "defaultTimezone",
                     enabledPiiCategories: [],
                     migrations: AgentMigrations(
@@ -242,6 +245,7 @@ import Api
                         actingAppId: Optional("actingAppId")
                     )),
                     environment: .demo,
+                    status: .active,
                     defaultTimezone: "defaultTimezone",
                     enabledPiiCategories: [],
                     migrations: AgentMigrations(
@@ -319,6 +323,7 @@ import Api
                       "actingAppId": "actingAppId"
                     },
                     "environment": "DEMO",
+                    "status": "ACTIVE",
                     "defaultTimezone": "defaultTimezone",
                     "enabledPiiCategories": [
                       "Name"
@@ -379,6 +384,7 @@ import Api
                       "actingAppId": "actingAppId"
                     },
                     "environment": "DEMO",
+                    "status": "ACTIVE",
                     "defaultTimezone": "defaultTimezone",
                     "enabledPiiCategories": [
                       "Name"
@@ -451,6 +457,7 @@ import Api
                     actingAppId: Optional("actingAppId")
                 )),
                 environment: .demo,
+                status: .active,
                 defaultTimezone: "defaultTimezone",
                 enabledPiiCategories: [],
                 migrations: AgentMigrations(
@@ -509,6 +516,7 @@ import Api
                     actingAppId: Optional("actingAppId")
                 )),
                 environment: .demo,
+                status: .active,
                 defaultTimezone: "defaultTimezone",
                 enabledPiiCategories: [],
                 migrations: AgentMigrations(
@@ -578,6 +586,7 @@ import Api
                     "actingAppId": "actingAppId"
                   },
                   "environment": "DEMO",
+                  "status": "ACTIVE",
                   "defaultTimezone": "defaultTimezone",
                   "enabledPiiCategories": [
                     "Name"
@@ -648,6 +657,7 @@ import Api
                 actingAppId: Optional("actingAppId")
             )),
             environment: .demo,
+            status: .active,
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: [],
             migrations: AgentMigrations(
@@ -721,6 +731,7 @@ import Api
                     "actingAppId": "actingAppId"
                   },
                   "environment": "DEMO",
+                  "status": "ACTIVE",
                   "defaultTimezone": "defaultTimezone",
                   "enabledPiiCategories": [
                     "Name"
@@ -791,6 +802,7 @@ import Api
                 actingAppId: Optional("actingAppId")
             )),
             environment: .demo,
+            status: .active,
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: [],
             migrations: AgentMigrations(
@@ -860,6 +872,7 @@ import Api
                     "actingAppId": "actingAppId"
                   },
                   "environment": "DEMO",
+                  "status": "ACTIVE",
                   "defaultTimezone": "defaultTimezone",
                   "enabledPiiCategories": [
                     "Name"
@@ -930,6 +943,7 @@ import Api
                 actingAppId: Optional("actingAppId")
             )),
             environment: .demo,
+            status: .active,
             defaultTimezone: "defaultTimezone",
             enabledPiiCategories: [],
             migrations: AgentMigrations(

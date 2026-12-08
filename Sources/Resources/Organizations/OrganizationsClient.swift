@@ -7,6 +7,25 @@ public final class OrganizationsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
+    /// Search for organizations across Maven, sorted by organization ID, ascending unless
+    /// `sortDesc` is true. An organization is returned whether or not it has agents.
+    /// A page holds at most 1000 organizations.
+    /// 
+    /// Only Maven staff hold this permission.
+    /// 
+    /// <Note>**Required permission:** `read:all-organizations`</Note>
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func search(request: OrganizationsSearchRequest, requestOptions: RequestOptions? = nil) async throws -> OrganizationsSearchResponse {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/v1/organizations",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: OrganizationsSearchResponse.self
+        )
+    }
+
     /// Create a new organization.
     /// 
     /// Only Maven staff hold this permission.

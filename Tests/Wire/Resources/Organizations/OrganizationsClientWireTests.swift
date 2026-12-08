@@ -3,6 +3,184 @@ import Testing
 import Api
 
 @Suite("OrganizationsClient Wire Tests") struct OrganizationsClientWireTests {
+    @Test func search1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "organizations": [
+                    {
+                      "organizationId": {
+                        "referenceId": "x"
+                      },
+                      "createdAt": "2024-01-15T09:30:00Z",
+                      "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "status": "ACTIVE",
+                      "name": "name",
+                      "defaultLanguage": "defaultLanguage"
+                    },
+                    {
+                      "organizationId": {
+                        "referenceId": "x"
+                      },
+                      "createdAt": "2024-01-15T09:30:00Z",
+                      "updatedAt": "2024-01-15T09:30:00Z",
+                      "createdBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "updatedBy": {
+                        "mavenUserId": {
+                          "level": "AGENT",
+                          "organizationId": "organizationId",
+                          "agentId": "agentId",
+                          "type": "AGENT",
+                          "appId": "appId",
+                          "referenceId": "x"
+                        },
+                        "name": "name",
+                        "actingAppId": "actingAppId"
+                      },
+                      "status": "ACTIVE",
+                      "name": "name",
+                      "defaultLanguage": "defaultLanguage"
+                    }
+                  ],
+                  "number": 1,
+                  "size": 1,
+                  "totalElements": 1000000,
+                  "totalPages": 1
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OrganizationsSearchResponse(
+            organizations: [
+                Organization(
+                    organizationId: EntityIdBase(
+                        referenceId: "x"
+                    ),
+                    createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    status: .active,
+                    name: "name",
+                    defaultLanguage: "defaultLanguage"
+                ),
+                Organization(
+                    organizationId: EntityIdBase(
+                        referenceId: "x"
+                    ),
+                    createdAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    updatedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    createdBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    updatedBy: Optional(ChangeAuthor(
+                        mavenUserId: Optional(.agent(
+                            .init(
+                                organizationId: "organizationId",
+                                agentId: "agentId",
+                                type: .agent,
+                                appId: "appId",
+                                referenceId: "x"
+                            )
+                        )),
+                        name: Optional("name"),
+                        actingAppId: Optional("actingAppId")
+                    )),
+                    status: .active,
+                    name: "name",
+                    defaultLanguage: "defaultLanguage"
+                )
+            ],
+            number: 1,
+            size: 1,
+            totalElements: 1000000,
+            totalPages: 1
+        )
+        let response = try await client.organizations.search(
+            request: OrganizationsSearchRequest(
+
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func create1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -38,6 +216,7 @@ import Api
                     "name": "name",
                     "actingAppId": "actingAppId"
                   },
+                  "status": "ACTIVE",
                   "name": "name",
                   "defaultLanguage": "defaultLanguage"
                 }
@@ -81,6 +260,7 @@ import Api
                 name: Optional("name"),
                 actingAppId: Optional("actingAppId")
             )),
+            status: .active,
             name: "name",
             defaultLanguage: "defaultLanguage"
         )
@@ -130,6 +310,7 @@ import Api
                     "name": "name",
                     "actingAppId": "actingAppId"
                   },
+                  "status": "ACTIVE",
                   "name": "name",
                   "defaultLanguage": "defaultLanguage"
                 }
@@ -173,6 +354,7 @@ import Api
                 name: Optional("name"),
                 actingAppId: Optional("actingAppId")
             )),
+            status: .active,
             name: "name",
             defaultLanguage: "defaultLanguage"
         )
@@ -218,6 +400,7 @@ import Api
                     "name": "name",
                     "actingAppId": "actingAppId"
                   },
+                  "status": "ACTIVE",
                   "name": "name",
                   "defaultLanguage": "defaultLanguage"
                 }
@@ -261,6 +444,7 @@ import Api
                 name: Optional("name"),
                 actingAppId: Optional("actingAppId")
             )),
+            status: .active,
             name: "name",
             defaultLanguage: "defaultLanguage"
         )

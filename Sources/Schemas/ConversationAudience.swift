@@ -4,7 +4,7 @@ public enum ConversationAudience: Codable, Hashable, Sendable {
     /// Any of the agent's users may take part in the conversation. Equivalent to omitting `audience`.
     case allUsers(AllUsers)
     /// Only the listed users may take part in the conversation. A `USER` message from anyone else is
-    /// rejected with a 400 on `ask`, `askStream` and `appendNewMessages`, and on the `initialize` that
+    /// rejected with a 400 on `ask`, `askSync`, `askStream` and `appendNewMessages`, and on the `initialize` that
     /// creates the conversation; a repeat `initialize` saves no messages. Messages from human agents and
     /// external systems are not checked, and voice caller messages are not checked yet.
     case users(Users)
@@ -65,7 +65,7 @@ public enum ConversationAudience: Codable, Hashable, Sendable {
     }
 
     /// Only the listed users may take part in the conversation. A `USER` message from anyone else is
-    /// rejected with a 400 on `ask`, `askStream` and `appendNewMessages`, and on the `initialize` that
+    /// rejected with a 400 on `ask`, `askSync`, `askStream` and `appendNewMessages`, and on the `initialize` that
     /// creates the conversation; a repeat `initialize` saves no messages. Messages from human agents and
     /// external systems are not checked, and voice caller messages are not checked yet.
     public struct Users: Codable, Hashable, Sendable {

@@ -773,6 +773,149 @@ import Api
         try #require(response == expectedResponse)
     }
 
+    @Test func checkForUpgrade1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "functionBinding": {
+                    "functionId": {
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "versionId": {
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    }
+                  },
+                  "publishedVersion": {
+                    "functionId": {
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "versionId": {
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    }
+                  },
+                  "upgradeAvailable": true,
+                  "parameterChanges": {
+                    "added": [
+                      {
+                        "name": "name",
+                        "type": "STRING"
+                      },
+                      {
+                        "name": "name",
+                        "type": "STRING"
+                      }
+                    ],
+                    "removed": [
+                      {
+                        "name": "name",
+                        "type": "STRING"
+                      },
+                      {
+                        "name": "name",
+                        "type": "STRING"
+                      }
+                    ],
+                    "typeChanged": [
+                      {
+                        "name": "name",
+                        "from": "STRING",
+                        "to": "STRING"
+                      },
+                      {
+                        "name": "name",
+                        "from": "STRING",
+                        "to": "STRING"
+                      }
+                    ]
+                  }
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CapabilityUpgradeCheck(
+            functionBinding: Optional(FunctionVersionBinding(
+                functionId: EntityIdWithoutAgent(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x"
+                ),
+                versionId: EntityIdWithoutAgent(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x"
+                )
+            )),
+            publishedVersion: Optional(FunctionVersionBinding(
+                functionId: EntityIdWithoutAgent(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x"
+                ),
+                versionId: EntityIdWithoutAgent(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x"
+                )
+            )),
+            upgradeAvailable: true,
+            parameterChanges: Optional(FunctionParameterChanges(
+                added: [
+                    FunctionParameter(
+                        name: "name",
+                        type: .string
+                    ),
+                    FunctionParameter(
+                        name: "name",
+                        type: .string
+                    )
+                ],
+                removed: [
+                    FunctionParameter(
+                        name: "name",
+                        type: .string
+                    ),
+                    FunctionParameter(
+                        name: "name",
+                        type: .string
+                    )
+                ],
+                typeChanged: [
+                    FunctionParameterTypeChange(
+                        name: "name",
+                        from: .string,
+                        to: .string
+                    ),
+                    FunctionParameterTypeChange(
+                        name: "name",
+                        from: .string,
+                        to: .string
+                    )
+                ]
+            ))
+        )
+        let response = try await client.capabilities.checkForUpgrade(
+            capabilityType: .action,
+            referenceId: "referenceId",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func searchCapabilities1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
