@@ -7,8 +7,8 @@ import Foundation
 /// 
 /// Resolution-based pricing bills ELIGIBLE_AND_BILLABLE conversations. Volume-based pricing, used
 /// for Voice and Proactive, bills ELIGIBLE_AND_BILLABLE and ELIGIBLE_AND_NOT_BILLABLE conversations.
-/// Resolution rate is ELIGIBLE_AND_BILLABLE divided by both eligible values. Simulator and test
-/// suite conversations are never billed. See [Resolution status and billing](https://docs.mavenagi.com/agent-designer/pages/resolution-status).
+/// Resolution rate is ELIGIBLE_AND_BILLABLE divided by both eligible values. Simulator and scenario
+/// run conversations are never billed. See [Resolution status and billing](https://docs.mavenagi.com/agent-designer/pages/resolution-status).
 public enum BillableFilterField: String, Codable, Hashable, CaseIterable, Sendable {
     case eligibleAndBillable = "ELIGIBLE_AND_BILLABLE"
     case eligibleAndNotBillable = "ELIGIBLE_AND_NOT_BILLABLE"

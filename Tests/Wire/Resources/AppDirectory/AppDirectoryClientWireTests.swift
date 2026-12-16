@@ -11,21 +11,13 @@ import Api
                 {
                   "apps": [
                     {
+                      "description": "description",
                       "installed": "INSTALLED",
                       "id": "id",
                       "name": "name",
                       "developerOrganizationId": "developerOrganizationId",
-                      "creator": {
-                        "organizationId": "organizationId",
-                        "name": "name",
-                        "website": "website",
-                        "email": "email",
-                        "phone": "phone"
-                      },
                       "visibility": "IN_DEVELOPMENT",
-                      "logoUrl": "logoUrl",
                       "isAgentApp": true,
-                      "description": "description",
                       "shortDescription": "shortDescription",
                       "categories": [
                         "COMMUNICATION",
@@ -34,24 +26,24 @@ import Api
                       "capabilities": [
                         "ACTIONS",
                         "ACTIONS"
-                      ]
+                      ],
+                      "creator": {
+                        "organizationId": "organizationId",
+                        "name": "name",
+                        "website": "website",
+                        "email": "email",
+                        "phone": "phone"
+                      },
+                      "logoUrl": "logoUrl"
                     },
                     {
+                      "description": "description",
                       "installed": "INSTALLED",
                       "id": "id",
                       "name": "name",
                       "developerOrganizationId": "developerOrganizationId",
-                      "creator": {
-                        "organizationId": "organizationId",
-                        "name": "name",
-                        "website": "website",
-                        "email": "email",
-                        "phone": "phone"
-                      },
                       "visibility": "IN_DEVELOPMENT",
-                      "logoUrl": "logoUrl",
                       "isAgentApp": true,
-                      "description": "description",
                       "shortDescription": "shortDescription",
                       "categories": [
                         "COMMUNICATION",
@@ -60,7 +52,15 @@ import Api
                       "capabilities": [
                         "ACTIONS",
                         "ACTIONS"
-                      ]
+                      ],
+                      "creator": {
+                        "organizationId": "organizationId",
+                        "name": "name",
+                        "website": "website",
+                        "email": "email",
+                        "phone": "phone"
+                      },
+                      "logoUrl": "logoUrl"
                     }
                   ],
                   "allAppsCountByFilter": {
@@ -95,21 +95,13 @@ import Api
         let expectedResponse = AppsResponse(
             apps: [
                 MarketplaceApp(
+                    description: Optional("description"),
                     installed: .installed,
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
-                    creator: Optional(DeveloperOrganization(
-                        organizationId: "organizationId",
-                        name: "name",
-                        website: Optional("website"),
-                        email: Optional("email"),
-                        phone: Optional("phone")
-                    )),
                     visibility: .inDevelopment,
-                    logoUrl: Optional("logoUrl"),
                     isAgentApp: Optional(true),
-                    description: Optional("description"),
                     shortDescription: Optional("shortDescription"),
                     categories: [
                         .communication,
@@ -118,24 +110,24 @@ import Api
                     capabilities: [
                         .actions,
                         .actions
-                    ]
+                    ],
+                    creator: Optional(DeveloperOrganization(
+                        organizationId: "organizationId",
+                        name: "name",
+                        website: Optional("website"),
+                        email: Optional("email"),
+                        phone: Optional("phone")
+                    )),
+                    logoUrl: Optional("logoUrl")
                 ),
                 MarketplaceApp(
+                    description: Optional("description"),
                     installed: .installed,
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
-                    creator: Optional(DeveloperOrganization(
-                        organizationId: "organizationId",
-                        name: "name",
-                        website: Optional("website"),
-                        email: Optional("email"),
-                        phone: Optional("phone")
-                    )),
                     visibility: .inDevelopment,
-                    logoUrl: Optional("logoUrl"),
                     isAgentApp: Optional(true),
-                    description: Optional("description"),
                     shortDescription: Optional("shortDescription"),
                     categories: [
                         .communication,
@@ -144,7 +136,15 @@ import Api
                     capabilities: [
                         .actions,
                         .actions
-                    ]
+                    ],
+                    creator: Optional(DeveloperOrganization(
+                        organizationId: "organizationId",
+                        name: "name",
+                        website: Optional("website"),
+                        email: Optional("email"),
+                        phone: Optional("phone")
+                    )),
+                    logoUrl: Optional("logoUrl")
                 )
             ],
             allAppsCountByFilter: Optional(CountByFilterResult(
@@ -177,6 +177,187 @@ import Api
         try #require(response == expectedResponse)
     }
 
+    @Test func searchFunctions1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "functions": [
+                    {
+                      "functionId": {
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      },
+                      "functionType": "ACTION",
+                      "installed": "INSTALLED",
+                      "publishedVersionId": {
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      }
+                    },
+                    {
+                      "functionId": {
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      },
+                      "functionType": "ACTION",
+                      "installed": "INSTALLED",
+                      "publishedVersionId": {
+                        "type": "AGENT",
+                        "appId": "appId",
+                        "referenceId": "x"
+                      }
+                    }
+                  ],
+                  "number": 1,
+                  "size": 1,
+                  "totalElements": 1000000,
+                  "totalPages": 1
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = DirectoryFunctionsSearchResponse(
+            functions: [
+                DirectoryFunctionSummary(
+                    functionId: EntityIdWithoutAgent(
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    ),
+                    functionType: Optional(.action),
+                    installed: .installed,
+                    publishedVersionId: EntityIdWithoutAgent(
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                ),
+                DirectoryFunctionSummary(
+                    functionId: EntityIdWithoutAgent(
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    ),
+                    functionType: Optional(.action),
+                    installed: .installed,
+                    publishedVersionId: EntityIdWithoutAgent(
+                        type: .agent,
+                        appId: "appId",
+                        referenceId: "x"
+                    )
+                )
+            ],
+            number: 1,
+            size: 1,
+            totalElements: 1000000,
+            totalPages: 1
+        )
+        let response = try await client.appDirectory.searchFunctions(
+            request: DirectoryFunctionsSearchRequest(
+
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getFunction1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "version": {
+                    "code": "code",
+                    "versionId": {
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "functionId": {
+                      "type": "AGENT",
+                      "appId": "appId",
+                      "referenceId": "x"
+                    },
+                    "parameters": {
+                      "parameters": "STRING"
+                    },
+                    "createdAt": "2024-01-15T09:30:00Z",
+                    "releasedAt": "2024-01-15T09:30:00Z",
+                    "published": true
+                  },
+                  "functionId": {
+                    "type": "AGENT",
+                    "appId": "appId",
+                    "referenceId": "x"
+                  },
+                  "functionType": "ACTION",
+                  "installed": "INSTALLED",
+                  "publishedVersionId": {
+                    "type": "AGENT",
+                    "appId": "appId",
+                    "referenceId": "x"
+                  }
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = DirectoryFunction(
+            version: FunctionVersionResponse(
+                code: "code",
+                versionId: EntityIdWithoutAgent(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x"
+                ),
+                functionId: EntityIdWithoutAgent(
+                    type: .agent,
+                    appId: "appId",
+                    referenceId: "x"
+                ),
+                parameters: [
+                    "parameters": .string
+                ],
+                createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                releasedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                published: true
+            ),
+            functionId: EntityIdWithoutAgent(
+                type: .agent,
+                appId: "appId",
+                referenceId: "x"
+            ),
+            functionType: Optional(.action),
+            installed: .installed,
+            publishedVersionId: EntityIdWithoutAgent(
+                type: .agent,
+                appId: "appId",
+                referenceId: "x"
+            )
+        )
+        let response = try await client.appDirectory.getFunction(
+            appId: "appId",
+            functionReferenceId: "functionReferenceId",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func get1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -191,17 +372,8 @@ import Api
                   "id": "id",
                   "name": "name",
                   "developerOrganizationId": "developerOrganizationId",
-                  "creator": {
-                    "organizationId": "organizationId",
-                    "name": "name",
-                    "website": "website",
-                    "email": "email",
-                    "phone": "phone"
-                  },
                   "visibility": "IN_DEVELOPMENT",
-                  "logoUrl": "logoUrl",
                   "isAgentApp": true,
-                  "description": "description",
                   "shortDescription": "shortDescription",
                   "categories": [
                     "COMMUNICATION",
@@ -211,6 +383,15 @@ import Api
                     "ACTIONS",
                     "ACTIONS"
                   ],
+                  "description": "description",
+                  "creator": {
+                    "organizationId": "organizationId",
+                    "name": "name",
+                    "website": "website",
+                    "email": "email",
+                    "phone": "phone"
+                  },
+                  "logoUrl": "logoUrl",
                   "installationInstructions": "installationInstructions",
                   "instructions": "instructions",
                   "links": [
@@ -293,17 +474,8 @@ import Api
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
-            creator: Optional(DeveloperOrganization(
-                organizationId: "organizationId",
-                name: "name",
-                website: Optional("website"),
-                email: Optional("email"),
-                phone: Optional("phone")
-            )),
             visibility: .inDevelopment,
-            logoUrl: Optional("logoUrl"),
             isAgentApp: Optional(true),
-            description: Optional("description"),
             shortDescription: Optional("shortDescription"),
             categories: [
                 .communication,
@@ -313,6 +485,15 @@ import Api
                 .actions,
                 .actions
             ],
+            description: Optional("description"),
+            creator: Optional(DeveloperOrganization(
+                organizationId: "organizationId",
+                name: "name",
+                website: Optional("website"),
+                email: Optional("email"),
+                phone: Optional("phone")
+            )),
+            logoUrl: Optional("logoUrl"),
             installationInstructions: Optional("installationInstructions"),
             instructions: Optional("instructions"),
             links: [
@@ -399,17 +580,8 @@ import Api
                   "id": "id",
                   "name": "name",
                   "developerOrganizationId": "developerOrganizationId",
-                  "creator": {
-                    "organizationId": "organizationId",
-                    "name": "name",
-                    "website": "website",
-                    "email": "email",
-                    "phone": "phone"
-                  },
                   "visibility": "IN_DEVELOPMENT",
-                  "logoUrl": "logoUrl",
                   "isAgentApp": true,
-                  "description": "description",
                   "shortDescription": "shortDescription",
                   "categories": [
                     "COMMUNICATION",
@@ -419,6 +591,15 @@ import Api
                     "ACTIONS",
                     "ACTIONS"
                   ],
+                  "description": "description",
+                  "creator": {
+                    "organizationId": "organizationId",
+                    "name": "name",
+                    "website": "website",
+                    "email": "email",
+                    "phone": "phone"
+                  },
+                  "logoUrl": "logoUrl",
                   "installationInstructions": "installationInstructions",
                   "instructions": "instructions",
                   "links": [
@@ -501,17 +682,8 @@ import Api
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
-            creator: Optional(DeveloperOrganization(
-                organizationId: "organizationId",
-                name: "name",
-                website: Optional("website"),
-                email: Optional("email"),
-                phone: Optional("phone")
-            )),
             visibility: .inDevelopment,
-            logoUrl: Optional("logoUrl"),
             isAgentApp: Optional(true),
-            description: Optional("description"),
             shortDescription: Optional("shortDescription"),
             categories: [
                 .communication,
@@ -521,6 +693,15 @@ import Api
                 .actions,
                 .actions
             ],
+            description: Optional("description"),
+            creator: Optional(DeveloperOrganization(
+                organizationId: "organizationId",
+                name: "name",
+                website: Optional("website"),
+                email: Optional("email"),
+                phone: Optional("phone")
+            )),
+            logoUrl: Optional("logoUrl"),
             installationInstructions: Optional("installationInstructions"),
             instructions: Optional("instructions"),
             links: [

@@ -2,6 +2,9 @@ import Foundation
 
 /// Calculates the number of unique values in the specified field.
 /// Supports fields with list values as well.
+/// 
+/// For `Users`, it counts users rather than their emails and phone numbers, and it is close to
+/// exact up to about 40,000 users. See `Users`.
 public struct ConversationDistinctCount: Codable, Hashable, Sendable {
     /// Field to apply the metric to. `IntelligentFields` is a grouping only and is rejected
     /// here with a 400.

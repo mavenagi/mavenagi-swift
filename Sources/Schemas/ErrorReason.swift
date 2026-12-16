@@ -18,7 +18,7 @@ public enum ErrorReason: String, Codable, Hashable, CaseIterable, Sendable {
     case variantLimitReached = "VARIANT_LIMIT_REACHED"
     /// The variant is receiving live traffic, so it can't be archived or deleted, including by a commit that archives its source. Move its traffic elsewhere first.
     case cannotArchiveLiveVariant = "CANNOT_ARCHIVE_LIVE_VARIANT"
-    /// A traffic rule, a simulation or an eval run names a variant with staged edits. Publish or discard them first.
+    /// A traffic rule, a simulation or a scenario run names a variant with staged edits. Publish or discard them first.
     case variantHasStagedEdits = "VARIANT_HAS_STAGED_EDITS"
     /// The entity type is versioned on this agent, so the request must name the agent variant to read or write. Pass the variant's reference ID, and its owning app where the endpoint takes one; a request that names none is rejected.
     case variantRequired = "VARIANT_REQUIRED"

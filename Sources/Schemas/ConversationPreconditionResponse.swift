@@ -416,7 +416,7 @@ public enum ConversationPreconditionResponse: Codable, Hashable, Sendable {
         public let conversationPreconditionType: String = "conversationMode"
         /// Operator to apply to this precondition
         public let `operator`: PreconditionOperator?
-        /// The mode the conversation must be running in for the precondition to be met. Omit the operator for an exact match, or set it to NOT to invert (NOT + VOICE is equivalent to TEXT). Any other operator is rejected with a 400.
+        /// The mode the conversation must be running in for the precondition to be met. Use VOICE to apply a charter only on voice calls (phone or realtime audio), or TEXT to apply it only to written conversations such as chat and email. Omit the operator for an exact match, or set it to NOT to invert (NOT + VOICE is equivalent to TEXT). Any other operator is rejected with a 400.
         public let conversationMode: Api.ConversationMode
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]

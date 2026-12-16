@@ -452,6 +452,8 @@ try await main()
 
 Creates a new agent variant, optionally based on an existing variant, or updates it if it already exists.
 
+Fork one working variant for each change. Before you fork, search for a variant with no traffic that already holds the change, and stage edits there.
+
 If a baseVariantId is provided, the new variant is forked from the specified base variant: it shares the base's configuration and starts with an empty working set. A variant's base is fixed when it is created: an update must pass the same baseVariantId (or omit it, if the variant has no base), and is otherwise rejected.
 
 Updating an existing agent variant sets its title and description, clearing the description if the request omits it, and leaves its status unchanged. Updating a deleted one resurrects it in place as an ACTIVE variant, keeping its original ID, creation metadata, and configuration. Creating or resurrecting a variant needs an ACTIVE base (reason `VARIANT_NOT_ACTIVE` otherwise), so resurrect a deleted base variant before its children. Updating an existing variant doesn't, so a retried create still succeeds after its base is archived.
@@ -1740,6 +1742,8 @@ The new variant's base is the source's base, even if that base has since been ar
 
 Pass `archiveSource: true` to replace the source: the source is archived in the same transaction that creates the new variant, so either both happen or neither does. The source then no longer counts toward the agent's limit of ACTIVE variants, so a replace succeeds at the limit.
 
+To test staged edits, commit with `archiveSource: true` and test the new variant. It has no traffic, so you can stage fixes on it and commit again. Each round then replaces the variant instead of adding one.
+
 Mint a new `newVariantId` for each commit. A request naming a variant that already exists, deleted ones included, is rejected, so a resend after a lost response fails with `VARIANT_ALREADY_EXISTS`: read the variant by `newVariantId` to see what the first attempt committed.
 
 Rejections:
@@ -2668,6 +2672,11 @@ try await main()
 
 Retrieves structured conversation data formatted as a table, allowing users to group, filter, and define specific metrics to display as columns.
 
+To count conversations, leave `fieldGroupings` empty and add one `count` column. The result
+is a single row. Like search, the filter leaves out simulations and conversations that are
+not eligible for billing. To count every conversation, set `conversationFilter.simulationFilter`
+to `ALL` and list all three `billable` values.
+
 <Note>**Required permission:** `read:conversations`</Note>
 </dd>
 </dl>
@@ -3240,7 +3249,10 @@ try await main()
 <dl>
 <dd>
 
-Lists apps available to install on the agent, with filtering and pagination.
+Lists apps available to install on the agent, with filtering and pagination. Each result is a
+summary: `get` returns the app's full description, settings schema and instructions.
+
+<Note>**Required permission:** `read:apps`</Note>
 </dd>
 </dl>
 </dd>
@@ -3301,6 +3313,181 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.appDirectory.<a href="/Sources/Resources/AppDirectory/AppDirectoryClient.swift">searchFunctions</a>(request: DirectoryFunctionsSearchRequest, requestOptions: RequestOptions?) -> DirectoryFunctionsSearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Searches the Functions of the apps that `search` shows to the agent. Use it to find a
+Function to bind an action to.
+
+Each result is a Function that has a published version, in an ACTIVE state, in an app that
+is not archived. Drafts, deleted Functions and INACTIVE Functions are not returned. Results
+are newest first by default.
+
+Only a Function whose `functionType` is `ACTION` can run an action. To return only those,
+set `filter.functionTypes` to `[ACTION]`.
+
+To bind an action to a result, the Function's app must be installed on the agent. If
+`installed` is `NOT_INSTALLED`, install the app with `install` first. Then create an action
+with `functionBinding.functionId` set to the result's `functionId` and
+`functionBinding.versionId` set to its `publishedVersionId`. The action's parameters must
+match the version's: read them, and the code, with `getFunction`.
+
+<Note>**Required permission:** `read:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.appDirectory.searchFunctions(request: DirectoryFunctionsSearchRequest(
+
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `DirectoryFunctionsSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.appDirectory.<a href="/Sources/Resources/AppDirectory/AppDirectoryClient.swift">getFunction</a>(appId: String, functionReferenceId: String, requestOptions: RequestOptions?) -> DirectoryFunction</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a Function of an app that `search` shows to the agent, with its published version, that
+version's parameters and code included. Returns 404 for a Function that `searchFunctions`
+does not return. Older versions and drafts are not returned.
+
+<Note>**Required permission:** `read:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.appDirectory.getFunction(
+        appId: "appId",
+        functionReferenceId: "functionReferenceId"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**appId:** `String` — The app that owns the Function (`functionId.appId`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**functionReferenceId:** `String` — The Function's reference ID (`functionId.referenceId`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.appDirectory.<a href="/Sources/Resources/AppDirectory/AppDirectoryClient.swift">get</a>(appId: String, requestOptions: RequestOptions?) -> MarketplaceAppDetail</code></summary>
 <dl>
 <dd>
@@ -3317,6 +3504,10 @@ Gets an app and its installation status for the agent.
 
 Before installing, read `installationInstructions` for what to gather and set up first, and
 `settingsSchema` for the settings `install` takes.
+
+`settings` returns each `HIDDEN` or `PARTIALLY_VISIBLE` entry as a secret reference
+(`<kid>:<nonce>:<mac>`), not the secret. The reference is new on every read, so a value that
+differs between two reads does not mean that the secret changed or leaked.
 
 Installing is often not the last step. Once the app is installed:
 
@@ -3664,8 +3855,10 @@ try await main()
 
 Gets a presigned url for uploading a file app setting before installation.
 Upload the file by sending its bytes in an HTTP PUT to the returned url.
-The file must be a PNG, JPEG or web font of at most 2 MB. Once uploaded, it is read back
-as the key's value, including for a key that was cleared.
+The file must be a PNG, JPEG, SVG or web font of at most 2 MB. Once uploaded, it is read back
+as the key's value, including for a key that was cleared. That value, like the returned
+download URL, serves the file as a download. An `<img>` element or a CSS `@font-face` rule
+shows it, but a browser that opens the URL directly downloads the file and does not show it.
 
 `settingsKey` is the setting's full path in the app's settings schema. For an image inside a
 `section`, join the section's key and the image's key with a dot, such as `branding.logo`.
@@ -4003,12 +4196,12 @@ App IDs are unique across Maven, so an ID another organization uses, or a delete
 
 A new app is in development: only your organization can see it in the app directory, and install
 it on its agents with the app directory's install (`POST /v1/directory/{appId}/install`). Its code
-runs as Functions, which you add with the Functions API. Making the app public, sharing it with
-other organizations, and setting its logo can't be done through this API.
+runs as Functions, which you add with the Functions API. This API can't make the app public or
+share it with other organizations. To set the app's logo, use `getLogoUploadUrl`.
 
-It can't change an app with a hosted deployment, made in App Studio (409), and it can't change
-the permissions of an app other organizations can install, because the change would reach them
-with no consent (409).
+It can also replace an app with a hosted deployment, made in App Studio. The app keeps its
+deployment. It can't change the permissions of an app other organizations can install, because
+the change would reach them with no consent (409).
 
 <Note>**Required permission:** `edit:apps`</Note>
 </dd>
@@ -4103,8 +4296,9 @@ try await main()
 <dl>
 <dd>
 
-Get an app your organization owns, as `createOrUpdate`, `patch` and `search` return it. An app
-your organization doesn't own, or that doesn't exist, is a 403.
+Get an app your organization owns, as `createOrUpdate` and `patch` return it. An app your
+organization doesn't own, or that doesn't exist, is a 403. A deleted app is a 403 too, so to
+confirm a delete, check that `search` no longer lists the app.
 
 <Note>**Required permission:** `read:apps`</Note>
 </dd>
@@ -4181,9 +4375,9 @@ Change some fields of an app your organization owns. Fields the request leaves o
 values. Set a text field to null to clear it; send `[]` to empty a list.
 
 An app your organization doesn't own, or that doesn't exist, is a 403. Requesting a permission
-you don't hold is a 403. It can't change an app with a hosted deployment, made in App Studio
-(409), and it can't change the permissions of an app other organizations can install, because
-the change would reach them with no consent (409).
+you don't hold is a 403. It can also change an app with a hosted deployment, made in App Studio.
+The app keeps its deployment. It can't change the permissions of an app other organizations can
+install, because the change would reach them with no consent (409).
 
 <Note>**Required permission:** `edit:apps`</Note>
 </dd>
@@ -4271,6 +4465,8 @@ try await main()
 
 Search the apps your organization owns, newest first unless `sortDesc` is false, with how many
 agents each is installed on. Includes each agent's own app, which holds that agent's Functions.
+Each result is a summary: `get` returns the app's full description, settings schema and
+instructions.
 
 <Note>**Required permission:** `read:apps`</Note>
 </dd>
@@ -4413,6 +4609,183 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.apps.<a href="/Sources/Resources/Apps/AppsClient.swift">getLogoUploadUrl</a>(appId: String, request: Requests.AppLogoUploadUrlRequest, requestOptions: RequestOptions?) -> AppLogoUploadUrlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a URL to upload the logo of an app your organization owns. Upload the file with an HTTP PUT
+of its bytes to `uploadUrl`, with the `Content-Type` and `Content-Length` of this request and
+the header `x-ms-blob-type: BlockBlob`. Some storage needs that header, and all storage accepts
+it. The file must be a PNG, JPEG or SVG of at most 2 MB. The upload replaces the app's logo
+immediately: no other call is necessary. The upload URL is valid for a short time only.
+
+`logoUrl` returns only a PNG, JPEG or SVG of at most 2 MB. If you upload a different file, the
+app has no logo. `logoUrl` serves the file as a download. An `<img>` element shows it, but a
+browser that opens the URL directly downloads the file and does not show it.
+
+`get`, `createOrUpdate` and `patch` return the logo as `logoUrl`. When the app has no logo,
+`logoUrl` is not set. To remove the logo, use `deleteLogo`. This endpoint and `deleteLogo` also
+work on an app with a hosted deployment, made in App Studio.
+
+An app your organization doesn't own, or that doesn't exist, is a 403. A different file type, or
+a file larger than 2 MB, is a 400.
+
+<Note>**Required permission:** `edit:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.apps.getLogoUploadUrl(
+        appId: "order-lookup",
+        request: .init(
+            contentType: "image/png",
+            contentLength: 20480
+        )
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**appId:** `String` — The ID of the app.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.AppLogoUploadUrlRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.apps.<a href="/Sources/Resources/Apps/AppsClient.swift">deleteLogo</a>(appId: String, requestOptions: RequestOptions?) -> Void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove the logo of an app your organization owns. After this, `get` returns no `logoUrl`. An app
+with no logo is not an error. An app your organization doesn't own, or that doesn't exist, is a
+403.
+
+<Note>**Required permission:** `edit:apps`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.apps.deleteLogo(appId: "appId")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**appId:** `String` — The ID of the app.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Assets
 <details><summary><code>client.assets.<a href="/Sources/Resources/Assets/AssetsClient.swift">initiateUpload</a>(request: InitiateAssetUploadRequest, requestOptions: RequestOptions?) -> InitiateAssetUploadResponse</code></summary>
 <dl>
@@ -4509,6 +4882,9 @@ An asset is committed once. Committing it again with the same checksum is safe w
 is unchanged, so a client can retry a commit; a different checksum returns a 409. Once
 committed, don't write to the upload URL again, even with the same bytes: committing after
 that may return a 409, and the file then has to be uploaded as a new asset.
+
+Commit within 30 minutes after the upload URL expires. A first commit after that returns a
+409, and the file has to be uploaded as a new asset.
 
 <Note>**Required permission:** `ask:agent`</Note>
 </dd>
@@ -6447,7 +6823,8 @@ try await main()
 <dl>
 <dd>
 
-Get a conversation
+Get a conversation with its messages. Search results have no messages, so get each
+conversation you need to review before you say why the agent answered as it did.
 
 <Note>**Required permission:** `read:conversations`</Note>
 </dd>
@@ -6512,7 +6889,7 @@ try await main()
 <dl>
 <dd>
 
-**includeLogic:** `Bool?` — Whether to return `logic` on each bot message. Defaults to `true`. Pass `false` to leave it out, which makes the response much smaller. Its `knowledge` item lists the documents the agent reviewed and used, including ones without a URL that `metadata.sources` leaves out.
+**includeLogic:** `Bool?` — Whether to return `logic` on each message. Defaults to `true`. Pass `false` to leave it out, which makes the response much smaller. On a bot message, its `knowledge` item lists the documents the agent reviewed and used, including ones without a URL that `metadata.sources` leaves out.
     
 </dd>
 </dl>
@@ -7485,6 +7862,11 @@ try await main()
 Update metadata supplied by the calling application for an existing conversation.
 Does not modify metadata saved by other apps.
 
+The values are saved under the calling app, whichever app the conversation belongs to. For
+example, a custom capability's writes go under the agent's default app. Read them back from
+`allMetadata` of `get`, keyed by that app's ID. A Charter's conversation metadata rule reads
+every app's metadata merged, and the conversation's own app wins when two apps set one key.
+
 If a metadata field already exists for the calling app, it will be overwritten.
 If it does not exist, it will be added. Will not remove metadata fields.
 
@@ -7579,7 +7961,18 @@ try await main()
 <dl>
 <dd>
 
-Search conversations.
+Search conversations. A result is a preview: it has the conversation's analysis but no
+messages, so it does not show what the agent said or which knowledge and actions it used.
+Before you say why the agent answered as it did, or suggest how to fix the agent, read each
+conversation you draw on with `conversation.get`.
+
+Simulations, such as conversations from the Simulator or a scenario run, are left out unless
+`filter.simulationFilter` is `SIMULATIONS` or `ALL`.
+
+To count conversations or follow a trend, use `analytics.getConversationTable` or
+`analytics.getConversationChart`. They return only the numbers. Search returns each
+conversation with its analysis and intelligent field values, so one page of 25 can be more
+than 50,000 characters.
 
 Pagination is limited to the first 10,000 matching conversations: `(page + 1) * size` must
 not exceed 10,000, and a request beyond that is rejected with a 400. To read past the
@@ -7844,7 +8237,8 @@ conversation it went to.
 
 <Warning>
 Currently, messages can only be successfully delivered to conversations with the `ASYNC` capability.
-Delivering to a user only reaches a conversation that already exists; it never starts a new one.
+Delivering to a user only reaches a conversation that already exists, unless `openConversation` is set
+and one of the apps in `appIds` opens a new one.
 </Warning>
 
 <Warning>
@@ -8280,6 +8674,9 @@ existing event in the same app is rejected with a 409 and leaves that event unch
 Once a conversation has been deleted, an event that references it, or one of its messages,
 can be refused with a `409 Conflict`.
 
+Keep the event's `id.referenceId` to 191 characters or fewer. A longer one can make the
+event's ID too long to store, and the create is then rejected with a 400.
+
 <Note>**Required permission:** `ask:agent`. An event with `executionMode: SIMULATION` also needs `create:simulations`.</Note>
 </dd>
 </dl>
@@ -8618,6 +9015,10 @@ try await main()
 Create or update a function in the app named by `functionId.appId`. The `X-Organization-Id`
 organization must be the app's owning organization. A new function has no versions until one
 is created.
+
+So the app can't be one you only installed, or one that calls on your behalf, such as the
+Maven MCP server's own app `mcp`: naming one returns 404. Put an agent's functions in its
+own app, which `apps.search` lists and whose ID usually ends in `-default`.
 
 The call is idempotent: a function with this ID is returned unchanged, and a request naming a
 different `functionType` than the function's is a 409. When no function has this ID,
@@ -9694,6 +10095,8 @@ Update mutable inbox item fields. Only supported for custom inbox items.
 
 The `appId` field can be provided to update a inbox item owned by a different app.
 All other fields will overwrite the existing value on the inbox item only if provided.
+
+When the person finishes one of a custom item's `fixes`, set `status` to `USER_RESOLVED`.
 
 <Note>**Required permission:** `edit:agents`. Patching a Duplicate Documents item also needs `read:documents`.</Note>
 </dd>
@@ -11083,6 +11486,9 @@ Request that a knowledge base refresh itself.
 Knowledge bases refresh on a schedule determined by the `refreshFrequency` field.
 They can also be refreshed on demand by calling this endpoint.
 
+If the latest version of the knowledge base is still pending or in progress, the request
+fails with a 409 Conflict. Wait for that version to finish, or cancel it first.
+
 <Note>**Required permission:** `edit:agents`</Note>
 </dd>
 </dl>
@@ -12281,6 +12687,107 @@ try await main()
 </dl>
 </details>
 
+## Magi
+<details><summary><code>client.magi.<a href="/Sources/Resources/Magi/MagiClient.swift">askMagiStream</a>(conversationId: String, request: AskMagiRequest, requestOptions: RequestOptions?) -> JSONValue</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Like Ask Magi, but sends the answer as it is written, as a stream of events in the same
+format as Ask a question with streaming response. Concatenate the `text` events to form the
+answer; `metadata` and `action` events replace any earlier one.
+
+The stream begins with a `start` event naming the answer's message ID and finishes with an
+`end` event. If the stream could not be relayed to the end, that `end` event carries an
+`error`: a `status` of 504 when Magi ran out of time, or 502 when it stopped answering. A
+stream that closes without an `end` event was cut off. An error before the stream begins is
+returned as an ordinary HTTP error response, as for Ask Magi.
+
+The request is the same as for Ask Magi, except that it does not take an
+`actionFormSubmission`: submit a form through Ask Magi. Call it with an access token issued
+to a signed-in person, as for Ask Magi. Closing the connection stops the answer.
+
+<Note>**Required permission:** `ask:magi`</Note>
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Api
+
+private func main() async throws {
+    let client = MavenAGI(token: "<token>")
+
+    _ = try await client.magi.askMagiStream(
+        conversationId: "conversationId",
+        request: AskMagiRequest(
+            conversationMessageId: EntityIdBase(
+                referenceId: "x"
+            )
+        )
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `String` — An ID you choose for this thread with Magi. Use a new ID to start a thread, or reuse one to ask a follow-up.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AskMagiRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Organizations
 <details><summary><code>client.organizations.<a href="/Sources/Resources/Organizations/OrganizationsClient.swift">search</a>(request: OrganizationsSearchRequest, requestOptions: RequestOptions?) -> OrganizationsSearchResponse</code></summary>
 <dl>
@@ -13351,7 +13858,9 @@ include returns 400.
 
 Only the name is set here; use patch to change the description, setup, data or status. A
 new suite starts `ACTIVE` with no description, no setup and empty data, and renaming an
-existing suite keeps everything else.
+existing suite keeps everything else. The setup is `conversationSetup`
+(`ScenarioConversationSetup`: tags, metadata, response config, charter evaluation,
+`actionMocks` and `defaultActionBehavior`) and `userSetup`.
 
 Recreating a deleted suite creates a new suite under the same reference ID: `ACTIVE`,
 with no description, no setup, empty data, and no scenarios.
@@ -13795,7 +14304,9 @@ An agent can have only a few runs open at once. Starting another returns 400 unt
 completes; repeating the start of a run that already exists still returns it.
 
 A run's conversations call each action's app as usual, unless the suite's setup mocks the
-action.
+action. That app may change real systems, so mock each action that writes, or set the
+suite's `defaultActionBehavior` to a `fixedResponse` (see `conversationSetup` on
+patchSuite).
 
 `targets` names suites to run in: the run gets one result per scenario and suite. A target
 with no `scenarioIds` runs the suite's `ACTIVE` scenarios. A scenario named in
@@ -14307,8 +14818,8 @@ ends, the app sets `PASSED`, `FAILED` or `ERROR` with the `reason`. `PENDING` an
 `TIMED_OUT` are set only by Maven.
 
 Only the app that owns the result's suite can report on it, and others get a 403. Maven
-runs the results in an `agent-designer` suite, and a result in no suite comes from a run of
-`ids`, so no app can report on either.
+runs the results in an `agent-designer` suite, and an older result may be in no suite, so
+no app can report on either.
 
 A result that already has an outcome, such as one that timed out or whose run was
 cancelled, is returned unchanged, so a repeated report is harmless.

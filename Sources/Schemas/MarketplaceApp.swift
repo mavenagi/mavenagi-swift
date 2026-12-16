@@ -1,6 +1,7 @@
 import Foundation
 
-/// A minimal app definition used when rendering the main app directory page
+/// An app as the app directory's search lists it, with what its card shows. The directory's `get`
+/// returns the rest: its full description, settings schema, instructions, links and preview URL.
 public struct MarketplaceApp: Codable, Hashable, Sendable {
     /// Unique, immutable identifier for the app, used as `appId` everywhere in the API.
     public let id: String
@@ -8,24 +9,24 @@ public struct MarketplaceApp: Codable, Hashable, Sendable {
     public let name: String
     /// Id of the organization that authored the app, which is not the organization it is installed in.
     public let developerOrganizationId: String
-    /// Public profile of the authoring organization, for attribution in the directory.
-    public let creator: DeveloperOrganization?
     /// Who can discover the app. PUBLIC is listed for every organization; PRIVATE is limited to the
     /// authoring organization and any organization it has been shared with; IN_DEVELOPMENT is not
     /// yet listed.
     public let visibility: AppVisibility
-    /// URL of the app's logo. Presigned and short-lived when the logo is stored by Maven.
-    public let logoUrl: String?
     /// Whether this app is an auto-provisioned agent app created for a specific agent.
     public let isAgentApp: Bool?
-    /// Full description shown on the app's detail page.
-    public let description: String?
     /// One-line summary shown on the app's card in the directory listing.
     public let shortDescription: String?
     /// Categories the app is filed under in the directory.
     public let categories: [AppCategory]
     /// The kinds of functionality the app provides, such as actions, triggers, or knowledge bases.
     public let capabilities: [AppCapability]
+    /// Public profile of the authoring organization, for attribution in the directory.
+    public let creator: DeveloperOrganization?
+    /// URL of the app's logo. Presigned and short-lived when the logo is stored by Maven.
+    public let logoUrl: String?
+    /// Never set. Call the app directory's `get` for the app's full description.
+    public let description: String?
     /// Whether this app is currently installed on the agent the request was scoped to.
     public let installed: AppInstalled
     /// Additional properties that are not explicitly defined in the schema
@@ -35,28 +36,28 @@ public struct MarketplaceApp: Codable, Hashable, Sendable {
         id: String,
         name: String,
         developerOrganizationId: String,
-        creator: DeveloperOrganization? = nil,
         visibility: AppVisibility,
-        logoUrl: String? = nil,
         isAgentApp: Bool? = nil,
-        description: String? = nil,
         shortDescription: String? = nil,
         categories: [AppCategory],
         capabilities: [AppCapability],
+        creator: DeveloperOrganization? = nil,
+        logoUrl: String? = nil,
+        description: String? = nil,
         installed: AppInstalled,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
         self.name = name
         self.developerOrganizationId = developerOrganizationId
-        self.creator = creator
         self.visibility = visibility
-        self.logoUrl = logoUrl
         self.isAgentApp = isAgentApp
-        self.description = description
         self.shortDescription = shortDescription
         self.categories = categories
         self.capabilities = capabilities
+        self.creator = creator
+        self.logoUrl = logoUrl
+        self.description = description
         self.installed = installed
         self.additionalProperties = additionalProperties
     }
@@ -66,14 +67,14 @@ public struct MarketplaceApp: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.name = try container.decode(String.self, forKey: .name)
         self.developerOrganizationId = try container.decode(String.self, forKey: .developerOrganizationId)
-        self.creator = try container.decodeIfPresent(DeveloperOrganization.self, forKey: .creator)
         self.visibility = try container.decode(AppVisibility.self, forKey: .visibility)
-        self.logoUrl = try container.decodeIfPresent(String.self, forKey: .logoUrl)
         self.isAgentApp = try container.decodeIfPresent(Bool.self, forKey: .isAgentApp)
-        self.description = try container.decodeIfPresent(String.self, forKey: .description)
         self.shortDescription = try container.decodeIfPresent(String.self, forKey: .shortDescription)
         self.categories = try container.decode([AppCategory].self, forKey: .categories)
         self.capabilities = try container.decode([AppCapability].self, forKey: .capabilities)
+        self.creator = try container.decodeIfPresent(DeveloperOrganization.self, forKey: .creator)
+        self.logoUrl = try container.decodeIfPresent(String.self, forKey: .logoUrl)
+        self.description = try container.decodeIfPresent(String.self, forKey: .description)
         self.installed = try container.decode(AppInstalled.self, forKey: .installed)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -84,14 +85,14 @@ public struct MarketplaceApp: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.developerOrganizationId, forKey: .developerOrganizationId)
-        try container.encodeIfPresent(self.creator, forKey: .creator)
         try container.encode(self.visibility, forKey: .visibility)
-        try container.encodeIfPresent(self.logoUrl, forKey: .logoUrl)
         try container.encodeIfPresent(self.isAgentApp, forKey: .isAgentApp)
-        try container.encodeIfPresent(self.description, forKey: .description)
         try container.encodeIfPresent(self.shortDescription, forKey: .shortDescription)
         try container.encode(self.categories, forKey: .categories)
         try container.encode(self.capabilities, forKey: .capabilities)
+        try container.encodeIfPresent(self.creator, forKey: .creator)
+        try container.encodeIfPresent(self.logoUrl, forKey: .logoUrl)
+        try container.encodeIfPresent(self.description, forKey: .description)
         try container.encode(self.installed, forKey: .installed)
     }
 
@@ -100,14 +101,14 @@ public struct MarketplaceApp: Codable, Hashable, Sendable {
         case id
         case name
         case developerOrganizationId
-        case creator
         case visibility
-        case logoUrl
         case isAgentApp
-        case description
         case shortDescription
         case categories
         case capabilities
+        case creator
+        case logoUrl
+        case description
         case installed
     }
 }

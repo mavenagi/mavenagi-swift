@@ -27,6 +27,10 @@ public struct ScenarioRun: Codable, Hashable, Sendable {
     public let createdAt: Date
     /// When the run was last updated.
     public let updatedAt: Date
+    /// Who started the run. `mavenUserId` names the person when an app started it for someone
+    /// signed in to Maven, such as a person in Agent Designer; `actingAppId` names the app. Absent
+    /// when no one was recorded.
+    public let createdBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -42,6 +46,7 @@ public struct ScenarioRun: Codable, Hashable, Sendable {
         summary: String? = nil,
         createdAt: Date,
         updatedAt: Date,
+        createdBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.runId = runId
@@ -55,6 +60,7 @@ public struct ScenarioRun: Codable, Hashable, Sendable {
         self.summary = summary
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.createdBy = createdBy
         self.additionalProperties = additionalProperties
     }
 
@@ -71,6 +77,7 @@ public struct ScenarioRun: Codable, Hashable, Sendable {
         self.summary = try container.decodeIfPresent(String.self, forKey: .summary)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -88,6 +95,7 @@ public struct ScenarioRun: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.summary, forKey: .summary)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -103,5 +111,6 @@ public struct ScenarioRun: Codable, Hashable, Sendable {
         case summary
         case createdAt
         case updatedAt
+        case createdBy
     }
 }

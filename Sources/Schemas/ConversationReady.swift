@@ -5,20 +5,20 @@ public struct ConversationReady: Codable, Hashable, Sendable {
     /// When the server sent the event.
     public let timestamp: Date
     public let type: ConversationReady
-    /// The conversation ID the server created for this connection.
-    public let sessionId: String
+    /// The ID of the conversation this call belongs to. On a `connectVoice` call, it is the conversation you passed to `connectVoice`.
+    public let conversationId: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
         timestamp: Date,
         type: ConversationReady,
-        sessionId: String,
+        conversationId: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.timestamp = timestamp
         self.type = type
-        self.sessionId = sessionId
+        self.conversationId = conversationId
         self.additionalProperties = additionalProperties
     }
 
@@ -26,7 +26,7 @@ public struct ConversationReady: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.timestamp = try container.decode(Date.self, forKey: .timestamp)
         self.type = try container.decode(ConversationReady.self, forKey: .type)
-        self.sessionId = try container.decode(String.self, forKey: .sessionId)
+        self.conversationId = try container.decode(String.self, forKey: .conversationId)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -35,7 +35,7 @@ public struct ConversationReady: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.timestamp, forKey: .timestamp)
         try container.encode(self.type, forKey: .type)
-        try container.encode(self.sessionId, forKey: .sessionId)
+        try container.encode(self.conversationId, forKey: .conversationId)
     }
 
     public enum ConversationReady: String, Codable, Hashable, CaseIterable, Sendable {
@@ -46,6 +46,6 @@ public struct ConversationReady: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case timestamp
         case type
-        case sessionId
+        case conversationId
     }
 }

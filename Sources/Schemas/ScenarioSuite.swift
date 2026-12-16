@@ -20,6 +20,10 @@ public struct ScenarioSuite: Codable, Hashable, Sendable {
     public let createdAt: Date
     /// When the suite was last updated.
     public let updatedAt: Date
+    /// Who created the suite. Absent when no one was recorded.
+    public let createdBy: ChangeAuthor?
+    /// Who last changed the suite, as `updatedAt` dates it. Absent when no one was recorded.
+    public let updatedBy: ChangeAuthor?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -33,6 +37,8 @@ public struct ScenarioSuite: Codable, Hashable, Sendable {
         data: [String: JSONValue],
         createdAt: Date,
         updatedAt: Date,
+        createdBy: ChangeAuthor? = nil,
+        updatedBy: ChangeAuthor? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.suiteId = suiteId
@@ -44,6 +50,8 @@ public struct ScenarioSuite: Codable, Hashable, Sendable {
         self.data = data
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
         self.additionalProperties = additionalProperties
     }
 
@@ -58,6 +66,8 @@ public struct ScenarioSuite: Codable, Hashable, Sendable {
         self.data = try container.decode([String: JSONValue].self, forKey: .data)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.createdBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .createdBy)
+        self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -73,6 +83,8 @@ public struct ScenarioSuite: Codable, Hashable, Sendable {
         try container.encode(self.data, forKey: .data)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -86,5 +98,7 @@ public struct ScenarioSuite: Codable, Hashable, Sendable {
         case data
         case createdAt
         case updatedAt
+        case createdBy
+        case updatedBy
     }
 }

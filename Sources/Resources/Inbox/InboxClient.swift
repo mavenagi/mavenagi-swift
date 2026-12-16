@@ -46,6 +46,8 @@ public final class InboxClient: Sendable {
     /// The `appId` field can be provided to update a inbox item owned by a different app.
     /// All other fields will overwrite the existing value on the inbox item only if provided.
     /// 
+    /// When the person finishes one of a custom item's `fixes`, set `status` to `USER_RESOLVED`.
+    /// 
     /// <Note>**Required permission:** `edit:agents`. Patching a Duplicate Documents item also needs `read:documents`.</Note>
     ///
     /// - Parameter inboxItemId: The ID of the inbox item to patch

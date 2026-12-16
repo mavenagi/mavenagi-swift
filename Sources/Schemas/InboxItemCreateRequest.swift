@@ -24,6 +24,8 @@ public struct InboxItemCreateRequest: Codable, Hashable, Sendable {
     public let assignee: ScopedEntity?
     /// An optional list of references to other entities that are related to this inbox item.
     public let references: JSONValue?
+    /// The ways to fix the problem, as instructions for an LLM. The list replaces the item's current fixes; leaving it out removes them. At most 10 fixes, each with a `name` of at most 100 characters and `instructions` of at most 10,000.
+    public let fixes: [InboxItemInstructionFix]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -37,6 +39,7 @@ public struct InboxItemCreateRequest: Codable, Hashable, Sendable {
         externalUrl: String? = nil,
         assignee: ScopedEntity? = nil,
         references: JSONValue? = nil,
+        fixes: [InboxItemInstructionFix]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.inboxItemId = inboxItemId
@@ -48,6 +51,7 @@ public struct InboxItemCreateRequest: Codable, Hashable, Sendable {
         self.externalUrl = externalUrl
         self.assignee = assignee
         self.references = references
+        self.fixes = fixes
         self.additionalProperties = additionalProperties
     }
 
@@ -62,6 +66,7 @@ public struct InboxItemCreateRequest: Codable, Hashable, Sendable {
         self.externalUrl = try container.decodeIfPresent(String.self, forKey: .externalUrl)
         self.assignee = try container.decodeIfPresent(ScopedEntity.self, forKey: .assignee)
         self.references = try container.decodeIfPresent(JSONValue.self, forKey: .references)
+        self.fixes = try container.decodeIfPresent([InboxItemInstructionFix].self, forKey: .fixes)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -77,6 +82,7 @@ public struct InboxItemCreateRequest: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.externalUrl, forKey: .externalUrl)
         try container.encodeIfPresent(self.assignee, forKey: .assignee)
         try container.encodeIfPresent(self.references, forKey: .references)
+        try container.encodeIfPresent(self.fixes, forKey: .fixes)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -90,5 +96,6 @@ public struct InboxItemCreateRequest: Codable, Hashable, Sendable {
         case externalUrl
         case assignee
         case references
+        case fixes
     }
 }

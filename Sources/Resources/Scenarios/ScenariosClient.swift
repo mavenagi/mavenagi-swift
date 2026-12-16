@@ -124,7 +124,9 @@ public final class ScenariosClient: Sendable {
     /// 
     /// Only the name is set here; use patch to change the description, setup, data or status. A
     /// new suite starts `ACTIVE` with no description, no setup and empty data, and renaming an
-    /// existing suite keeps everything else.
+    /// existing suite keeps everything else. The setup is `conversationSetup`
+    /// (`ScenarioConversationSetup`: tags, metadata, response config, charter evaluation,
+    /// `actionMocks` and `defaultActionBehavior`) and `userSetup`.
     /// 
     /// Recreating a deleted suite creates a new suite under the same reference ID: `ACTIVE`,
     /// with no description, no setup, empty data, and no scenarios.
@@ -232,7 +234,9 @@ public final class ScenariosClient: Sendable {
     /// completes; repeating the start of a run that already exists still returns it.
     /// 
     /// A run's conversations call each action's app as usual, unless the suite's setup mocks the
-    /// action.
+    /// action. That app may change real systems, so mock each action that writes, or set the
+    /// suite's `defaultActionBehavior` to a `fixedResponse` (see `conversationSetup` on
+    /// patchSuite).
     /// 
     /// `targets` names suites to run in: the run gets one result per scenario and suite. A target
     /// with no `scenarioIds` runs the suite's `ACTIVE` scenarios. A scenario named in
@@ -359,8 +363,8 @@ public final class ScenariosClient: Sendable {
     /// `TIMED_OUT` are set only by Maven.
     /// 
     /// Only the app that owns the result's suite can report on it, and others get a 403. Maven
-    /// runs the results in an `agent-designer` suite, and a result in no suite comes from a run of
-    /// `ids`, so no app can report on either.
+    /// runs the results in an `agent-designer` suite, and an older result may be in no suite, so
+    /// no app can report on either.
     /// 
     /// A result that already has an outcome, such as one that timed out or whose run was
     /// cancelled, is returned unchanged, so a repeated report is harmless.

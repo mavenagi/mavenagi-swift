@@ -20,7 +20,7 @@ public struct AppPatchRequest: Codable, Hashable, Sendable {
     public let links: [Link]?
     /// The settings the app accepts, which the person installing it fills in.
     public let settingsSchema: SettingsSchema?
-    /// The Maven API permissions the app's Functions get when they run. You can request only permissions you hold yourself.
+    /// The Maven API permissions the app's Functions get when they run. You can request only permissions you hold yourself. The list is stored with each permission once, and a list too long for the app's token is refused with a 400.
     public let requestedPermissions: [String]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

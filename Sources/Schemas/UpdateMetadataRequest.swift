@@ -1,7 +1,7 @@
 import Foundation
 
 public struct UpdateMetadataRequest: Codable, Hashable, Sendable {
-    /// The App ID of the conversation to modify metadata for. If not provided the ID of the calling app will be used.
+    /// The App ID of the conversation to modify metadata for. If not provided the ID of the calling app will be used. It only finds the conversation; the values are always saved under the calling app.
     public let appId: String?
     /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing
     /// additional information about the object in a structured format, and querying for objects

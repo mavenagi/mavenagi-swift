@@ -21,7 +21,7 @@ public enum SystemEventName: String, Codable, Hashable, CaseIterable, Sendable {
     case syncStarted = "SYNC_STARTED"
     /// A data sync with an external system finished
     case syncCompleted = "SYNC_COMPLETED"
-    /// A data sync with an external system failed
+    /// A data sync with an external system failed. Maven sends it when a knowledge base version fails, its refresh or its indexing, so a trigger can report it. `references` carries the knowledge base (`KNOWLEDGE_BASE`) and the version (`KNOWLEDGE_BASE_VERSION`), and `contextInfo.additionalData.errorMessage` says why, when known. A failed refresh may take the knowledge base out of retrieval; a failed version or indexing leaves it answering from its last good version. Maven sends one per version.
     case syncFailed = "SYNC_FAILED"
     /// A conversation was closed, by setting `open` to false through the conversation PATCH. `references` carries the conversation. Maven records it once it has finished analyzing the conversation (its summary, category and intelligent field values), so the conversation's data is final when the event arrives; that can be a little after the close.
     case conversationClosed = "CONVERSATION_CLOSED"

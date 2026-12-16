@@ -19,9 +19,15 @@ public struct Agent: Codable, Hashable, Sendable {
     public let status: AgentStatus
     /// The agent's default timezone. This is used when a timezone is not set on a conversation.
     public let defaultTimezone: String
-    /// The PII categories that are enabled for the agent. 
-    /// PII will be automatically redacted from all conversation message text. 
-    /// Attachments and form submissions are not affected. 
+    /// The PII categories that are enabled for the agent.
+    /// Each user message (`userMessageType` `USER`, `HUMAN_AGENT` or `EXTERNAL_SYSTEM`) and each
+    /// steering request is redacted before it is saved, and the original text is not kept. Bot responses,
+    /// bot suggestions and action results are not redacted, and neither are attachments and form
+    /// submissions.
+    /// 
+    /// A category can also match a number that isn't personal data, such as an order or tracking
+    /// number. The saved message then shows asterisks in its place, and the agent can't use it.
+    /// To keep such numbers, remove the category with `patch`.
     /// 
     /// Defaults to `AbaRoutingNumber`, `CreditCardNumber`, `IpAddress`, `PhoneNumber`, `SwiftCode`, 
     /// `UsBankAccountNumber`, `UsDriversLicenseNumber`, `UsIndividualTaxpayerIdentification`,
@@ -41,6 +47,8 @@ public struct Agent: Codable, Hashable, Sendable {
     /// When set, its value replaces the category generated from `prompting.categoryGenerationPromptText`.
     /// An inactive field produces no values, so conversations get no category until it is activated.
     public let categoryIntelligentFieldId: EntityIdWithoutAgent?
+    /// How the agent sounds on voice calls. It applies to the whole agent and every agent variant.
+    public let voice: VoiceSettings
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -59,6 +67,7 @@ public struct Agent: Codable, Hashable, Sendable {
         systemFallbackMessage: String? = nil,
         prompting: AgentPrompting,
         categoryIntelligentFieldId: EntityIdWithoutAgent? = nil,
+        voice: VoiceSettings,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.agentId = agentId
@@ -75,6 +84,7 @@ public struct Agent: Codable, Hashable, Sendable {
         self.systemFallbackMessage = systemFallbackMessage
         self.prompting = prompting
         self.categoryIntelligentFieldId = categoryIntelligentFieldId
+        self.voice = voice
         self.additionalProperties = additionalProperties
     }
 
@@ -94,6 +104,7 @@ public struct Agent: Codable, Hashable, Sendable {
         self.systemFallbackMessage = try container.decodeIfPresent(String.self, forKey: .systemFallbackMessage)
         self.prompting = try container.decode(AgentPrompting.self, forKey: .prompting)
         self.categoryIntelligentFieldId = try container.decodeIfPresent(EntityIdWithoutAgent.self, forKey: .categoryIntelligentFieldId)
+        self.voice = try container.decode(VoiceSettings.self, forKey: .voice)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -114,6 +125,7 @@ public struct Agent: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.systemFallbackMessage, forKey: .systemFallbackMessage)
         try container.encode(self.prompting, forKey: .prompting)
         try container.encodeIfPresent(self.categoryIntelligentFieldId, forKey: .categoryIntelligentFieldId)
+        try container.encode(self.voice, forKey: .voice)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -132,5 +144,6 @@ public struct Agent: Codable, Hashable, Sendable {
         case systemFallbackMessage
         case prompting
         case categoryIntelligentFieldId
+        case voice
     }
 }

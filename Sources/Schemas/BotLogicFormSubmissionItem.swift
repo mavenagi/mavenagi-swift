@@ -12,6 +12,8 @@ public struct BotLogicFormSubmissionItem: Codable, Hashable, Sendable {
     /// 
     /// Absent in two cases: actions executed before per-action timing was recorded, and actions whose invocation never returned a result — it timed out, or threw before completing. The second case matters when aggregating: the attempts with no duration are disproportionately the slowest ones, so a percentile computed over this field alone is biased low. Count `executionError` alongside it rather than treating absent as "fast".
     public let durationMs: Int64?
+    /// How the conversation's `simulationContext` mocks handled this action, including when a fixed response was a failure. Absent outside a simulation that sets `actionMocks` or `defaultActionBehavior`, on actions recorded before this was tracked, and on an action the agent ran by itself that timed out or threw before returning a result.
+    public let mockOutcome: MockOutcome?
     public let actionId: EntityIdWithoutAgent
     public let actionName: String
     /// Additional properties that are not explicitly defined in the schema
@@ -24,6 +26,7 @@ public struct BotLogicFormSubmissionItem: Codable, Hashable, Sendable {
         data: [String: JSONValue]? = nil,
         startedAt: Date? = nil,
         durationMs: Int64? = nil,
+        mockOutcome: MockOutcome? = nil,
         actionId: EntityIdWithoutAgent,
         actionName: String,
         additionalProperties: [String: JSONValue] = .init()
@@ -34,6 +37,7 @@ public struct BotLogicFormSubmissionItem: Codable, Hashable, Sendable {
         self.data = data
         self.startedAt = startedAt
         self.durationMs = durationMs
+        self.mockOutcome = mockOutcome
         self.actionId = actionId
         self.actionName = actionName
         self.additionalProperties = additionalProperties
@@ -47,6 +51,7 @@ public struct BotLogicFormSubmissionItem: Codable, Hashable, Sendable {
         self.data = try container.decodeIfPresent([String: JSONValue].self, forKey: .data)
         self.startedAt = try container.decodeIfPresent(Date.self, forKey: .startedAt)
         self.durationMs = try container.decodeIfPresent(Int64.self, forKey: .durationMs)
+        self.mockOutcome = try container.decodeIfPresent(MockOutcome.self, forKey: .mockOutcome)
         self.actionId = try container.decode(EntityIdWithoutAgent.self, forKey: .actionId)
         self.actionName = try container.decode(String.self, forKey: .actionName)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -61,6 +66,7 @@ public struct BotLogicFormSubmissionItem: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.data, forKey: .data)
         try container.encodeIfPresent(self.startedAt, forKey: .startedAt)
         try container.encodeIfPresent(self.durationMs, forKey: .durationMs)
+        try container.encodeIfPresent(self.mockOutcome, forKey: .mockOutcome)
         try container.encode(self.actionId, forKey: .actionId)
         try container.encode(self.actionName, forKey: .actionName)
     }
@@ -73,6 +79,7 @@ public struct BotLogicFormSubmissionItem: Codable, Hashable, Sendable {
         case data
         case startedAt
         case durationMs
+        case mockOutcome
         case actionId
         case actionName
     }

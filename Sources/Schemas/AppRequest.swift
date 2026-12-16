@@ -2,8 +2,6 @@ import Foundation
 
 /// An app's ID and name, and everything else its organization sets.
 public struct AppRequest: Codable, Hashable, Sendable {
-    /// Full description shown on the app's detail page.
-    public let description: String?
     /// One-line summary shown on the app's card in the directory listing.
     public let shortDescription: String?
     /// Categories the app is filed under in the directory.
@@ -27,17 +25,19 @@ public struct AppRequest: Codable, Hashable, Sendable {
     public let id: String
     /// Display name shown in the app directory. At most 191 characters.
     public let name: String
+    /// Full description shown on the app's detail page.
+    public let description: String?
     /// The Maven API permissions the app's Functions get when they run, such as `read:conversations`.
     /// Defaults to none. You can request only permissions you hold yourself. A Function's token
     /// carries only the ones that act on one agent: `ask:agent`, `create:simulations`, `read:agents`,
     /// `edit:agents`, `read:organization`, and reading, editing and deleting conversations and
-    /// documents.
+    /// documents. The list is stored with each permission once, and a list too long for the app's
+    /// token is refused with a 400.
     public let requestedPermissions: [String]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        description: String? = nil,
         shortDescription: String? = nil,
         categories: [AppCategory],
         capabilities: [AppCapability],
@@ -47,10 +47,10 @@ public struct AppRequest: Codable, Hashable, Sendable {
         settingsSchema: SettingsSchema,
         id: String,
         name: String,
+        description: String? = nil,
         requestedPermissions: [String]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
-        self.description = description
         self.shortDescription = shortDescription
         self.categories = categories
         self.capabilities = capabilities
@@ -60,13 +60,13 @@ public struct AppRequest: Codable, Hashable, Sendable {
         self.settingsSchema = settingsSchema
         self.id = id
         self.name = name
+        self.description = description
         self.requestedPermissions = requestedPermissions
         self.additionalProperties = additionalProperties
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.decodeIfPresent(String.self, forKey: .description)
         self.shortDescription = try container.decodeIfPresent(String.self, forKey: .shortDescription)
         self.categories = try container.decode([AppCategory].self, forKey: .categories)
         self.capabilities = try container.decode([AppCapability].self, forKey: .capabilities)
@@ -76,6 +76,7 @@ public struct AppRequest: Codable, Hashable, Sendable {
         self.settingsSchema = try container.decode(SettingsSchema.self, forKey: .settingsSchema)
         self.id = try container.decode(String.self, forKey: .id)
         self.name = try container.decode(String.self, forKey: .name)
+        self.description = try container.decodeIfPresent(String.self, forKey: .description)
         self.requestedPermissions = try container.decodeIfPresent([String].self, forKey: .requestedPermissions)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -83,7 +84,6 @@ public struct AppRequest: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encodeIfPresent(self.description, forKey: .description)
         try container.encodeIfPresent(self.shortDescription, forKey: .shortDescription)
         try container.encode(self.categories, forKey: .categories)
         try container.encode(self.capabilities, forKey: .capabilities)
@@ -93,12 +93,12 @@ public struct AppRequest: Codable, Hashable, Sendable {
         try container.encode(self.settingsSchema, forKey: .settingsSchema)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.name, forKey: .name)
+        try container.encodeIfPresent(self.description, forKey: .description)
         try container.encodeIfPresent(self.requestedPermissions, forKey: .requestedPermissions)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
-        case description
         case shortDescription
         case categories
         case capabilities
@@ -108,6 +108,7 @@ public struct AppRequest: Codable, Hashable, Sendable {
         case settingsSchema
         case id
         case name
+        case description
         case requestedPermissions
     }
 }

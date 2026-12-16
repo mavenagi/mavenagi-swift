@@ -291,6 +291,8 @@ public enum InboxItem: Codable, Hashable, Sendable {
         public let assignee: ScopedEntity?
         /// An optional list of references to other entities that are related to this inbox item.
         public let references: JSONValue?
+        /// The ways to fix the problem. The person picks one. Empty when the item has no fixes.
+        public let fixes: [InboxItemInstructionFix]
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -309,6 +311,7 @@ public enum InboxItem: Codable, Hashable, Sendable {
             externalUrl: String? = nil,
             assignee: ScopedEntity? = nil,
             references: JSONValue? = nil,
+            fixes: [InboxItemInstructionFix],
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.id = id
@@ -325,6 +328,7 @@ public enum InboxItem: Codable, Hashable, Sendable {
             self.externalUrl = externalUrl
             self.assignee = assignee
             self.references = references
+            self.fixes = fixes
             self.additionalProperties = additionalProperties
         }
 
@@ -344,6 +348,7 @@ public enum InboxItem: Codable, Hashable, Sendable {
             self.externalUrl = try container.decodeIfPresent(String.self, forKey: .externalUrl)
             self.assignee = try container.decodeIfPresent(ScopedEntity.self, forKey: .assignee)
             self.references = try container.decodeIfPresent(JSONValue.self, forKey: .references)
+            self.fixes = try container.decode([InboxItemInstructionFix].self, forKey: .fixes)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -365,6 +370,7 @@ public enum InboxItem: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.externalUrl, forKey: .externalUrl)
             try container.encodeIfPresent(self.assignee, forKey: .assignee)
             try container.encodeIfPresent(self.references, forKey: .references)
+            try container.encode(self.fixes, forKey: .fixes)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -384,6 +390,7 @@ public enum InboxItem: Codable, Hashable, Sendable {
             case externalUrl
             case assignee
             case references
+            case fixes
         }
     }
 

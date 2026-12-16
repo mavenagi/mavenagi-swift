@@ -10,7 +10,7 @@ public struct AppsSearchResponse: Codable, Hashable, Sendable {
     /// The total number of pages in the collection
     public let totalPages: Int
     /// The apps on this page, newest first unless `sortDesc` is false.
-    public let apps: [AppResponse]
+    public let apps: [AppSummary]
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -19,7 +19,7 @@ public struct AppsSearchResponse: Codable, Hashable, Sendable {
         size: Int,
         totalElements: Int64,
         totalPages: Int,
-        apps: [AppResponse],
+        apps: [AppSummary],
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.number = number
@@ -36,7 +36,7 @@ public struct AppsSearchResponse: Codable, Hashable, Sendable {
         self.size = try container.decode(Int.self, forKey: .size)
         self.totalElements = try container.decode(Int64.self, forKey: .totalElements)
         self.totalPages = try container.decode(Int.self, forKey: .totalPages)
-        self.apps = try container.decode([AppResponse].self, forKey: .apps)
+        self.apps = try container.decode([AppSummary].self, forKey: .apps)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 

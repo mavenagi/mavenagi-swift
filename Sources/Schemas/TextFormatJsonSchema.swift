@@ -6,7 +6,8 @@ public struct TextFormatJsonSchema: Codable, Hashable, Sendable {
     /// to fill each field, so name and describe them as you would for a reader.
     /// 
     /// The answer is enforced against this schema rather than merely guided by it, so the schema
-    /// has to be one that can be enforced. Each rule is checked when the request arrives.
+    /// has to be one that can be enforced. Maven checks the submitted schema when the request
+    /// arrives.
     /// 
     /// **Schema Requirements:**
     /// - Root type must be "object" with a non-empty `properties` map
@@ -15,15 +16,26 @@ public struct TextFormatJsonSchema: Codable, Hashable, Sendable {
     /// - Required fields: All fields must be required (no optional properties). A value that may be absent is required with a type that includes `null`, so expect every property to come back, with `null` where it does not apply
     /// - Additional properties: Must be set to false
     /// 
-    /// **Limits:**
+    /// **Limits for the complete answer schema:**
     /// - Maximum nesting depth: 5 levels
     /// - Maximum total properties: 100
     /// - Maximum total string length: 15,000 characters
     /// - Maximum total enum values: 500
     /// 
-    /// Recursive schemas are supported; a self-reference resolves against this schema. Describe
-    /// the object as a whole with `description` below, and annotate individual fields with their
-    /// own `description`.
+    /// Maven places this object inside the answer schema, alongside fields such as the prose
+    /// reply, quick replies, and citations. The complete schema must fit these limits, so a
+    /// five-level caller object is too deep and the available property count depends on the
+    /// answer features in use. The legacy check of the complete schema is off by default. When
+    /// it is enabled, `ask`, `askSync`, and `askStream` can return HTTP 400 before generating an
+    /// answer or opening the stream. The error identifies the rule that failed.
+    /// 
+    /// Recursive schemas are supported. A self-reference resolves against this schema.
+    /// Maven discards annotations beside a `$ref`, such as `title`, `description`, and
+    /// `default`. The complete schema check rejects any other keyword in the same schema object,
+    /// and a `$ref` that does not name the schema itself (`#`) or a whole definition
+    /// (`#/$defs/<name>`). Put value constraints and any description the model should read in
+    /// the referenced schema. Describe the object as a whole with `description` below, and
+    /// annotate individual fields with their own `description`.
     public let schema: JSONValue
     /// What the object as a whole is for, where a property's own `description` describes that one field. Takes precedence over a `description` at the root of the schema.
     /// Keep it to a description of the object. It is not a place to put instructions for the agent or per-request context — those belong in the agent's own configuration and in `text`.

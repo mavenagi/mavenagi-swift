@@ -24,9 +24,9 @@ public struct KnowledgeDocumentRequest: Codable, Hashable, Sendable {
     ///   - application/pdf
     ///   - application/vnd.openxmlformats-officedocument.wordprocessingml.document (docx)
     ///   - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet (xlsx)
-    /// Multi-record formats that fan out into many documents (text/csv, application/json,
-    /// application/jsonl) are not supported here. Any other type accepted by `initiateUpload`
-    /// (e.g. images, audio, video) will result in a failed knowledge base version.
+    /// Any other type, including the multi-record formats (text/csv, application/json,
+    /// application/jsonl) and the images, audio, and video `initiateUpload` accepts, is
+    /// rejected with a 400.
     /// Either this or content is required, but not both. The asset must have a checksum provided at commit time (see `commitUpload`).
     public let assetId: EntityIdWithoutAgent?
     /// The content of the document. Not shown directly to users. May be provided in HTML or markdown. HTML will be converted to markdown automatically. Images are not currently supported and will be ignored. Either this or assetId is required, but not both

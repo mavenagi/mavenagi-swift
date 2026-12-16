@@ -1,16 +1,18 @@
 import Foundation
 
-/// Error occurred during conversation
+/// An error during the conversation. An `error` does not end the call by itself: when the call cannot
+/// go on, the server ends it and closes the connection.
 public struct Error: Codable, Hashable, Sendable {
     /// When the server sent the event.
     public let timestamp: Date
     public let type: Error
+    /// A description for logs. Its text can change, so use `code`, not `message`, in your code.
     public let message: String
     /// One of:
     /// - `invalid_message`: the server could not parse a client message, or its `type` is unknown.
     /// - `invalid_configuration`: `outputFormat` differs from `inputFormat`.
     /// - `invalid_audio_format`: the format is not `PCM_8000` or `MULAW_8000`.
-    /// - `initialization_error`: the connection failed before the conversation started, including authentication and rate-limit failures.
+    /// - `initialization_error`: the connection failed before the conversation started, including authentication and rate-limit failures. When the server refused the connection (too many connections from one address, or a token that does not authenticate), it then closes the WebSocket with code `1008`.
     /// - `internal_error`: the voice model reported an error during the conversation.
     public let code: String
     /// Additional properties that are not explicitly defined in the schema

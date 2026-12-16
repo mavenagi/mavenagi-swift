@@ -1,10 +1,11 @@
 import Foundation
 
+/// How Maven hosts an app's code.
 public enum DeploymentType: String, Codable, Hashable, CaseIterable, Sendable {
-    /// GitHub + Vercel deployment. Code editor, deployments, and environment variables are all available.
+    /// A hosted deployment made in App Studio, deployed from a GitHub repository.
     case vercelAndGithub = "VERCEL_AND_GITHUB"
-    /// Vercel-only deployment (no GitHub). Code editor is hidden; deployments and environment variables are available.
+    /// A hosted deployment made in App Studio, with no GitHub repository.
     case vercelOnly = "VERCEL_ONLY"
-    /// No deployment infrastructure. Only app credentials and capabilities are managed.
+    /// No hosted deployment. The app's code runs as Functions.
     case none = "NONE"
 }

@@ -10,7 +10,7 @@ extension Requests {
         public let title: String
         /// The new variant's description, e.g. release notes. Omit for none.
         public let description: String?
-        /// Whether to clear the source's working set. Defaults to true. Set false to commit a clean copy, e.g. for a simulator, while the user keeps editing the source.
+        /// Whether to clear the source's working set. Defaults to true. Set false to commit a clean copy, e.g. for a simulator, while the user keeps editing the source. This adds a variant, so archive the copy when its test is complete.
         public let clearWorkingSet: Bool?
         /// Whether to archive the source in the same transaction, so the new variant replaces it. Defaults to false. Rejected with reason `CANNOT_ARCHIVE_LIVE_VARIANT` if the source has live traffic. Can't be combined with `clearWorkingSet: false` (a 400), since the kept edits would be left on an archived variant.
         public let archiveSource: Bool?

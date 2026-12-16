@@ -59,7 +59,9 @@ public struct EventTriggerResponse: Codable, Hashable, Sendable {
     public let functionBinding: FunctionVersionBinding?
     /// When a scheduled trigger is next due, approximately. Absent for event triggers, for a
     /// disabled or uninstalled trigger, and for a schedule that has ended (past `endAt`, or
-    /// after `maxFires` fires).
+    /// after `maxFires` fires). While the agent is archived, a scheduled trigger does not fire:
+    /// `nextFireAt` is cleared when it comes due, and unarchiving the agent sets it to the next
+    /// slot.
     public let nextFireAt: Date?
     /// Whether this trigger's `schedule`, `wait` or `rateLimit` is in effect. Absent when the
     /// trigger has none of them. False means timing is off for the agent, so the trigger is not

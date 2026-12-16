@@ -542,6 +542,20 @@ import Api
                       },
                       "responseState": "NOT_ASKED",
                       "timezone": "timezone",
+                      "logic": {
+                        "piiRedactions": [
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          },
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          }
+                        ]
+                      },
                       "userId": {
                         "referenceId": "x"
                       },
@@ -608,6 +622,20 @@ import Api
                       },
                       "responseState": "NOT_ASKED",
                       "timezone": "timezone",
+                      "logic": {
+                        "piiRedactions": [
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          },
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          }
+                        ]
+                      },
                       "userId": {
                         "referenceId": "x"
                       },
@@ -949,8 +977,7 @@ import Api
                           "conversationMetadata": "conversationMetadata"
                         },
                         "userData": {
-                          "data": {},
-                          "removeKeys": []
+                          "data": {}
                         }
                       },
                       "response": "response",
@@ -1058,6 +1085,20 @@ import Api
                         )),
                         responseState: Optional(.notAsked),
                         timezone: Optional("timezone"),
+                        logic: Optional(UserMessageLogic(
+                            piiRedactions: Optional([
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                ),
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                )
+                            ])
+                        )),
                         userId: EntityIdBase(
                             referenceId: "x"
                         ),
@@ -1127,6 +1168,20 @@ import Api
                         )),
                         responseState: Optional(.notAsked),
                         timezone: Optional("timezone"),
+                        logic: Optional(UserMessageLogic(
+                            piiRedactions: Optional([
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                ),
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                )
+                            ])
+                        )),
                         userId: EntityIdBase(
                             referenceId: "x"
                         ),
@@ -1461,8 +1516,7 @@ import Api
                                 "conversationMetadata": "conversationMetadata"
                             ]),
                             userData: Optional(UserDataEffect(
-                                data: Optional([:]),
-                                removeKeys: Optional([])
+                                data: Optional([:])
                             ))
                         )),
                         response: "response",
@@ -1575,6 +1629,20 @@ import Api
                       },
                       "responseState": "NOT_ASKED",
                       "timezone": "timezone",
+                      "logic": {
+                        "piiRedactions": [
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          },
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          }
+                        ]
+                      },
                       "userId": {
                         "referenceId": "x"
                       },
@@ -1641,6 +1709,20 @@ import Api
                       },
                       "responseState": "NOT_ASKED",
                       "timezone": "timezone",
+                      "logic": {
+                        "piiRedactions": [
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          },
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          }
+                        ]
+                      },
                       "userId": {
                         "referenceId": "x"
                       },
@@ -1982,8 +2064,7 @@ import Api
                           "conversationMetadata": "conversationMetadata"
                         },
                         "userData": {
-                          "data": {},
-                          "removeKeys": []
+                          "data": {}
                         }
                       },
                       "response": "response",
@@ -2091,6 +2172,20 @@ import Api
                         )),
                         responseState: Optional(.notAsked),
                         timezone: Optional("timezone"),
+                        logic: Optional(UserMessageLogic(
+                            piiRedactions: Optional([
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                ),
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                )
+                            ])
+                        )),
                         userId: EntityIdBase(
                             referenceId: "x"
                         ),
@@ -2160,6 +2255,20 @@ import Api
                         )),
                         responseState: Optional(.notAsked),
                         timezone: Optional("timezone"),
+                        logic: Optional(UserMessageLogic(
+                            piiRedactions: Optional([
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                ),
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                )
+                            ])
+                        )),
                         userId: EntityIdBase(
                             referenceId: "x"
                         ),
@@ -2494,8 +2603,7 @@ import Api
                                 "conversationMetadata": "conversationMetadata"
                             ]),
                             userData: Optional(UserDataEffect(
-                                data: Optional([:]),
-                                removeKeys: Optional([])
+                                data: Optional([:])
                             ))
                         )),
                         response: "response",
@@ -3075,6 +3183,20 @@ import Api
                       },
                       "responseState": "NOT_ASKED",
                       "timezone": "timezone",
+                      "logic": {
+                        "piiRedactions": [
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          },
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          }
+                        ]
+                      },
                       "userId": {
                         "referenceId": "x"
                       },
@@ -3141,6 +3263,20 @@ import Api
                       },
                       "responseState": "NOT_ASKED",
                       "timezone": "timezone",
+                      "logic": {
+                        "piiRedactions": [
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          },
+                          {
+                            "category": "Name",
+                            "startIndex": 1,
+                            "endIndex": 1
+                          }
+                        ]
+                      },
                       "userId": {
                         "referenceId": "x"
                       },
@@ -3482,8 +3618,7 @@ import Api
                           "conversationMetadata": "conversationMetadata"
                         },
                         "userData": {
-                          "data": {},
-                          "removeKeys": []
+                          "data": {}
                         }
                       },
                       "response": "response",
@@ -3591,6 +3726,20 @@ import Api
                         )),
                         responseState: Optional(.notAsked),
                         timezone: Optional("timezone"),
+                        logic: Optional(UserMessageLogic(
+                            piiRedactions: Optional([
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                ),
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                )
+                            ])
+                        )),
                         userId: EntityIdBase(
                             referenceId: "x"
                         ),
@@ -3660,6 +3809,20 @@ import Api
                         )),
                         responseState: Optional(.notAsked),
                         timezone: Optional("timezone"),
+                        logic: Optional(UserMessageLogic(
+                            piiRedactions: Optional([
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                ),
+                                PiiRedaction(
+                                    category: .name,
+                                    startIndex: 1,
+                                    endIndex: 1
+                                )
+                            ])
+                        )),
                         userId: EntityIdBase(
                             referenceId: "x"
                         ),
@@ -3994,8 +4157,7 @@ import Api
                                 "conversationMetadata": "conversationMetadata"
                             ]),
                             userData: Optional(UserDataEffect(
-                                data: Optional([:]),
-                                removeKeys: Optional([])
+                                data: Optional([:])
                             ))
                         )),
                         response: "response",

@@ -787,7 +787,13 @@ import Api
                   "updatedAt": "2025-02-01T00:00:00Z",
                   "metadata": {
                     "key": "value"
-                  }
+                  },
+                  "fixes": [
+                    {
+                      "name": "Clear the prompt text",
+                      "instructions": "Ask the person whether to clear the unused prompt text on the agent. If they agree, call `agents.patch` with `\"additionalPromptText\": null`."
+                    }
+                  ]
                 }
                 """.utf8
             )
@@ -812,6 +818,12 @@ import Api
                 updatedAt: try! Date("2025-02-01T00:00:00Z", strategy: .iso8601),
                 metadata: [
                     "key": "value"
+                ],
+                fixes: [
+                    InboxItemInstructionFix(
+                        name: "Clear the prompt text",
+                        instructions: "Ask the person whether to clear the unused prompt text on the agent. If they agree, call `agents.patch` with `"additionalPromptText": null`."
+                    )
                 ]
             )
         )
@@ -854,7 +866,13 @@ import Api
                   "updatedAt": "2025-02-01T00:00:00Z",
                   "metadata": {
                     "key": "value"
-                  }
+                  },
+                  "fixes": [
+                    {
+                      "name": "Clear the prompt text",
+                      "instructions": "Ask the person whether to clear the unused prompt text on the agent. If they agree, call `agents.patch` with `\"additionalPromptText\": null`."
+                    }
+                  ]
                 }
                 """.utf8
             )
@@ -879,6 +897,12 @@ import Api
                 updatedAt: try! Date("2025-02-01T00:00:00Z", strategy: .iso8601),
                 metadata: [
                     "key": "value"
+                ],
+                fixes: [
+                    InboxItemInstructionFix(
+                        name: "Clear the prompt text",
+                        instructions: "Ask the person whether to clear the unused prompt text on the agent. If they agree, call `agents.patch` with `"additionalPromptText": null`."
+                    )
                 ]
             )
         )
@@ -915,7 +939,13 @@ import Api
                   "updatedAt": "2025-02-01T00:00:00Z",
                   "metadata": {
                     "key": "value"
-                  }
+                  },
+                  "fixes": [
+                    {
+                      "name": "Clear the prompt text",
+                      "instructions": "Ask the person whether to clear the unused prompt text on the agent. If they agree, call `agents.patch` with `\"additionalPromptText\": null`."
+                    }
+                  ]
                 }
                 """.utf8
             )
@@ -940,6 +970,12 @@ import Api
                 updatedAt: try! Date("2025-02-01T00:00:00Z", strategy: .iso8601),
                 metadata: [
                     "key": "value"
+                ],
+                fixes: [
+                    InboxItemInstructionFix(
+                        name: "Clear the prompt text",
+                        instructions: "Ask the person whether to clear the unused prompt text on the agent. If they agree, call `agents.patch` with `"additionalPromptText": null`."
+                    )
                 ]
             )
         )

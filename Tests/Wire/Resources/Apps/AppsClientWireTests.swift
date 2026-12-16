@@ -31,7 +31,8 @@ import Api
                   "requestedPermissions": [
                     "read:conversations"
                   ],
-                  "installCount": 0
+                  "installCount": 0,
+                  "deploymentType": "NONE"
                 }
                 """.utf8
             )
@@ -65,7 +66,8 @@ import Api
             requestedPermissions: [
                 "read:conversations"
             ],
-            installCount: 0
+            installCount: 0,
+            deploymentType: .none
         )
         let response = try await client.apps.createOrUpdate(
             request: AppRequest(
@@ -102,26 +104,12 @@ import Api
             body: Data(
                 """
                 {
-                  "requestedPermissions": [
-                    "requestedPermissions",
-                    "requestedPermissions"
-                  ],
-                  "installCount": 1,
                   "previewUrl": "previewUrl",
                   "id": "id",
                   "name": "name",
                   "developerOrganizationId": "developerOrganizationId",
-                  "creator": {
-                    "organizationId": "organizationId",
-                    "name": "name",
-                    "website": "website",
-                    "email": "email",
-                    "phone": "phone"
-                  },
                   "visibility": "IN_DEVELOPMENT",
-                  "logoUrl": "logoUrl",
                   "isAgentApp": true,
-                  "description": "description",
                   "shortDescription": "shortDescription",
                   "categories": [
                     "COMMUNICATION",
@@ -131,6 +119,15 @@ import Api
                     "ACTIONS",
                     "ACTIONS"
                   ],
+                  "description": "description",
+                  "creator": {
+                    "organizationId": "organizationId",
+                    "name": "name",
+                    "website": "website",
+                    "email": "email",
+                    "phone": "phone"
+                  },
+                  "logoUrl": "logoUrl",
                   "installationInstructions": "installationInstructions",
                   "instructions": "instructions",
                   "links": [
@@ -192,7 +189,13 @@ import Api
                       "visibility": "VISIBLE",
                       "required": true
                     }
-                  ]
+                  ],
+                  "requestedPermissions": [
+                    "requestedPermissions",
+                    "requestedPermissions"
+                  ],
+                  "installCount": 1,
+                  "deploymentType": "VERCEL_AND_GITHUB"
                 }
                 """.utf8
             )
@@ -203,26 +206,12 @@ import Api
             urlSession: stub.urlSession
         )
         let expectedResponse = App(
-            requestedPermissions: [
-                "requestedPermissions",
-                "requestedPermissions"
-            ],
-            installCount: 1,
             previewUrl: Optional("previewUrl"),
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
-            creator: Optional(DeveloperOrganization(
-                organizationId: "organizationId",
-                name: "name",
-                website: Optional("website"),
-                email: Optional("email"),
-                phone: Optional("phone")
-            )),
             visibility: .inDevelopment,
-            logoUrl: Optional("logoUrl"),
             isAgentApp: Optional(true),
-            description: Optional("description"),
             shortDescription: Optional("shortDescription"),
             categories: [
                 .communication,
@@ -232,6 +221,15 @@ import Api
                 .actions,
                 .actions
             ],
+            description: Optional("description"),
+            creator: Optional(DeveloperOrganization(
+                organizationId: "organizationId",
+                name: "name",
+                website: Optional("website"),
+                email: Optional("email"),
+                phone: Optional("phone")
+            )),
+            logoUrl: Optional("logoUrl"),
             installationInstructions: Optional("installationInstructions"),
             instructions: Optional("instructions"),
             links: [
@@ -295,7 +293,13 @@ import Api
                         required: Optional(true)
                     )
                 )
-            ]
+            ],
+            requestedPermissions: [
+                "requestedPermissions",
+                "requestedPermissions"
+            ],
+            installCount: 1,
+            deploymentType: .vercelAndGithub
         )
         let response = try await client.apps.get(
             appId: "appId",
@@ -310,26 +314,12 @@ import Api
             body: Data(
                 """
                 {
-                  "requestedPermissions": [
-                    "requestedPermissions",
-                    "requestedPermissions"
-                  ],
-                  "installCount": 1,
                   "previewUrl": "previewUrl",
                   "id": "id",
                   "name": "name",
                   "developerOrganizationId": "developerOrganizationId",
-                  "creator": {
-                    "organizationId": "organizationId",
-                    "name": "name",
-                    "website": "website",
-                    "email": "email",
-                    "phone": "phone"
-                  },
                   "visibility": "IN_DEVELOPMENT",
-                  "logoUrl": "logoUrl",
                   "isAgentApp": true,
-                  "description": "description",
                   "shortDescription": "shortDescription",
                   "categories": [
                     "COMMUNICATION",
@@ -339,6 +329,15 @@ import Api
                     "ACTIONS",
                     "ACTIONS"
                   ],
+                  "description": "description",
+                  "creator": {
+                    "organizationId": "organizationId",
+                    "name": "name",
+                    "website": "website",
+                    "email": "email",
+                    "phone": "phone"
+                  },
+                  "logoUrl": "logoUrl",
                   "installationInstructions": "installationInstructions",
                   "instructions": "instructions",
                   "links": [
@@ -400,7 +399,13 @@ import Api
                       "visibility": "VISIBLE",
                       "required": true
                     }
-                  ]
+                  ],
+                  "requestedPermissions": [
+                    "requestedPermissions",
+                    "requestedPermissions"
+                  ],
+                  "installCount": 1,
+                  "deploymentType": "VERCEL_AND_GITHUB"
                 }
                 """.utf8
             )
@@ -411,26 +416,12 @@ import Api
             urlSession: stub.urlSession
         )
         let expectedResponse = AppResponse(
-            requestedPermissions: [
-                "requestedPermissions",
-                "requestedPermissions"
-            ],
-            installCount: 1,
             previewUrl: Optional("previewUrl"),
             id: "id",
             name: "name",
             developerOrganizationId: "developerOrganizationId",
-            creator: Optional(DeveloperOrganization(
-                organizationId: "organizationId",
-                name: "name",
-                website: Optional("website"),
-                email: Optional("email"),
-                phone: Optional("phone")
-            )),
             visibility: .inDevelopment,
-            logoUrl: Optional("logoUrl"),
             isAgentApp: Optional(true),
-            description: Optional("description"),
             shortDescription: Optional("shortDescription"),
             categories: [
                 .communication,
@@ -440,6 +431,15 @@ import Api
                 .actions,
                 .actions
             ],
+            description: Optional("description"),
+            creator: Optional(DeveloperOrganization(
+                organizationId: "organizationId",
+                name: "name",
+                website: Optional("website"),
+                email: Optional("email"),
+                phone: Optional("phone")
+            )),
+            logoUrl: Optional("logoUrl"),
             installationInstructions: Optional("installationInstructions"),
             instructions: Optional("instructions"),
             links: [
@@ -503,7 +503,13 @@ import Api
                         required: Optional(true)
                     )
                 )
-            ]
+            ],
+            requestedPermissions: [
+                "requestedPermissions",
+                "requestedPermissions"
+            ],
+            installCount: 1,
+            deploymentType: .vercelAndGithub
         )
         let response = try await client.apps.patch(
             appId: "appId",
@@ -523,26 +529,11 @@ import Api
                 {
                   "apps": [
                     {
-                      "requestedPermissions": [
-                        "requestedPermissions",
-                        "requestedPermissions"
-                      ],
-                      "installCount": 1,
-                      "previewUrl": "previewUrl",
                       "id": "id",
                       "name": "name",
                       "developerOrganizationId": "developerOrganizationId",
-                      "creator": {
-                        "organizationId": "organizationId",
-                        "name": "name",
-                        "website": "website",
-                        "email": "email",
-                        "phone": "phone"
-                      },
                       "visibility": "IN_DEVELOPMENT",
-                      "logoUrl": "logoUrl",
                       "isAgentApp": true,
-                      "description": "description",
                       "shortDescription": "shortDescription",
                       "categories": [
                         "COMMUNICATION",
@@ -552,90 +543,19 @@ import Api
                         "ACTIONS",
                         "ACTIONS"
                       ],
-                      "installationInstructions": "installationInstructions",
-                      "instructions": "instructions",
-                      "links": [
-                        {
-                          "title": "title",
-                          "description": "description",
-                          "url": "url"
-                        },
-                        {
-                          "title": "title",
-                          "description": "description",
-                          "url": "url"
-                        }
+                      "requestedPermissions": [
+                        "requestedPermissions",
+                        "requestedPermissions"
                       ],
-                      "settingsSchema": [
-                        {
-                          "type": "text",
-                          "defaultValue": "defaultValue",
-                          "validation": {
-                            "pattern": "pattern",
-                            "errorMessage": "errorMessage"
-                          },
-                          "validations": [
-                            {
-                              "pattern": "pattern",
-                              "errorMessage": "errorMessage"
-                            },
-                            {
-                              "pattern": "pattern",
-                              "errorMessage": "errorMessage"
-                            }
-                          ],
-                          "key": "key",
-                          "displayName": "displayName",
-                          "description": "description",
-                          "visibility": "VISIBLE",
-                          "required": true
-                        },
-                        {
-                          "type": "text",
-                          "defaultValue": "defaultValue",
-                          "validation": {
-                            "pattern": "pattern",
-                            "errorMessage": "errorMessage"
-                          },
-                          "validations": [
-                            {
-                              "pattern": "pattern",
-                              "errorMessage": "errorMessage"
-                            },
-                            {
-                              "pattern": "pattern",
-                              "errorMessage": "errorMessage"
-                            }
-                          ],
-                          "key": "key",
-                          "displayName": "displayName",
-                          "description": "description",
-                          "visibility": "VISIBLE",
-                          "required": true
-                        }
-                      ]
+                      "installCount": 1,
+                      "deploymentType": "VERCEL_AND_GITHUB"
                     },
                     {
-                      "requestedPermissions": [
-                        "requestedPermissions",
-                        "requestedPermissions"
-                      ],
-                      "installCount": 1,
-                      "previewUrl": "previewUrl",
                       "id": "id",
                       "name": "name",
                       "developerOrganizationId": "developerOrganizationId",
-                      "creator": {
-                        "organizationId": "organizationId",
-                        "name": "name",
-                        "website": "website",
-                        "email": "email",
-                        "phone": "phone"
-                      },
                       "visibility": "IN_DEVELOPMENT",
-                      "logoUrl": "logoUrl",
                       "isAgentApp": true,
-                      "description": "description",
                       "shortDescription": "shortDescription",
                       "categories": [
                         "COMMUNICATION",
@@ -645,68 +565,12 @@ import Api
                         "ACTIONS",
                         "ACTIONS"
                       ],
-                      "installationInstructions": "installationInstructions",
-                      "instructions": "instructions",
-                      "links": [
-                        {
-                          "title": "title",
-                          "description": "description",
-                          "url": "url"
-                        },
-                        {
-                          "title": "title",
-                          "description": "description",
-                          "url": "url"
-                        }
+                      "requestedPermissions": [
+                        "requestedPermissions",
+                        "requestedPermissions"
                       ],
-                      "settingsSchema": [
-                        {
-                          "type": "text",
-                          "defaultValue": "defaultValue",
-                          "validation": {
-                            "pattern": "pattern",
-                            "errorMessage": "errorMessage"
-                          },
-                          "validations": [
-                            {
-                              "pattern": "pattern",
-                              "errorMessage": "errorMessage"
-                            },
-                            {
-                              "pattern": "pattern",
-                              "errorMessage": "errorMessage"
-                            }
-                          ],
-                          "key": "key",
-                          "displayName": "displayName",
-                          "description": "description",
-                          "visibility": "VISIBLE",
-                          "required": true
-                        },
-                        {
-                          "type": "text",
-                          "defaultValue": "defaultValue",
-                          "validation": {
-                            "pattern": "pattern",
-                            "errorMessage": "errorMessage"
-                          },
-                          "validations": [
-                            {
-                              "pattern": "pattern",
-                              "errorMessage": "errorMessage"
-                            },
-                            {
-                              "pattern": "pattern",
-                              "errorMessage": "errorMessage"
-                            }
-                          ],
-                          "key": "key",
-                          "displayName": "displayName",
-                          "description": "description",
-                          "visibility": "VISIBLE",
-                          "required": true
-                        }
-                      ]
+                      "installCount": 1,
+                      "deploymentType": "VERCEL_AND_GITHUB"
                     }
                   ],
                   "number": 1,
@@ -724,27 +588,12 @@ import Api
         )
         let expectedResponse = AppsSearchResponse(
             apps: [
-                AppResponse(
-                    requestedPermissions: [
-                        "requestedPermissions",
-                        "requestedPermissions"
-                    ],
-                    installCount: 1,
-                    previewUrl: Optional("previewUrl"),
+                AppSummary(
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
-                    creator: Optional(DeveloperOrganization(
-                        organizationId: "organizationId",
-                        name: "name",
-                        website: Optional("website"),
-                        email: Optional("email"),
-                        phone: Optional("phone")
-                    )),
                     visibility: .inDevelopment,
-                    logoUrl: Optional("logoUrl"),
                     isAgentApp: Optional(true),
-                    description: Optional("description"),
                     shortDescription: Optional("shortDescription"),
                     categories: [
                         .communication,
@@ -754,92 +603,19 @@ import Api
                         .actions,
                         .actions
                     ],
-                    installationInstructions: Optional("installationInstructions"),
-                    instructions: Optional("instructions"),
-                    links: [
-                        Link(
-                            title: "title",
-                            description: Optional("description"),
-                            url: "url"
-                        ),
-                        Link(
-                            title: "title",
-                            description: Optional("description"),
-                            url: "url"
-                        )
+                    requestedPermissions: [
+                        "requestedPermissions",
+                        "requestedPermissions"
                     ],
-                    settingsSchema: [
-                        .text(
-                            .init(
-                                defaultValue: Optional("defaultValue"),
-                                validation: Optional(SettingsSchemaValidation(
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage"
-                                )),
-                                validations: Optional([
-                                    SettingsSchemaValidation(
-                                        pattern: "pattern",
-                                        errorMessage: "errorMessage"
-                                    ),
-                                    SettingsSchemaValidation(
-                                        pattern: "pattern",
-                                        errorMessage: "errorMessage"
-                                    )
-                                ]),
-                                key: "key",
-                                displayName: "displayName",
-                                description: Optional("description"),
-                                visibility: Optional(.visible),
-                                required: Optional(true)
-                            )
-                        ),
-                        .text(
-                            .init(
-                                defaultValue: Optional("defaultValue"),
-                                validation: Optional(SettingsSchemaValidation(
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage"
-                                )),
-                                validations: Optional([
-                                    SettingsSchemaValidation(
-                                        pattern: "pattern",
-                                        errorMessage: "errorMessage"
-                                    ),
-                                    SettingsSchemaValidation(
-                                        pattern: "pattern",
-                                        errorMessage: "errorMessage"
-                                    )
-                                ]),
-                                key: "key",
-                                displayName: "displayName",
-                                description: Optional("description"),
-                                visibility: Optional(.visible),
-                                required: Optional(true)
-                            )
-                        )
-                    ]
+                    installCount: 1,
+                    deploymentType: .vercelAndGithub
                 ),
-                AppResponse(
-                    requestedPermissions: [
-                        "requestedPermissions",
-                        "requestedPermissions"
-                    ],
-                    installCount: 1,
-                    previewUrl: Optional("previewUrl"),
+                AppSummary(
                     id: "id",
                     name: "name",
                     developerOrganizationId: "developerOrganizationId",
-                    creator: Optional(DeveloperOrganization(
-                        organizationId: "organizationId",
-                        name: "name",
-                        website: Optional("website"),
-                        email: Optional("email"),
-                        phone: Optional("phone")
-                    )),
                     visibility: .inDevelopment,
-                    logoUrl: Optional("logoUrl"),
                     isAgentApp: Optional(true),
-                    description: Optional("description"),
                     shortDescription: Optional("shortDescription"),
                     categories: [
                         .communication,
@@ -849,70 +625,12 @@ import Api
                         .actions,
                         .actions
                     ],
-                    installationInstructions: Optional("installationInstructions"),
-                    instructions: Optional("instructions"),
-                    links: [
-                        Link(
-                            title: "title",
-                            description: Optional("description"),
-                            url: "url"
-                        ),
-                        Link(
-                            title: "title",
-                            description: Optional("description"),
-                            url: "url"
-                        )
+                    requestedPermissions: [
+                        "requestedPermissions",
+                        "requestedPermissions"
                     ],
-                    settingsSchema: [
-                        .text(
-                            .init(
-                                defaultValue: Optional("defaultValue"),
-                                validation: Optional(SettingsSchemaValidation(
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage"
-                                )),
-                                validations: Optional([
-                                    SettingsSchemaValidation(
-                                        pattern: "pattern",
-                                        errorMessage: "errorMessage"
-                                    ),
-                                    SettingsSchemaValidation(
-                                        pattern: "pattern",
-                                        errorMessage: "errorMessage"
-                                    )
-                                ]),
-                                key: "key",
-                                displayName: "displayName",
-                                description: Optional("description"),
-                                visibility: Optional(.visible),
-                                required: Optional(true)
-                            )
-                        ),
-                        .text(
-                            .init(
-                                defaultValue: Optional("defaultValue"),
-                                validation: Optional(SettingsSchemaValidation(
-                                    pattern: "pattern",
-                                    errorMessage: "errorMessage"
-                                )),
-                                validations: Optional([
-                                    SettingsSchemaValidation(
-                                        pattern: "pattern",
-                                        errorMessage: "errorMessage"
-                                    ),
-                                    SettingsSchemaValidation(
-                                        pattern: "pattern",
-                                        errorMessage: "errorMessage"
-                                    )
-                                ]),
-                                key: "key",
-                                displayName: "displayName",
-                                description: Optional("description"),
-                                visibility: Optional(.visible),
-                                required: Optional(true)
-                            )
-                        )
-                    ]
+                    installCount: 1,
+                    deploymentType: .vercelAndGithub
                 )
             ],
             number: 1,
@@ -923,6 +641,38 @@ import Api
         let response = try await client.apps.search(
             request: AppsSearchRequest(
 
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getLogoUploadUrl1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "uploadUrl": "https://storage.example.com/apps/order-lookup/logo?signature=upload",
+                  "logoUrl": "https://storage.example.com/apps/order-lookup/logo?signature=read"
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = AppLogoUploadUrlResponse(
+            uploadUrl: "https://storage.example.com/apps/order-lookup/logo?signature=upload",
+            logoUrl: "https://storage.example.com/apps/order-lookup/logo?signature=read"
+        )
+        let response = try await client.apps.getLogoUploadUrl(
+            appId: "order-lookup",
+            request: .init(
+                contentType: "image/png",
+                contentLength: 20480
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )

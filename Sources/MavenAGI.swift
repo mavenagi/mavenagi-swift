@@ -23,6 +23,7 @@ public final class MavenAGI: Sendable {
     public let integrations: IntegrationsClient
     public let intelligentFields: IntelligentFieldsClient
     public let knowledge: KnowledgeClient
+    public let magi: MagiClient
     public let organizations: OrganizationsClient
     public let scenarios: ScenariosClient
     public let segments: SegmentsClient
@@ -142,6 +143,7 @@ public final class MavenAGI: Sendable {
         self.integrations = IntegrationsClient(config: config)
         self.intelligentFields = IntelligentFieldsClient(config: config)
         self.knowledge = KnowledgeClient(config: config)
+        self.magi = MagiClient(config: config)
         self.organizations = OrganizationsClient(config: config)
         self.scenarios = ScenariosClient(config: config)
         self.segments = SegmentsClient(config: config)

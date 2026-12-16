@@ -11,10 +11,16 @@ extension Requests {
         /// How each conversation the suite's scenarios run in is set up, at most 64 KB as
         /// JSON with at most 16 metadata keys. Replaces the stored setup outright; this is
         /// not a merge. Set to null to clear it.
+        /// 
+        /// Without `actionMocks` or `defaultActionBehavior`, each action the agent runs
+        /// calls its app, which may change real systems, such as issuing a refund. To stop
+        /// that, give each action that writes an `actionMocks` entry with a
+        /// `fixedResponse`, or set `defaultActionBehavior` to a `fixedResponse`.
         public let conversationSetup: Nullable<ScenarioConversationSetup>?
         /// The app users each conversation's user starts with, at most one per app and at
         /// most 64 KB as JSON. Replaces the stored list outright; this is not a merge. Set
-        /// to null to clear it.
+        /// to null to clear it. A scenario that sets its own `userSetup` runs with that
+        /// instead.
         public let userSetup: Nullable<[ScenarioAppUserSetup]>?
         /// The owning app's settings for the suite, at most 64 KB as JSON. Replaces the
         /// stored data outright; this is not a merge. `data` is defined by the owning app,

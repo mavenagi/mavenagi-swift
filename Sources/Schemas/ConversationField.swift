@@ -13,7 +13,19 @@ public enum ConversationField: String, Codable, Hashable, CaseIterable, Sendable
     case resolutionStatus = "ResolutionStatus"
     case resolvedByMaven = "ResolvedByMaven"
     case quality = "Quality"
-    /// Shown in Agent Designer as "Active users" when counted distinctly.
+    /// The users who sent messages in the conversation. Shown in Agent Designer as "Active users"
+    /// when counted distinctly.
+    /// 
+    /// A distinct count counts each user once, whether or not they have an email or phone
+    /// number, so anonymous users are counted too. It counts every user who sent a message or
+    /// gave feedback, including human agents who send messages through the API. Grouping and
+    /// filtering by `Users` match the users' emails and phone numbers instead, so a user with
+    /// neither has no group.
+    /// 
+    /// Users are counted per agent, so a count across agents counts a person once for each
+    /// agent they chatted with. A person who chats anonymously and later with an email or phone
+    /// number counts as two users unless their profiles are merged. A conversation from an older
+    /// chat surface that does not record its users is not counted.
     case users = "Users"
     case responseLength = "ResponseLength"
     case thumbsUpCount = "ThumbsUpCount"

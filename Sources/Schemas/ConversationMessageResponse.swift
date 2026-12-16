@@ -82,6 +82,10 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
         /// Absent when the request did not supply one, in which case the agent's default timezone
         /// applied.
         public let timezone: String?
+        /// What Maven did to this message when it received it. Only present on the getConversation
+        /// request, unless it passes `includeLogic=false`. Absent when Maven recorded nothing about
+        /// the message.
+        public let logic: UserMessageLogic?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -102,6 +106,7 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             updatedBy: ChangeAuthor? = nil,
             responseState: UserMessageResponseState? = nil,
             timezone: String? = nil,
+            logic: UserMessageLogic? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.userId = userId
@@ -120,6 +125,7 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             self.updatedBy = updatedBy
             self.responseState = responseState
             self.timezone = timezone
+            self.logic = logic
             self.additionalProperties = additionalProperties
         }
 
@@ -141,6 +147,7 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             self.updatedBy = try container.decodeIfPresent(ChangeAuthor.self, forKey: .updatedBy)
             self.responseState = try container.decodeIfPresent(UserMessageResponseState.self, forKey: .responseState)
             self.timezone = try container.decodeIfPresent(String.self, forKey: .timezone)
+            self.logic = try container.decodeIfPresent(UserMessageLogic.self, forKey: .logic)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -164,6 +171,7 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.updatedBy, forKey: .updatedBy)
             try container.encodeIfPresent(self.responseState, forKey: .responseState)
             try container.encodeIfPresent(self.timezone, forKey: .timezone)
+            try container.encodeIfPresent(self.logic, forKey: .logic)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -185,6 +193,7 @@ public enum ConversationMessageResponse: Codable, Hashable, Sendable {
             case updatedBy
             case responseState
             case timezone
+            case logic
         }
     }
 

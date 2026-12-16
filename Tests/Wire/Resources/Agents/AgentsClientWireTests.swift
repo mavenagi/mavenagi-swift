@@ -69,6 +69,11 @@ import Api
                         "type": "AGENT",
                         "appId": "appId",
                         "referenceId": "x"
+                      },
+                      "voice": {
+                        "style": "BRIGHT",
+                        "speed": "SLOWER",
+                        "recording": "ON"
                       }
                     },
                     {
@@ -130,6 +135,11 @@ import Api
                         "type": "AGENT",
                         "appId": "appId",
                         "referenceId": "x"
+                      },
+                      "voice": {
+                        "style": "BRIGHT",
+                        "speed": "SLOWER",
+                        "recording": "ON"
                       }
                     }
                   ],
@@ -205,7 +215,12 @@ import Api
                         type: .agent,
                         appId: "appId",
                         referenceId: "x"
-                    ))
+                    )),
+                    voice: VoiceSettings(
+                        style: .bright,
+                        speed: .slower,
+                        recording: .on
+                    )
                 ),
                 Agent(
                     agentId: EntityId(
@@ -264,7 +279,12 @@ import Api
                         type: .agent,
                         appId: "appId",
                         referenceId: "x"
-                    ))
+                    )),
+                    voice: VoiceSettings(
+                        style: .bright,
+                        speed: .slower,
+                        recording: .on
+                    )
                 )
             ],
             number: 1,
@@ -346,6 +366,11 @@ import Api
                       "type": "AGENT",
                       "appId": "appId",
                       "referenceId": "x"
+                    },
+                    "voice": {
+                      "style": "BRIGHT",
+                      "speed": "SLOWER",
+                      "recording": "ON"
                     }
                   },
                   {
@@ -407,6 +432,11 @@ import Api
                       "type": "AGENT",
                       "appId": "appId",
                       "referenceId": "x"
+                    },
+                    "voice": {
+                      "style": "BRIGHT",
+                      "speed": "SLOWER",
+                      "recording": "ON"
                     }
                   }
                 ]
@@ -476,7 +506,12 @@ import Api
                     type: .agent,
                     appId: "appId",
                     referenceId: "x"
-                ))
+                )),
+                voice: VoiceSettings(
+                    style: .bright,
+                    speed: .slower,
+                    recording: .on
+                )
             ),
             Agent(
                 agentId: EntityId(
@@ -535,7 +570,12 @@ import Api
                     type: .agent,
                     appId: "appId",
                     referenceId: "x"
-                ))
+                )),
+                voice: VoiceSettings(
+                    style: .bright,
+                    speed: .slower,
+                    recording: .on
+                )
             )
         ]
         let response = try await client.agents.list(
@@ -609,6 +649,11 @@ import Api
                     "type": "AGENT",
                     "appId": "appId",
                     "referenceId": "x"
+                  },
+                  "voice": {
+                    "style": "BRIGHT",
+                    "speed": "SLOWER",
+                    "recording": "ON"
                   }
                 }
                 """.utf8
@@ -676,7 +721,12 @@ import Api
                 type: .agent,
                 appId: "appId",
                 referenceId: "x"
-            ))
+            )),
+            voice: VoiceSettings(
+                style: .bright,
+                speed: .slower,
+                recording: .on
+            )
         )
         let response = try await client.agents.create(
             organizationReferenceId: "organizationReferenceId",
@@ -754,6 +804,11 @@ import Api
                     "type": "AGENT",
                     "appId": "appId",
                     "referenceId": "x"
+                  },
+                  "voice": {
+                    "style": "BRIGHT",
+                    "speed": "SLOWER",
+                    "recording": "ON"
                   }
                 }
                 """.utf8
@@ -821,7 +876,12 @@ import Api
                 type: .agent,
                 appId: "appId",
                 referenceId: "x"
-            ))
+            )),
+            voice: VoiceSettings(
+                style: .bright,
+                speed: .slower,
+                recording: .on
+            )
         )
         let response = try await client.agents.get(
             organizationReferenceId: "organizationReferenceId",
@@ -895,6 +955,11 @@ import Api
                     "type": "AGENT",
                     "appId": "appId",
                     "referenceId": "x"
+                  },
+                  "voice": {
+                    "style": "BRIGHT",
+                    "speed": "SLOWER",
+                    "recording": "ON"
                   }
                 }
                 """.utf8
@@ -962,7 +1027,12 @@ import Api
                 type: .agent,
                 appId: "appId",
                 referenceId: "x"
-            ))
+            )),
+            voice: VoiceSettings(
+                style: .bright,
+                speed: .slower,
+                recording: .on
+            )
         )
         let response = try await client.agents.patch(
             organizationReferenceId: "organizationReferenceId",

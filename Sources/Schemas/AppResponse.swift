@@ -11,24 +11,24 @@ public struct AppResponse: Codable, Hashable, Sendable {
     public let name: String
     /// Id of the organization that authored the app, which is not the organization it is installed in.
     public let developerOrganizationId: String
-    /// Public profile of the authoring organization, for attribution in the directory.
-    public let creator: DeveloperOrganization?
     /// Who can discover the app. PUBLIC is listed for every organization; PRIVATE is limited to the
     /// authoring organization and any organization it has been shared with; IN_DEVELOPMENT is not
     /// yet listed.
     public let visibility: AppVisibility
-    /// URL of the app's logo. Presigned and short-lived when the logo is stored by Maven.
-    public let logoUrl: String?
     /// Whether this app is an auto-provisioned agent app created for a specific agent.
     public let isAgentApp: Bool?
-    /// Full description shown on the app's detail page.
-    public let description: String?
     /// One-line summary shown on the app's card in the directory listing.
     public let shortDescription: String?
     /// Categories the app is filed under in the directory.
     public let categories: [AppCategory]
     /// The kinds of functionality the app provides, such as actions, triggers, or knowledge bases.
     public let capabilities: [AppCapability]
+    /// Full description shown on the app's detail page.
+    public let description: String?
+    /// Public profile of the authoring organization, for attribution in the directory.
+    public let creator: DeveloperOrganization?
+    /// URL of the app's logo. Presigned and short-lived when the logo is stored by Maven.
+    public let logoUrl: String?
     /// Guidance shown while installing the app, for example how to obtain the credentials it asks for.
     /// May use [placeholders](https://developers.mavenagi.com/docs/documentation/configuration-and-integration/placeholders) such as `${agentId}`.
     public let installationInstructions: String?
@@ -45,6 +45,10 @@ public struct AppResponse: Codable, Hashable, Sendable {
     public let requestedPermissions: [String]
     /// The number of agents the app is installed on.
     public let installCount: Int
+    /// How Maven hosts the app's code. `NONE` for an app whose code runs as Functions, which includes
+    /// every app made through the apps API. The other values are apps with a hosted deployment, made in
+    /// App Studio. Read-only.
+    public let deploymentType: DeploymentType
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -53,40 +57,42 @@ public struct AppResponse: Codable, Hashable, Sendable {
         id: String,
         name: String,
         developerOrganizationId: String,
-        creator: DeveloperOrganization? = nil,
         visibility: AppVisibility,
-        logoUrl: String? = nil,
         isAgentApp: Bool? = nil,
-        description: String? = nil,
         shortDescription: String? = nil,
         categories: [AppCategory],
         capabilities: [AppCapability],
+        description: String? = nil,
+        creator: DeveloperOrganization? = nil,
+        logoUrl: String? = nil,
         installationInstructions: String? = nil,
         instructions: String? = nil,
         links: [Link],
         settingsSchema: SettingsSchema,
         requestedPermissions: [String],
         installCount: Int,
+        deploymentType: DeploymentType,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.previewUrl = previewUrl
         self.id = id
         self.name = name
         self.developerOrganizationId = developerOrganizationId
-        self.creator = creator
         self.visibility = visibility
-        self.logoUrl = logoUrl
         self.isAgentApp = isAgentApp
-        self.description = description
         self.shortDescription = shortDescription
         self.categories = categories
         self.capabilities = capabilities
+        self.description = description
+        self.creator = creator
+        self.logoUrl = logoUrl
         self.installationInstructions = installationInstructions
         self.instructions = instructions
         self.links = links
         self.settingsSchema = settingsSchema
         self.requestedPermissions = requestedPermissions
         self.installCount = installCount
+        self.deploymentType = deploymentType
         self.additionalProperties = additionalProperties
     }
 
@@ -96,20 +102,21 @@ public struct AppResponse: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.name = try container.decode(String.self, forKey: .name)
         self.developerOrganizationId = try container.decode(String.self, forKey: .developerOrganizationId)
-        self.creator = try container.decodeIfPresent(DeveloperOrganization.self, forKey: .creator)
         self.visibility = try container.decode(AppVisibility.self, forKey: .visibility)
-        self.logoUrl = try container.decodeIfPresent(String.self, forKey: .logoUrl)
         self.isAgentApp = try container.decodeIfPresent(Bool.self, forKey: .isAgentApp)
-        self.description = try container.decodeIfPresent(String.self, forKey: .description)
         self.shortDescription = try container.decodeIfPresent(String.self, forKey: .shortDescription)
         self.categories = try container.decode([AppCategory].self, forKey: .categories)
         self.capabilities = try container.decode([AppCapability].self, forKey: .capabilities)
+        self.description = try container.decodeIfPresent(String.self, forKey: .description)
+        self.creator = try container.decodeIfPresent(DeveloperOrganization.self, forKey: .creator)
+        self.logoUrl = try container.decodeIfPresent(String.self, forKey: .logoUrl)
         self.installationInstructions = try container.decodeIfPresent(String.self, forKey: .installationInstructions)
         self.instructions = try container.decodeIfPresent(String.self, forKey: .instructions)
         self.links = try container.decode([Link].self, forKey: .links)
         self.settingsSchema = try container.decode(SettingsSchema.self, forKey: .settingsSchema)
         self.requestedPermissions = try container.decode([String].self, forKey: .requestedPermissions)
         self.installCount = try container.decode(Int.self, forKey: .installCount)
+        self.deploymentType = try container.decode(DeploymentType.self, forKey: .deploymentType)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -120,20 +127,21 @@ public struct AppResponse: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.developerOrganizationId, forKey: .developerOrganizationId)
-        try container.encodeIfPresent(self.creator, forKey: .creator)
         try container.encode(self.visibility, forKey: .visibility)
-        try container.encodeIfPresent(self.logoUrl, forKey: .logoUrl)
         try container.encodeIfPresent(self.isAgentApp, forKey: .isAgentApp)
-        try container.encodeIfPresent(self.description, forKey: .description)
         try container.encodeIfPresent(self.shortDescription, forKey: .shortDescription)
         try container.encode(self.categories, forKey: .categories)
         try container.encode(self.capabilities, forKey: .capabilities)
+        try container.encodeIfPresent(self.description, forKey: .description)
+        try container.encodeIfPresent(self.creator, forKey: .creator)
+        try container.encodeIfPresent(self.logoUrl, forKey: .logoUrl)
         try container.encodeIfPresent(self.installationInstructions, forKey: .installationInstructions)
         try container.encodeIfPresent(self.instructions, forKey: .instructions)
         try container.encode(self.links, forKey: .links)
         try container.encode(self.settingsSchema, forKey: .settingsSchema)
         try container.encode(self.requestedPermissions, forKey: .requestedPermissions)
         try container.encode(self.installCount, forKey: .installCount)
+        try container.encode(self.deploymentType, forKey: .deploymentType)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -142,19 +150,20 @@ public struct AppResponse: Codable, Hashable, Sendable {
         case id
         case name
         case developerOrganizationId
-        case creator
         case visibility
-        case logoUrl
         case isAgentApp
-        case description
         case shortDescription
         case categories
         case capabilities
+        case description
+        case creator
+        case logoUrl
         case installationInstructions
         case instructions
         case links
         case settingsSchema
         case requestedPermissions
         case installCount
+        case deploymentType
     }
 }

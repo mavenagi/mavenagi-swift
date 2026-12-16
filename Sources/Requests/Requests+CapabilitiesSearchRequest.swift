@@ -22,6 +22,11 @@ extension Requests {
         /// Only return capabilities that do or do not require user interaction. Only Actions
         /// can require it, so filtering on true returns Actions alone.
         public let userInteractionRequired: Bool?
+        /// Only return capabilities bound to one of these Functions, at any version. Each ID
+        /// has `type` `FUNCTION` and names the Function by its `appId` and `referenceId`, as
+        /// a capability's `functionBinding.functionId` does. Only Actions, Triggers and
+        /// Conversation Kickoffs can be bound to a Function. At most 50.
+        public let functionIds: [EntityIdWithoutAgent]?
         /// The field to sort by. Defaults to when the capability was created.
         public let sortId: CapabilitySortField?
         /// The agent variant to read intelligent field versions through. Required on an agent
@@ -45,6 +50,7 @@ extension Requests {
             name: String? = nil,
             description: String? = nil,
             userInteractionRequired: Bool? = nil,
+            functionIds: [EntityIdWithoutAgent]? = nil,
             sortId: CapabilitySortField? = nil,
             variantId: EntityIdWithoutAgent? = nil,
             additionalProperties: [String: JSONValue] = .init()
@@ -58,6 +64,7 @@ extension Requests {
             self.name = name
             self.description = description
             self.userInteractionRequired = userInteractionRequired
+            self.functionIds = functionIds
             self.sortId = sortId
             self.variantId = variantId
             self.additionalProperties = additionalProperties
@@ -74,6 +81,7 @@ extension Requests {
             self.name = try container.decodeIfPresent(String.self, forKey: .name)
             self.description = try container.decodeIfPresent(String.self, forKey: .description)
             self.userInteractionRequired = try container.decodeIfPresent(Bool.self, forKey: .userInteractionRequired)
+            self.functionIds = try container.decodeIfPresent([EntityIdWithoutAgent].self, forKey: .functionIds)
             self.sortId = try container.decodeIfPresent(CapabilitySortField.self, forKey: .sortId)
             self.variantId = try container.decodeIfPresent(EntityIdWithoutAgent.self, forKey: .variantId)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -91,6 +99,7 @@ extension Requests {
             try container.encodeIfPresent(self.name, forKey: .name)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.userInteractionRequired, forKey: .userInteractionRequired)
+            try container.encodeIfPresent(self.functionIds, forKey: .functionIds)
             try container.encodeIfPresent(self.sortId, forKey: .sortId)
             try container.encodeIfPresent(self.variantId, forKey: .variantId)
         }
@@ -106,6 +115,7 @@ extension Requests {
             case name
             case description
             case userInteractionRequired
+            case functionIds
             case sortId
             case variantId
         }

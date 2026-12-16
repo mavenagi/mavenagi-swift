@@ -7,6 +7,7 @@ extension Requests {
         /// The environment of the agent.
         public let environment: AgentEnvironment?
         /// Archive the agent with `INACTIVE`, or bring an archived agent back with `ACTIVE`. See `Agent.status`.
+        /// While the agent is archived, its scheduled triggers don't run. Unarchiving starts each one again from its next scheduled time; a run missed while archived is skipped.
         public let status: AgentStatus?
         /// The agent's default timezone. This is used when a timezone is not set on a conversation.
         public let defaultTimezone: String?
@@ -39,6 +40,8 @@ extension Requests {
         /// 
         /// Rejected with reason `VARIANT_REQUIRED` while `CONTENT_SAFETY_VIOLATION_RESPONSE_PROMPT_TEXT` is in the agent's `migrations.versionedEntityTypes`; set it in an agent variant through `patchVersionedSettings`.
         public let contentSafetyViolationResponsePromptText: Nullable<String>?
+        /// Changes to how the agent sounds on voice calls. See `Agent.voice`.
+        public let voice: VoiceSettingsPatch?
         /// Deprecated. Superseded by charters, which determine agent behavior per round. Has no effect for agents using charters.
         /// 
         /// Return the system fallback message on all questions that have no relevant knowledge bases or actions.
@@ -59,6 +62,7 @@ extension Requests {
             categoryGenerationPromptText: Nullable<String>? = nil,
             categoryIntelligentFieldId: Nullable<EntityIdWithoutAgent>? = nil,
             contentSafetyViolationResponsePromptText: Nullable<String>? = nil,
+            voice: VoiceSettingsPatch? = nil,
             rejectQuestionsWithoutKnowledge: Bool? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
@@ -74,6 +78,7 @@ extension Requests {
             self.categoryGenerationPromptText = categoryGenerationPromptText
             self.categoryIntelligentFieldId = categoryIntelligentFieldId
             self.contentSafetyViolationResponsePromptText = contentSafetyViolationResponsePromptText
+            self.voice = voice
             self.rejectQuestionsWithoutKnowledge = rejectQuestionsWithoutKnowledge
             self.additionalProperties = additionalProperties
         }
@@ -92,6 +97,7 @@ extension Requests {
             self.categoryGenerationPromptText = try container.decodeNullableIfPresent(String.self, forKey: .categoryGenerationPromptText)
             self.categoryIntelligentFieldId = try container.decodeNullableIfPresent(EntityIdWithoutAgent.self, forKey: .categoryIntelligentFieldId)
             self.contentSafetyViolationResponsePromptText = try container.decodeNullableIfPresent(String.self, forKey: .contentSafetyViolationResponsePromptText)
+            self.voice = try container.decodeIfPresent(VoiceSettingsPatch.self, forKey: .voice)
             self.rejectQuestionsWithoutKnowledge = try container.decodeIfPresent(Bool.self, forKey: .rejectQuestionsWithoutKnowledge)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
@@ -111,6 +117,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.categoryGenerationPromptText, forKey: .categoryGenerationPromptText)
             try container.encodeNullableIfPresent(self.categoryIntelligentFieldId, forKey: .categoryIntelligentFieldId)
             try container.encodeNullableIfPresent(self.contentSafetyViolationResponsePromptText, forKey: .contentSafetyViolationResponsePromptText)
+            try container.encodeIfPresent(self.voice, forKey: .voice)
             try container.encodeIfPresent(self.rejectQuestionsWithoutKnowledge, forKey: .rejectQuestionsWithoutKnowledge)
         }
 
@@ -128,6 +135,7 @@ extension Requests {
             case categoryGenerationPromptText
             case categoryIntelligentFieldId
             case contentSafetyViolationResponsePromptText
+            case voice
             case rejectQuestionsWithoutKnowledge
         }
     }

@@ -1,7 +1,8 @@
 import Foundation
 
-/// Attachments can be created either with inline data (up to 5MB) using the `content` field or by
-/// referencing an asynchronously uploaded asset using the `assetId` field.
+/// Attachments can be created either with inline data using the `content` field or by
+/// referencing an asynchronously uploaded asset using the `assetId` field. Ask accepts inline data
+/// up to 5 MB; initialize, append, deliver, and patch store inline data up to 25 MB.
 /// 
 /// See the Assets APIs for more details on how to upload assets and get an asset ID.
 /// 
@@ -39,7 +40,7 @@ public struct AttachmentRequest: Codable, Hashable, Sendable {
     public let type: String
     /// An optional name for the attachment.
     public let name: String?
-    /// Inline attachment data, up to 5MB.
+    /// Inline attachment data. Ask accepts up to 5 MB; initialize, append, deliver, and patch store up to 25 MB. Use the Assets API for larger files.
     public let content: String?
     /// The ID of an asynchronously uploaded asset.
     public let assetId: EntityIdBase?

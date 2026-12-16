@@ -59,6 +59,22 @@ public enum DeliverMessageRequest: Codable, Hashable, Sendable {
         /// Only 20 of a user's open `ASYNC` conversations are considered. If a user has more, an arbitrary 20
         /// are, so the most recent one may be missed. Close conversations that no longer take messages.
         public let appIds: [String]?
+        /// When no conversation qualifies, ask the apps in `appIds` to open a new conversation with the user, and
+        /// deliver to the first one opened. Requires `appIds`, with at most 5 apps. Defaults to `false`, which
+        /// delivers nothing and returns `FAILED` when no conversation qualifies.
+        /// 
+        /// Apps are asked in the order given, through their `handleMessage` hook. Each app decides whether it
+        /// can reach the user, for example whether it has the user's email address. An app that opens none, or
+        /// opens one that is closed, lacks the `ASYNC` capability or, for an `ask`, has `llmEnabled` set to
+        /// false, is skipped, and the next app is asked. When no app opens one, `status` is `FAILED`. An app that
+        /// gives no answer, for example one that times out, asks no further app: `status` is `FAILED`, and the app
+        /// may still have opened a conversation.
+        /// 
+        /// Each app is sent the message's `conversationMessageId`, so that it opens at most one conversation for
+        /// a message. To retry a delivery, send the same `conversationMessageId`: the app returns the
+        /// conversation it already opened. A later delivery to the user finds that conversation, as long as the
+        /// app lists the user in the conversation's `users` audience.
+        public let openConversation: Bool?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -67,12 +83,14 @@ public enum DeliverMessageRequest: Codable, Hashable, Sendable {
             content: DeliverContent? = nil,
             userId: EntityIdWithoutAgent,
             appIds: [String]? = nil,
+            openConversation: Bool? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.message = message
             self.content = content
             self.userId = userId
             self.appIds = appIds
+            self.openConversation = openConversation
             self.additionalProperties = additionalProperties
         }
 
@@ -82,6 +100,7 @@ public enum DeliverMessageRequest: Codable, Hashable, Sendable {
             self.content = try container.decodeIfPresent(DeliverContent.self, forKey: .content)
             self.userId = try container.decode(EntityIdWithoutAgent.self, forKey: .userId)
             self.appIds = try container.decodeIfPresent([String].self, forKey: .appIds)
+            self.openConversation = try container.decodeIfPresent(Bool.self, forKey: .openConversation)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -93,6 +112,7 @@ public enum DeliverMessageRequest: Codable, Hashable, Sendable {
             try container.encodeIfPresent(self.content, forKey: .content)
             try container.encode(self.userId, forKey: .userId)
             try container.encodeIfPresent(self.appIds, forKey: .appIds)
+            try container.encodeIfPresent(self.openConversation, forKey: .openConversation)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -102,6 +122,7 @@ public enum DeliverMessageRequest: Codable, Hashable, Sendable {
             case content
             case userId
             case appIds
+            case openConversation
         }
     }
 
