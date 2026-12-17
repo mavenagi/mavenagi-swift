@@ -2996,6 +2996,42 @@ import Api
         try #require(response == expectedResponse)
     }
 
+    @Test func connectVoice1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Data(
+                """
+                {
+                  "token": "token",
+                  "connectUrl": "connectUrl",
+                  "expiresAt": "2024-01-15T09:30:00Z"
+                }
+                """.utf8
+            )
+        )
+        let client = MavenAGI(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = ConnectVoiceResponse(
+            token: "token",
+            connectUrl: "connectUrl",
+            expiresAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+        )
+        let response = try await client.conversation.connectVoice(
+            conversationId: "conversationId",
+            request: ConnectVoiceRequest(
+                protocol: .webrtc,
+                userId: EntityIdBase(
+                    referenceId: "x"
+                )
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func categorize1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

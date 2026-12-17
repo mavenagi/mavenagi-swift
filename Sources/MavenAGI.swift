@@ -26,6 +26,7 @@ public final class MavenAGI: Sendable {
     public let magi: MagiClient
     public let organizations: OrganizationsClient
     public let scenarios: ScenariosClient
+    public let scimProvisioning: ScimProvisioningClient
     public let segments: SegmentsClient
     public let translations: TranslationsClient
     public let triggers: TriggersClient
@@ -146,6 +147,7 @@ public final class MavenAGI: Sendable {
         self.magi = MagiClient(config: config)
         self.organizations = OrganizationsClient(config: config)
         self.scenarios = ScenariosClient(config: config)
+        self.scimProvisioning = ScimProvisioningClient(config: config)
         self.segments = SegmentsClient(config: config)
         self.translations = TranslationsClient(config: config)
         self.triggers = TriggersClient(config: config)

@@ -33,6 +33,11 @@ public struct ScenarioConversationSetup: Codable, Hashable, Sendable {
     /// simulation from calling any action's app that `actionMocks` doesn't name with `callApp`;
     /// its templates are rendered over the parameters of whichever action was called.
     public let defaultActionBehavior: SimulationActionBehavior?
+    /// Whether the suite's scenarios run as voice or text conversations. `TEXT` when not set.
+    /// 
+    /// In development: Maven stores this value, but scenario runs don't use it yet. A scenario's
+    /// user calls the agent when the scenario's behavior says to call, and types otherwise.
+    public let conversationMode: ConversationMode?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -43,6 +48,7 @@ public struct ScenarioConversationSetup: Codable, Hashable, Sendable {
         evaluateWithCharters: Bool? = nil,
         actionMocks: [SimulationActionMock]? = nil,
         defaultActionBehavior: SimulationActionBehavior? = nil,
+        conversationMode: ConversationMode? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.responseConfig = responseConfig
@@ -51,6 +57,7 @@ public struct ScenarioConversationSetup: Codable, Hashable, Sendable {
         self.evaluateWithCharters = evaluateWithCharters
         self.actionMocks = actionMocks
         self.defaultActionBehavior = defaultActionBehavior
+        self.conversationMode = conversationMode
         self.additionalProperties = additionalProperties
     }
 
@@ -62,6 +69,7 @@ public struct ScenarioConversationSetup: Codable, Hashable, Sendable {
         self.evaluateWithCharters = try container.decodeIfPresent(Bool.self, forKey: .evaluateWithCharters)
         self.actionMocks = try container.decodeIfPresent([SimulationActionMock].self, forKey: .actionMocks)
         self.defaultActionBehavior = try container.decodeIfPresent(SimulationActionBehavior.self, forKey: .defaultActionBehavior)
+        self.conversationMode = try container.decodeIfPresent(ConversationMode.self, forKey: .conversationMode)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -74,6 +82,7 @@ public struct ScenarioConversationSetup: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.evaluateWithCharters, forKey: .evaluateWithCharters)
         try container.encodeIfPresent(self.actionMocks, forKey: .actionMocks)
         try container.encodeIfPresent(self.defaultActionBehavior, forKey: .defaultActionBehavior)
+        try container.encodeIfPresent(self.conversationMode, forKey: .conversationMode)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -84,5 +93,6 @@ public struct ScenarioConversationSetup: Codable, Hashable, Sendable {
         case evaluateWithCharters
         case actionMocks
         case defaultActionBehavior
+        case conversationMode
     }
 }

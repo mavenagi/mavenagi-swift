@@ -238,6 +238,54 @@ public final class ConversationClient: Sendable {
         )
     }
 
+    /// <Warning>**In development.** Voice calls are an early release. The protocols, limits and
+    /// behavior can change before general availability.</Warning>
+    /// 
+    /// For how calls work end to end, see [Voice Calls](/docs/api-reference/api-reference/conversation/voice).
+    /// 
+    /// Returns a credential that connects one voice call to a conversation. The caller speaks as `userId`, and the
+    /// agent answers by voice, in the same conversation that `ask`, `askSync` and `askStream` use.
+    /// 
+    /// It checks what `ask` checks. If no conversation with this ID exists for the calling app, `connectVoice` creates
+    /// one, as `ask` does. A closed conversation (`open` set to false) returns a 400. Voice and text conversations
+    /// stay apart: a call connects only to a new conversation, a conversation with no messages, or a conversation
+    /// that already had a call. Any other conversation returns a 400. A conversation with a `users`
+    /// audience takes calls only from its members. With a person's own token, `userId` is the person's own ID, as in
+    /// `ask`, and the call speaks as them.
+    /// 
+    /// Call this endpoint from your server and give `token` and `connectUrl` to the client that carries the audio.
+    /// Never send your app secret to a browser.
+    /// 
+    /// Connect before `expiresAt`. A token connects one call only. A call that is already connected keeps going
+    /// after `expiresAt`. A client that loses its connection asks your server for a new token and connects again.
+    /// 
+    /// Each protocol uses the token in its own way:
+    /// - **WEBRTC**: `connectUrl` is a WHIP endpoint (RFC 9725). POST your SDP offer to it with
+    ///   `Authorization: Bearer <token>` and `Content-Type: application/sdp`. The `201` response holds
+    ///   the SDP answer. To hang up, send `DELETE` to the URL in its `Location` header. To get the
+    ///   call's transcript and speech events, open a data channel with the label `events` in the offer.
+    ///   It carries the server messages of the realtime conversations WebSocket, except audio and marks.
+    /// - **WEBSOCKET**: `connectUrl` is a `wss://` URL. Open a WebSocket to it with the token in the
+    ///   `token` query parameter, because a browser cannot set headers on a WebSocket. Then send the
+    ///   messages of the realtime conversations WebSocket. The token works only once, so a URL that
+    ///   a log keeps cannot connect another call.
+    /// - **SIP**: `connectUrl` is a SIP URI. Send an INVITE to it with the token in the `X-Maven-Token`
+    ///   header.
+    /// 
+    /// <Note>**Required permission:** `ask:agent`</Note>
+    ///
+    /// - Parameter conversationId: The ID of a new or existing conversation to connect the call to
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func connectVoice(conversationId: String, request: ConnectVoiceRequest, requestOptions: RequestOptions? = nil) async throws -> ConnectVoiceResponse {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/v1/conversations/\(conversationId)/voice/connect",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: ConnectVoiceResponse.self
+        )
+    }
+
     /// Deprecated. Set the agent's `categoryIntelligentFieldId` and read that intelligent field's value instead.
     /// 
     /// Uses an LLM flow to categorize the conversation.
