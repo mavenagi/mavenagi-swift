@@ -73,7 +73,8 @@ import Api
                       "voice": {
                         "style": "BRIGHT",
                         "speed": "SLOWER",
-                        "recording": "ON"
+                        "recording": "ON",
+                        "thinkingAudio": "OFF"
                       }
                     },
                     {
@@ -139,7 +140,8 @@ import Api
                       "voice": {
                         "style": "BRIGHT",
                         "speed": "SLOWER",
-                        "recording": "ON"
+                        "recording": "ON",
+                        "thinkingAudio": "OFF"
                       }
                     }
                   ],
@@ -219,7 +221,8 @@ import Api
                     voice: VoiceSettings(
                         style: .bright,
                         speed: .slower,
-                        recording: .on
+                        recording: .on,
+                        thinkingAudio: Optional(.off)
                     )
                 ),
                 Agent(
@@ -283,7 +286,8 @@ import Api
                     voice: VoiceSettings(
                         style: .bright,
                         speed: .slower,
-                        recording: .on
+                        recording: .on,
+                        thinkingAudio: Optional(.off)
                     )
                 )
             ],
@@ -370,7 +374,8 @@ import Api
                     "voice": {
                       "style": "BRIGHT",
                       "speed": "SLOWER",
-                      "recording": "ON"
+                      "recording": "ON",
+                      "thinkingAudio": "OFF"
                     }
                   },
                   {
@@ -436,7 +441,8 @@ import Api
                     "voice": {
                       "style": "BRIGHT",
                       "speed": "SLOWER",
-                      "recording": "ON"
+                      "recording": "ON",
+                      "thinkingAudio": "OFF"
                     }
                   }
                 ]
@@ -510,7 +516,8 @@ import Api
                 voice: VoiceSettings(
                     style: .bright,
                     speed: .slower,
-                    recording: .on
+                    recording: .on,
+                    thinkingAudio: Optional(.off)
                 )
             ),
             Agent(
@@ -574,7 +581,8 @@ import Api
                 voice: VoiceSettings(
                     style: .bright,
                     speed: .slower,
-                    recording: .on
+                    recording: .on,
+                    thinkingAudio: Optional(.off)
                 )
             )
         ]
@@ -653,7 +661,8 @@ import Api
                   "voice": {
                     "style": "BRIGHT",
                     "speed": "SLOWER",
-                    "recording": "ON"
+                    "recording": "ON",
+                    "thinkingAudio": "OFF"
                   }
                 }
                 """.utf8
@@ -725,7 +734,8 @@ import Api
             voice: VoiceSettings(
                 style: .bright,
                 speed: .slower,
-                recording: .on
+                recording: .on,
+                thinkingAudio: Optional(.off)
             )
         )
         let response = try await client.agents.create(
@@ -808,7 +818,8 @@ import Api
                   "voice": {
                     "style": "BRIGHT",
                     "speed": "SLOWER",
-                    "recording": "ON"
+                    "recording": "ON",
+                    "thinkingAudio": "OFF"
                   }
                 }
                 """.utf8
@@ -880,7 +891,8 @@ import Api
             voice: VoiceSettings(
                 style: .bright,
                 speed: .slower,
-                recording: .on
+                recording: .on,
+                thinkingAudio: Optional(.off)
             )
         )
         let response = try await client.agents.get(
@@ -959,7 +971,8 @@ import Api
                   "voice": {
                     "style": "BRIGHT",
                     "speed": "SLOWER",
-                    "recording": "ON"
+                    "recording": "ON",
+                    "thinkingAudio": "OFF"
                   }
                 }
                 """.utf8
@@ -1031,7 +1044,8 @@ import Api
             voice: VoiceSettings(
                 style: .bright,
                 speed: .slower,
-                recording: .on
+                recording: .on,
+                thinkingAudio: Optional(.off)
             )
         )
         let response = try await client.agents.patch(

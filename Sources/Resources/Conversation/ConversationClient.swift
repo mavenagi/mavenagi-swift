@@ -62,7 +62,7 @@ public final class ConversationClient: Sendable {
     /// - Parameter conversationId: The ID of the conversation to get
     /// - Parameter appId: The App ID of the conversation to get. If not provided the ID of the calling app will be used.
     /// - Parameter translationLanguage: The language to translate the conversation analysis into
-    /// - Parameter includeLogic: Whether to return `logic` on each message. Defaults to `true`. Pass `false` to leave it out, which makes the response much smaller. On a bot message, its `knowledge` item lists the documents the agent reviewed and used, including ones without a URL that `metadata.sources` leaves out.
+    /// - Parameter includeLogic: Whether to return `logic` on each message. Defaults to `true`. Pass `false` to leave it out, which makes the response much smaller. On a bot message, its `knowledge` item lists the documents the agent reviewed and used, including ones without a URL that `metadata.sources` leaves out. On a user message, its `piiRedactions` lists the parts of the text that PII redaction masked and the category that matched each, so keep the default when you need to say why a message shows as masked.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func get(conversationId: String, appId: String? = nil, translationLanguage: String? = nil, includeLogic: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ConversationResponse {
         return try await httpClient.performRequest(

@@ -13,8 +13,14 @@ public struct VoiceSettings: Codable, Hashable, Sendable {
     /// 
     /// With `ON`, Maven may record the agent's calls. With `OFF`, Maven may not record them.
     /// 
-    /// In development: Maven doesn't apply this setting yet, and no call can opt out of recording.
+    /// Shown in Agent Designer as "Record calls".
+    /// 
+    /// In development: only calls that `connectVoice` starts apply this setting. Other calls ignore it.
     public let recording: VoiceCallRecording
+    /// What the caller hears while the agent looks something up during a call. Absent means `OFF`.
+    /// 
+    /// In development: only some voice calls play it, and Maven can turn it off for every agent.
+    public let thinkingAudio: VoiceThinkingAudio?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -22,11 +28,13 @@ public struct VoiceSettings: Codable, Hashable, Sendable {
         style: VoiceStyle,
         speed: VoiceSpeed,
         recording: VoiceCallRecording,
+        thinkingAudio: VoiceThinkingAudio? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.style = style
         self.speed = speed
         self.recording = recording
+        self.thinkingAudio = thinkingAudio
         self.additionalProperties = additionalProperties
     }
 
@@ -35,6 +43,7 @@ public struct VoiceSettings: Codable, Hashable, Sendable {
         self.style = try container.decode(VoiceStyle.self, forKey: .style)
         self.speed = try container.decode(VoiceSpeed.self, forKey: .speed)
         self.recording = try container.decode(VoiceCallRecording.self, forKey: .recording)
+        self.thinkingAudio = try container.decodeIfPresent(VoiceThinkingAudio.self, forKey: .thinkingAudio)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -44,6 +53,7 @@ public struct VoiceSettings: Codable, Hashable, Sendable {
         try container.encode(self.style, forKey: .style)
         try container.encode(self.speed, forKey: .speed)
         try container.encode(self.recording, forKey: .recording)
+        try container.encodeIfPresent(self.thinkingAudio, forKey: .thinkingAudio)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -51,5 +61,6 @@ public struct VoiceSettings: Codable, Hashable, Sendable {
         case style
         case speed
         case recording
+        case thinkingAudio
     }
 }

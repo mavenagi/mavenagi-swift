@@ -35,8 +35,11 @@ public struct ScenarioConversationSetup: Codable, Hashable, Sendable {
     public let defaultActionBehavior: SimulationActionBehavior?
     /// Whether the suite's scenarios run as voice or text conversations. `TEXT` when not set.
     /// 
-    /// In development: Maven stores this value, but scenario runs don't use it yet. A scenario's
-    /// user calls the agent when the scenario's behavior says to call, and types otherwise.
+    /// In a suite with `appId` `magi`, `VOICE` makes the simulated user call the agent with
+    /// `connectVoice` and speak each message. With `TEXT`, the user types each message.
+    /// 
+    /// A scenario with its own `conversationSetup` uses that setup's `conversationMode`, not
+    /// the suite's.
     public let conversationMode: ConversationMode?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

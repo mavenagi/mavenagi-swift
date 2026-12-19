@@ -22,7 +22,8 @@ public struct TriggerCapabilityExecution: Codable, Hashable, Sendable {
     /// Why the execution ended the way it did. Absent while RUNNING.
     public let completionReason: CapabilityExecutionCompletionReason?
     /// Detail from the app, truncated. Cleared when the subject conversation is
-    /// wiped.
+    /// wiped. Search returns it only when the caller has the `read:conversations`
+    /// permission, because it can contain conversation content.
     public let message: String?
     /// When the execution began.
     public let startedAt: Date

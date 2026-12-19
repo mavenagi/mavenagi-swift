@@ -3,7 +3,7 @@ import Foundation
 public struct ActionEnumOption: Codable, Hashable, Sendable {
     /// Will be shown during form display as the user facing string in a dropdown or radio.
     public let label: String
-    /// A valid value for the field.
+    /// A valid value for the field. For a `NUMBER` parameter it must be a JSON number (`30`, not `"30"`), and for a `BOOLEAN` parameter a JSON boolean; any other type is rejected with a 400.
     public let value: JSONValue
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

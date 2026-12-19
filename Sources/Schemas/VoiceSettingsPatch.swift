@@ -8,6 +8,8 @@ public struct VoiceSettingsPatch: Codable, Hashable, Sendable {
     public let speed: VoiceSpeed?
     /// Whether Maven may record the agent's voice calls. See `VoiceSettings.recording`.
     public let recording: VoiceCallRecording?
+    /// What the caller hears while the agent looks something up. See `VoiceSettings.thinkingAudio`.
+    public let thinkingAudio: VoiceThinkingAudio?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -15,11 +17,13 @@ public struct VoiceSettingsPatch: Codable, Hashable, Sendable {
         style: VoiceStyle? = nil,
         speed: VoiceSpeed? = nil,
         recording: VoiceCallRecording? = nil,
+        thinkingAudio: VoiceThinkingAudio? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.style = style
         self.speed = speed
         self.recording = recording
+        self.thinkingAudio = thinkingAudio
         self.additionalProperties = additionalProperties
     }
 
@@ -28,6 +32,7 @@ public struct VoiceSettingsPatch: Codable, Hashable, Sendable {
         self.style = try container.decodeIfPresent(VoiceStyle.self, forKey: .style)
         self.speed = try container.decodeIfPresent(VoiceSpeed.self, forKey: .speed)
         self.recording = try container.decodeIfPresent(VoiceCallRecording.self, forKey: .recording)
+        self.thinkingAudio = try container.decodeIfPresent(VoiceThinkingAudio.self, forKey: .thinkingAudio)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -37,6 +42,7 @@ public struct VoiceSettingsPatch: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.style, forKey: .style)
         try container.encodeIfPresent(self.speed, forKey: .speed)
         try container.encodeIfPresent(self.recording, forKey: .recording)
+        try container.encodeIfPresent(self.thinkingAudio, forKey: .thinkingAudio)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -44,5 +50,6 @@ public struct VoiceSettingsPatch: Codable, Hashable, Sendable {
         case style
         case speed
         case recording
+        case thinkingAudio
     }
 }
